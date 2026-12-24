@@ -1,0 +1,274 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: rotulo 0.1.0\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "File"
+msgstr "Archivo"
+
+msgid "Edit"
+msgstr "Editar"
+
+msgid "Insert"
+msgstr "Insertar"
+
+msgid "View"
+msgstr "Ver"
+
+msgid "Help"
+msgstr "Ayuda"
+
+msgid "New Document"
+msgstr "Documento nuevo"
+
+msgid "Open…"
+msgstr "Abrir…"
+
+msgid "Save"
+msgstr "Guardar"
+
+msgid "Save As…"
+msgstr "Guardar como…"
+
+msgid "Export as SVG…"
+msgstr "Exportar como SVG…"
+
+msgid "Export as DWG…"
+msgstr "Exportar como DWG…"
+
+msgid "Quit Rótulo"
+msgstr "Salir de Rótulo"
+
+msgid "Undo"
+msgstr "Deshacer"
+
+msgid "Redo"
+msgstr "Rehacer"
+
+msgid "Duplicate Board"
+msgstr "Duplicar tablero"
+
+msgid "Delete Board"
+msgstr "Eliminar tablero"
+
+msgid "Move Board Up"
+msgstr "Subir tablero"
+
+msgid "Move Board Down"
+msgstr "Bajar tablero"
+
+msgid "Destination Board"
+msgstr "Tablero de destino"
+
+msgid "Street Name Sign"
+msgstr "Señal de nomenclatura"
+
+msgid "Warning Sign"
+msgstr "Señal preventiva"
+
+msgid "Service Sign"
+msgstr "Señal de servicios"
+
+msgid "Tourist Sign"
+msgstr "Señal turística"
+
+msgid "Zoom In"
+msgstr "Acercar"
+
+msgid "Zoom Out"
+msgstr "Alejar"
+
+msgid "Zoom to 100%"
+msgstr "Zum al 100 %"
+
+msgid "Zoom to Fit"
+msgstr "Ajustar el zum"
+
+msgid "Show Grid"
+msgstr "Mostrar la retícula"
+
+msgid "Show Sidebar"
+msgstr "Mostrar el panel lateral"
+
+msgid "Switch Language"
+msgstr "Cambiar de idioma"
+
+msgid "Rótulo Help"
+msgstr "Ayuda de Rótulo"
+
+msgid "New"
+msgstr "Nuevo"
+
+msgid "+ SID"
+msgstr "+ SID"
+
+msgid "+ Street"
+msgstr "+ Calle"
+
+msgid "+ SP"
+msgstr "+ SP"
+
+msgid "+ SIS"
+msgstr "+ SIS"
+
+msgid "+ SIT"
+msgstr "+ SIT"
+
+msgid "Fit"
+msgstr "Ajustar"
+
+msgid "Grid"
+msgstr "Retícula"
+
+msgid "SVG"
+msgstr "SVG"
+
+msgid "DWG"
+msgstr "DWG"
+
+msgid "−"
+msgstr "−"
+
+msgid "+"
+msgstr "+"
+
+msgid "Up"
+msgstr "Subir"
+
+msgid "Down"
+msgstr "Bajar"
+
+msgid "Duplicate"
+msgstr "Duplicar"
+
+msgid "Delete"
+msgstr "Eliminar"
+
+msgid "Layers"
+msgstr "Capas"
+
+msgid "Insert a board to start."
+msgstr "Inserte un tablero para comenzar."
+
+msgid "Dimensions (cm)"
+msgstr "Dimensiones (cm)"
+
+msgid "Width"
+msgstr "Ancho"
+
+msgid "Height"
+msgstr "Alto"
+
+msgid "Letter height"
+msgstr "Altura de letra"
+
+msgid "Left"
+msgstr "Izquierda"
+
+msgid "Right"
+msgstr "Derecha"
+
+msgid "Destination"
+msgstr "Destino"
+
+msgid "Text"
+msgstr "Texto"
+
+msgid "Route Shield"
+msgstr "Escudo de ruta"
+
+msgid "Route number"
+msgstr "Número de ruta"
+
+msgid "Suffix"
+msgstr "Sufijo"
+
+msgid "Add Line"
+msgstr "Añadir renglón"
+
+msgid "Remove Line"
+msgstr "Quitar renglón"
+
+msgid "On post"
+msgstr "En poste"
+
+msgid "On wall"
+msgstr "Adosada"
+
+msgid "Elevated"
+msgstr "Elevada"
+
+msgid "Street type"
+msgstr "Tipo de vía"
+
+msgid "Street name"
+msgstr "Nombre de vía"
+
+msgid "Neighborhood"
+msgstr "Fraccionamiento"
+
+msgid "Postal code"
+msgstr "Código postal"
+
+msgid "Direction Panel"
+msgstr "Panel de sentido"
+
+msgid "Separate panel"
+msgstr "Panel independiente"
+
+msgid "Municipality"
+msgstr "Demarcación"
+
+msgid "Borough"
+msgstr "Delegación"
+
+msgid "Aguascalientes"
+msgstr "Aguascalientes"
+
+msgid "Arrow"
+msgstr "Flecha"
+
+msgid "Pictogram"
+msgstr "Pictograma"
+
+msgid "None"
+msgstr "Ninguno"
+
+msgid "Choose SVG…"
+msgstr "Elegir SVG…"
+
+msgid "Remove"
+msgstr "Quitar"
+
+msgid "Plate text"
+msgstr "Texto del tablero"
+
+msgid "Could not open the file"
+msgstr "No se pudo abrir el archivo"
+
+msgid "Could not save the file"
+msgstr "No se pudo guardar el archivo"
+
+msgid "Saved:"
+msgstr "Guardado:"
+
+msgid "Discard unsaved changes?"
+msgstr "¿Descartar los cambios sin guardar?"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Discard"
+msgstr "Descartar"
+
+msgid "Letter reduced below the set height to fit:"
+msgstr "La letra se redujo bajo la altura fijada para que quepa:"
+
+msgid "Could not load the pictogram:"
+msgstr "No se pudo cargar el pictograma:"
+
+msgid "Untitled Document"
+msgstr "Documento sin título"

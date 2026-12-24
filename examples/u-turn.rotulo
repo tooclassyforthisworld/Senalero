@@ -1,0 +1,71 @@
+{
+  "boards": [
+    {
+      "width": 244.0,
+      "height": 40.0,
+      "letter": 20.0,
+      "visible": true,
+      "content": {
+        "Destination": {
+          "lines": [
+            {
+              "text": "Aguascalientes",
+              "arrow": "Up",
+              "arrow_side": "Right",
+              "shield": {
+                "number": "70",
+                "suffix": "",
+                "side": "Right"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "width": 244.0,
+      "height": 40.0,
+      "letter": 20.0,
+      "visible": true,
+      "content": {
+        "Destination": {
+          "lines": [
+            {
+              "text": "Durango",
+              "arrow": "UTurnLeft",
+              "arrow_side": "Left",
+              "shield": {
+                "number": "45",
+                "suffix": "D",
+                "side": "Left"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "width": 244.0,
+      "height": 40.0,
+      "letter": 20.0,
+      "visible": true,
+      "content": {
+        "Destination": {
+          "lines": [
+            {
+              "text": "Zacatecas",
+              "arrow": "UTurnLeft",
+              "arrow_side": "Left",
+              "shield": {
+                "number": "45",
+                "suffix": "D",
+                "side": "Left"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "gap": 4.0
+}

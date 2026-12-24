@@ -1,0 +1,27 @@
+{
+  "boards": [
+    {
+      "width": 90.0,
+      "height": 40.0,
+      "letter": 8.0,
+      "visible": true,
+      "content": {
+        "Nomenclature": {
+          "model": "Post",
+          "street_type": "Avenida",
+          "name": "Francisco I. Madero",
+          "neighborhood": "Zona Centro",
+          "postal_code": "20000",
+          "delegation": "Delegación Morelos",
+          "delegation_corner": "TopRight",
+          "panel": {
+            "area": "Aguascalientes",
+            "arrow": "Both",
+            "side": "Left"
+          }
+        }
+      }
+    }
+  ],
+  "gap": 2.0
+}

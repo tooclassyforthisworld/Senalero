@@ -1,0 +1,28 @@
+# Rótulo
+
+Editor de señales de tránsito y nomenclatura vial de México. Rust + GPUI, tipografía México, exportación a SVG y DWG. **Versión 0.1.0: prototipo funcional, no validado para fabricación.**
+
+```sh
+# Debian/Ubuntu
+sudo apt install libxcb1-dev libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev libfreetype-dev libfontconfig-dev mesa-vulkan-drivers
+cargo run --release -p rotulo -- examples/u-turn.rotulo
+cargo test
+```
+
+GPUI 0.3.0 necesita un Rust estable más reciente que 1.97 (usa `trim_prefix_suffix` y `drop_guard`). Con 1.97 se puede compilar así, solo para pruebas:
+
+```sh
+RUSTC_BOOTSTRAP=1 RUSTFLAGS="-Zcrate-attr=feature(trim_prefix_suffix,drop_guard)" cargo build
+```
+
+## Estructura
+
+- `crates/core`: modelo, maquetación en cm, SVG, DWG (crate `acadrust`), lector de .po.
+- `crates/app`: interfaz GPUI.
+- `po/`: plantilla `rotulo.pot` y `es.po` (componente gettext bilingüe en Weblate: máscara `po/*.po`, plantilla `po/rotulo.pot`).
+- `help/`: ayuda integrada (F1). `examples/`: `cargo run -p rotulo-core --example gallery`.
+- `docs/diseno.md`: diseño de interfaz. `docs/normativa.md`: qué está verificado y qué no.
+
+## Licencias
+
+Código: GPL-3.0-or-later. `crates/app/src/text_input.rs` deriva de un ejemplo de GPUI (Apache-2.0). `acadrust`: MPL-2.0. Tipografía México: dominio público (ver `assets/fonts/AUTHORS.txt`).

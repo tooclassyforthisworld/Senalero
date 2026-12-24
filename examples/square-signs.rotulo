@@ -1,0 +1,44 @@
+{
+  "boards": [
+    {
+      "width": 71.0,
+      "height": 71.0,
+      "letter": 8.875,
+      "visible": true,
+      "content": {
+        "Preventive": {
+          "arrow": "UTurnLeft",
+          "pictogram": null,
+          "plate": ""
+        }
+      }
+    },
+    {
+      "width": 71.0,
+      "height": 71.0,
+      "letter": 8.875,
+      "visible": true,
+      "content": {
+        "Service": {
+          "pictogram": null,
+          "arrow": "None",
+          "plate": "1 km"
+        }
+      }
+    },
+    {
+      "width": 71.0,
+      "height": 71.0,
+      "letter": 8.875,
+      "visible": true,
+      "content": {
+        "Tourist": {
+          "pictogram": null,
+          "arrow": "Right",
+          "plate": ""
+        }
+      }
+    }
+  ],
+  "gap": 5.0
+}

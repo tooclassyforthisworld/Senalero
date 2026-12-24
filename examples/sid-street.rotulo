@@ -1,0 +1,55 @@
+{
+  "boards": [
+    {
+      "width": 244.0,
+      "height": 72.0,
+      "letter": 20.0,
+      "visible": true,
+      "content": {
+        "Destination": {
+          "lines": [
+            {
+              "text": "Champotón",
+              "arrow": "Up",
+              "arrow_side": "Left",
+              "shield": {
+                "number": "180",
+                "suffix": "",
+                "side": "Left"
+              }
+            },
+            {
+              "text": "Escárcega",
+              "arrow": "Right",
+              "arrow_side": "Right",
+              "shield": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "width": 200.0,
+      "height": 30.0,
+      "letter": 16.0,
+      "visible": true,
+      "content": {
+        "Nomenclature": {
+          "model": "Wall",
+          "street_type": "",
+          "name": "Av. Solidaridad",
+          "neighborhood": "",
+          "postal_code": "",
+          "delegation": "",
+          "delegation_corner": "TopRight",
+          "panel": {
+            "area": "",
+            "arrow": "Both",
+            "side": "Right"
+          }
+        }
+      }
+    }
+  ],
+  "gap": 2.0
+}
