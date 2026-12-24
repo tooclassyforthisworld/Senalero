@@ -12,6 +12,7 @@
           "model": "Post",
           "street_type": "Avenida",
           "name": "Madero",
+          "name_lines": "Auto",
           "neighborhood": "Zona Centro",
           "postal_code": "20000",
           "delegation": "Delegación Morelos",

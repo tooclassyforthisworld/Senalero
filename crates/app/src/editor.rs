@@ -463,7 +463,7 @@ impl Editor {
         for (i, b) in self.doc.boards.iter().enumerate() {
             let name = match &b.content {
                 Content::Destination { lines } => format!("SID · {}", lines.iter().map(|l| l.text.as_str()).collect::<Vec<_>>().join(", ")),
-                Content::Nomenclature(n) => format!("SII · {}", n.name),
+                Content::Nomenclature(n) => format!("SII · {}", n.name.replace('|', " ")),
                 Content::Preventive { .. } => "SP".into(),
                 Content::Service { .. } => "SIS".into(),
                 Content::Tourist { .. } => "SIT".into(),
@@ -665,7 +665,20 @@ impl Editor {
                     .child(self.field(tk("Street type"), Field::StreetType))
                     .child(self.field(tk("Street name"), Field::Name))
                     .child(self.field(tk("Neighborhood"), Field::Neighborhood))
-                    .child(self.field(tk("Postal code"), Field::PostalCode))
+                    .child(self.field(tk("Postal code"), Field::PostalCode));
+                // Elevated signs always hold the name in one line.
+                if n.model != NomenclatureModel::Elevated {
+                    const LINES: [(&str, NameLines); 3] = [
+                        ("Automatic", NameLines::Auto),
+                        ("One Line", NameLines::One),
+                        ("Two Lines", NameLines::Two),
+                    ];
+                    let _ = (tk("Automatic"), tk("One Line"), tk("Two Lines"));
+                    panel = panel
+                        .child(div().pt_1().text_size(px(12.)).text_color(self.theme.dim).child(self.t("Name lines (| sets the break)")))
+                        .child(self.choices("namelines".into(), &LINES, n.name_lines, cx, |b, v| street(b, |n| n.name_lines = v)));
+                }
+                panel = panel
                     .child(self.heading("Direction Panel"))
                     .child(self.button("panel", self.t("Separate panel"), n.panel.is_some()).on_click(cx.listener(|this, _, _, cx| {
                         this.change(cx, |b| {
@@ -882,6 +895,18 @@ impl Editor {
     }
 }
 
+/// Pictures of the help pages: `![text](../img/name.svg)`.
+fn help_image(line: &str) -> Option<Arc<Image>> {
+    static SHEETS: [(&str, &[u8]); 3] = [
+        ("names-1.svg", include_bytes!("../../../help/img/names-1.svg")),
+        ("names-2.svg", include_bytes!("../../../help/img/names-2.svg")),
+        ("names-3.svg", include_bytes!("../../../help/img/names-3.svg")),
+    ];
+    let file = line.strip_prefix("![")?.rsplit_once("](../img/")?.1.strip_suffix(')')?;
+    let (_, data) = SHEETS.iter().find(|(name, _)| *name == file)?;
+    Some(Arc::new(Image::from_bytes(ImageFormat::Svg, data.to_vec())))
+}
+
 impl Render for Editor {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let th = self.theme;
@@ -908,6 +933,9 @@ impl Render for Editor {
                 div().id("help").size_full().overflow_y_scroll().p_8().child(
                     div().max_w(px(720.)).flex().flex_col().children(
                         text.lines().map(|l| {
+                            if let Some(image) = help_image(l) {
+                                return div().py_2().child(img(image).w_full());
+                            }
                             let title = l.trim_start_matches('#');
                             let level = l.len() - title.len();
                             let line = div().min_h(px(12.)).child(title.trim_start().to_string());

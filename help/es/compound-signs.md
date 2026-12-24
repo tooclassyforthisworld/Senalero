@@ -39,6 +39,22 @@ Las señales usan de manera predeterminada los pesos en negrita (series 1 a 3). 
 
 Con «Escudo de ruta» activado, elija «Federal», «Estatal» (con la abreviatura de la entidad) o «Rural».
 
+## Nombres de vía en uno y dos renglones
+
+En las señales bajas, «Renglones del nombre» ofrece tres opciones. «Automático» usa dos renglones solo si así la letra queda más grande. «Un renglón» y «Dos renglones» fijan la disposición. El corte se hace en el espacio que deja los renglones más parejos; para elegirlo, escriba | en el nombre, como en Elvia|Carrillo Puerto. La señal elevada lleva siempre un renglón.
+
+En las imágenes, a la izquierda va un renglón y a la derecha dos. Son placas en poste de 90 × 40 cm con letra de hasta 10 cm. El tipo de vía, el fraccionamiento, el código postal y la delegación son datos de muestra.
+
+En «Automático», Gertrudis Bocanegra, Ana María Rico Galán, Valentina Ramírez Avitia y Dolores Ibárruri La Pasionaria pasan a dos renglones. En un renglón, los dos últimos quedan por debajo de la letra mínima de 7 cm.
+
+![Rita Guerrero a Elena Garro](../img/names-1.svg)
+
+![Margarita Magón a Josefa Ortiz](../img/names-2.svg)
+
+![Emma Goldman a Federica Montseny](../img/names-3.svg)
+
+Archivo de ejemplo: examples/women.senalero
+
 ## Antes de fabricar
 
-La barra de estado avisa si un texto no cupo y la letra quedó más chica que la altura fijada. En ese caso, ensanche el tablero. Revise las medidas contra el Manual y las normas vigentes: la aplicación no sustituye el proyecto de señalamiento.
+La barra de estado avisa si un texto no cupo y la letra quedó más chica que la altura fijada. En los nombres de vía de señales bajas, el aviso sale cuando la letra baja del mínimo del Manual. En esos casos, ensanche el tablero. Revise las medidas contra el Manual y las normas vigentes: la aplicación no sustituye el proyecto de señalamiento.

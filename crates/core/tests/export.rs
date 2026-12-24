@@ -78,3 +78,20 @@ fn every_shield_draws_and_older_documents_open() {
     shield.remove("state");
     assert!(Document::from_json(&old.to_string()).is_ok());
 }
+
+#[test]
+fn long_names_wrap_and_accept_a_manual_break() {
+    use senalero_core::layout::split_name;
+    let pair = |a: &str, b: &str| Some((a.to_string(), b.to_string()));
+    assert_eq!(split_name("Valentina Ramírez Avitia"), pair("Valentina", "Ramírez Avitia"));
+    assert_eq!(split_name("Elvia|Carrillo Puerto"), pair("Elvia", "Carrillo Puerto"));
+    assert_eq!(split_name("Madero"), None);
+    // Automatic lines avoid the warning that one line raises.
+    let mut doc = Document { boards: vec![Board::nomenclature()], gap: 2.0 };
+    let Content::Nomenclature(n) = &mut doc.boards[0].content else { panic!() };
+    n.name = "Dolores Ibárruri La Pasionaria".into();
+    assert!(layout(&doc).warnings.is_empty());
+    let Content::Nomenclature(n) = &mut doc.boards[0].content else { panic!() };
+    n.name_lines = NameLines::One;
+    assert!(!layout(&doc).warnings.is_empty());
+}

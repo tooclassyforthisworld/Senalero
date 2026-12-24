@@ -1,0 +1,614 @@
+{
+  "boards": [
+    {
+      "width": 90.0,
+      "height": 40.0,
+      "letter": 10.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Nomenclature": {
+          "model": "Post",
+          "street_type": "Calle",
+          "name": "Rita Guerrero",
+          "name_lines": "Auto",
+          "neighborhood": "Zona Centro",
+          "postal_code": "20000",
+          "delegation": "Delegación Morelos",
+          "delegation_corner": "TopRight",
+          "panel": null
+        }
+      }
+    },
+    {
+      "width": 90.0,
+      "height": 40.0,
+      "letter": 10.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Nomenclature": {
+          "model": "Post",
+          "street_type": "Calle",
+          "name": "Adela Salazar",
+          "name_lines": "Auto",
+          "neighborhood": "Zona Centro",
+          "postal_code": "20000",
+          "delegation": "Delegación Morelos",
+          "delegation_corner": "TopRight",
+          "panel": null
+        }
+      }
+    },
+    {
+      "width": 90.0,
+      "height": 40.0,
+      "letter": 10.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Nomenclature": {
+          "model": "Post",
+          "street_type": "Calle",
+          "name": "Benita Galeana",
+          "name_lines": "Auto",
+          "neighborhood": "Zona Centro",
+          "postal_code": "20000",
+          "delegation": "Delegación Morelos",
+          "delegation_corner": "TopRight",
+          "panel": null
+        }
+      }
+    },
+    {
+      "width": 90.0,
+      "height": 40.0,
+      "letter": 10.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Nomenclature": {
+          "model": "Post",
+          "street_type": "Calle",
+          "name": "Elvia|Carrillo Puerto",
+          "name_lines": "Auto",
+          "neighborhood": "Zona Centro",
+          "postal_code": "20000",
+          "delegation": "Delegación Morelos",
+          "delegation_corner": "TopRight",
+          "panel": null
+        }
+      }
+    },
+    {
+      "width": 90.0,
+      "height": 40.0,
+      "letter": 10.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Nomenclature": {
+          "model": "Post",
+          "street_type": "Calle",
+          "name": "Remedios Varo",
+          "name_lines": "Auto",
+          "neighborhood": "Zona Centro",
+          "postal_code": "20000",
+          "delegation": "Delegación Morelos",
+          "delegation_corner": "TopRight",
+          "panel": null
+        }
+      }
+    },
+    {
+      "width": 90.0,
+      "height": 40.0,
+      "letter": 10.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Nomenclature": {
+          "model": "Post",
+          "street_type": "Calle",
+          "name": "Rosario Castellanos",
+          "name_lines": "Auto",
+          "neighborhood": "Zona Centro",
+          "postal_code": "20000",
+          "delegation": "Delegación Morelos",
+          "delegation_corner": "TopRight",
+          "panel": null
+        }
+      }
+    },
+    {
+      "width": 90.0,
+      "height": 40.0,
+      "letter": 10.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Nomenclature": {
+          "model": "Post",
+          "street_type": "Calle",
+          "name": "Adela Velarde",
+          "name_lines": "Auto",
+          "neighborhood": "Zona Centro",
+          "postal_code": "20000",
+          "delegation": "Delegación Morelos",
+          "delegation_corner": "TopRight",
+          "panel": null
+        }
+      }
+    },
+    {
+      "width": 90.0,
+      "height": 40.0,
+      "letter": 10.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Nomenclature": {
+          "model": "Post",
+          "street_type": "Calle",
+          "name": "Valentina Ramírez Avitia",
+          "name_lines": "Auto",
+          "neighborhood": "Zona Centro",
+          "postal_code": "20000",
+          "delegation": "Delegación Morelos",
+          "delegation_corner": "TopRight",
+          "panel": null
+        }
+      }
+    },
+    {
+      "width": 90.0,
+      "height": 40.0,
+      "letter": 10.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Nomenclature": {
+          "model": "Post",
+          "street_type": "Calle",
+          "name": "Matilde Montoya",
+          "name_lines": "Auto",
+          "neighborhood": "Zona Centro",
+          "postal_code": "20000",
+          "delegation": "Delegación Morelos",
+          "delegation_corner": "TopRight",
+          "panel": null
+        }
+      }
+    },
+    {
+      "width": 90.0,
+      "height": 40.0,
+      "letter": 10.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Nomenclature": {
+          "model": "Post",
+          "street_type": "Calle",
+          "name": "Elena Garro",
+          "name_lines": "Auto",
+          "neighborhood": "Zona Centro",
+          "postal_code": "20000",
+          "delegation": "Delegación Morelos",
+          "delegation_corner": "TopRight",
+          "panel": null
+        }
+      }
+    },
+    {
+      "width": 90.0,
+      "height": 40.0,
+      "letter": 10.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Nomenclature": {
+          "model": "Post",
+          "street_type": "Calle",
+          "name": "Margarita Magón",
+          "name_lines": "Auto",
+          "neighborhood": "Zona Centro",
+          "postal_code": "20000",
+          "delegation": "Delegación Morelos",
+          "delegation_corner": "TopRight",
+          "panel": null
+        }
+      }
+    },
+    {
+      "width": 90.0,
+      "height": 40.0,
+      "letter": 10.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Nomenclature": {
+          "model": "Post",
+          "street_type": "Calle",
+          "name": "Leonora Carrington",
+          "name_lines": "Auto",
+          "neighborhood": "Zona Centro",
+          "postal_code": "20000",
+          "delegation": "Delegación Morelos",
+          "delegation_corner": "TopRight",
+          "panel": null
+        }
+      }
+    },
+    {
+      "width": 90.0,
+      "height": 40.0,
+      "letter": 10.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Nomenclature": {
+          "model": "Post",
+          "street_type": "Calle",
+          "name": "Rosa Luxemburgo",
+          "name_lines": "Auto",
+          "neighborhood": "Zona Centro",
+          "postal_code": "20000",
+          "delegation": "Delegación Morelos",
+          "delegation_corner": "TopRight",
+          "panel": null
+        }
+      }
+    },
+    {
+      "width": 90.0,
+      "height": 40.0,
+      "letter": 10.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Nomenclature": {
+          "model": "Post",
+          "street_type": "Calle",
+          "name": "Chavela Vargas",
+          "name_lines": "Auto",
+          "neighborhood": "Zona Centro",
+          "postal_code": "20000",
+          "delegation": "Delegación Morelos",
+          "delegation_corner": "TopRight",
+          "panel": null
+        }
+      }
+    },
+    {
+      "width": 90.0,
+      "height": 40.0,
+      "letter": 10.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Nomenclature": {
+          "model": "Post",
+          "street_type": "Calle",
+          "name": "Pita Amor",
+          "name_lines": "Auto",
+          "neighborhood": "Zona Centro",
+          "postal_code": "20000",
+          "delegation": "Delegación Morelos",
+          "delegation_corner": "TopRight",
+          "panel": null
+        }
+      }
+    },
+    {
+      "width": 90.0,
+      "height": 40.0,
+      "letter": 10.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Nomenclature": {
+          "model": "Post",
+          "street_type": "Calle",
+          "name": "Roberta Avendaño",
+          "name_lines": "Auto",
+          "neighborhood": "Zona Centro",
+          "postal_code": "20000",
+          "delegation": "Delegación Morelos",
+          "delegation_corner": "TopRight",
+          "panel": null
+        }
+      }
+    },
+    {
+      "width": 90.0,
+      "height": 40.0,
+      "letter": 10.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Nomenclature": {
+          "model": "Post",
+          "street_type": "Calle",
+          "name": "Gertrudis Bocanegra",
+          "name_lines": "Auto",
+          "neighborhood": "Zona Centro",
+          "postal_code": "20000",
+          "delegation": "Delegación Morelos",
+          "delegation_corner": "TopRight",
+          "panel": null
+        }
+      }
+    },
+    {
+      "width": 90.0,
+      "height": 40.0,
+      "letter": 10.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Nomenclature": {
+          "model": "Post",
+          "street_type": "Calle",
+          "name": "Amparo Ochoa",
+          "name_lines": "Auto",
+          "neighborhood": "Zona Centro",
+          "postal_code": "20000",
+          "delegation": "Delegación Morelos",
+          "delegation_corner": "TopRight",
+          "panel": null
+        }
+      }
+    },
+    {
+      "width": 90.0,
+      "height": 40.0,
+      "letter": 10.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Nomenclature": {
+          "model": "Post",
+          "street_type": "Calle",
+          "name": "Leona Vicario",
+          "name_lines": "Auto",
+          "neighborhood": "Zona Centro",
+          "postal_code": "20000",
+          "delegation": "Delegación Morelos",
+          "delegation_corner": "TopRight",
+          "panel": null
+        }
+      }
+    },
+    {
+      "width": 90.0,
+      "height": 40.0,
+      "letter": 10.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Nomenclature": {
+          "model": "Post",
+          "street_type": "Calle",
+          "name": "Josefa Ortiz",
+          "name_lines": "Auto",
+          "neighborhood": "Zona Centro",
+          "postal_code": "20000",
+          "delegation": "Delegación Morelos",
+          "delegation_corner": "TopRight",
+          "panel": null
+        }
+      }
+    },
+    {
+      "width": 90.0,
+      "height": 40.0,
+      "letter": 10.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Nomenclature": {
+          "model": "Post",
+          "street_type": "Calle",
+          "name": "Emma Goldman",
+          "name_lines": "Auto",
+          "neighborhood": "Zona Centro",
+          "postal_code": "20000",
+          "delegation": "Delegación Morelos",
+          "delegation_corner": "TopRight",
+          "panel": null
+        }
+      }
+    },
+    {
+      "width": 90.0,
+      "height": 40.0,
+      "letter": 10.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Nomenclature": {
+          "model": "Post",
+          "street_type": "Calle",
+          "name": "Margarita Neri",
+          "name_lines": "Auto",
+          "neighborhood": "Zona Centro",
+          "postal_code": "20000",
+          "delegation": "Delegación Morelos",
+          "delegation_corner": "TopRight",
+          "panel": null
+        }
+      }
+    },
+    {
+      "width": 90.0,
+      "height": 40.0,
+      "letter": 10.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Nomenclature": {
+          "model": "Post",
+          "street_type": "Calle",
+          "name": "Mercedes Sosa",
+          "name_lines": "Auto",
+          "neighborhood": "Zona Centro",
+          "postal_code": "20000",
+          "delegation": "Delegación Morelos",
+          "delegation_corner": "TopRight",
+          "panel": null
+        }
+      }
+    },
+    {
+      "width": 90.0,
+      "height": 40.0,
+      "letter": 10.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Nomenclature": {
+          "model": "Post",
+          "street_type": "Calle",
+          "name": "Ana María Rico Galán",
+          "name_lines": "Auto",
+          "neighborhood": "Zona Centro",
+          "postal_code": "20000",
+          "delegation": "Delegación Morelos",
+          "delegation_corner": "TopRight",
+          "panel": null
+        }
+      }
+    },
+    {
+      "width": 90.0,
+      "height": 40.0,
+      "letter": 10.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Nomenclature": {
+          "model": "Post",
+          "street_type": "Calle",
+          "name": "Nina Simone",
+          "name_lines": "Auto",
+          "neighborhood": "Zona Centro",
+          "postal_code": "20000",
+          "delegation": "Delegación Morelos",
+          "delegation_corner": "TopRight",
+          "panel": null
+        }
+      }
+    },
+    {
+      "width": 90.0,
+      "height": 40.0,
+      "letter": 10.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Nomenclature": {
+          "model": "Post",
+          "street_type": "Calle",
+          "name": "Clara Zetkin",
+          "name_lines": "Auto",
+          "neighborhood": "Zona Centro",
+          "postal_code": "20000",
+          "delegation": "Delegación Morelos",
+          "delegation_corner": "TopRight",
+          "panel": null
+        }
+      }
+    },
+    {
+      "width": 90.0,
+      "height": 40.0,
+      "letter": 10.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Nomenclature": {
+          "model": "Post",
+          "street_type": "Calle",
+          "name": "Aretha Franklin",
+          "name_lines": "Auto",
+          "neighborhood": "Zona Centro",
+          "postal_code": "20000",
+          "delegation": "Delegación Morelos",
+          "delegation_corner": "TopRight",
+          "panel": null
+        }
+      }
+    },
+    {
+      "width": 90.0,
+      "height": 40.0,
+      "letter": 10.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Nomenclature": {
+          "model": "Post",
+          "street_type": "Calle",
+          "name": "Dolores Ibárruri La Pasionaria",
+          "name_lines": "Auto",
+          "neighborhood": "Zona Centro",
+          "postal_code": "20000",
+          "delegation": "Delegación Morelos",
+          "delegation_corner": "TopRight",
+          "panel": null
+        }
+      }
+    },
+    {
+      "width": 90.0,
+      "height": 40.0,
+      "letter": 10.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Nomenclature": {
+          "model": "Post",
+          "street_type": "Calle",
+          "name": "Federica Montseny",
+          "name_lines": "Auto",
+          "neighborhood": "Zona Centro",
+          "postal_code": "20000",
+          "delegation": "Delegación Morelos",
+          "delegation_corner": "TopRight",
+          "panel": null
+        }
+      }
+    }
+  ],
+  "gap": 4.0
+}

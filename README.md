@@ -20,7 +20,7 @@ RUSTC_BOOTSTRAP=1 RUSTFLAGS="-Zcrate-attr=feature(trim_prefix_suffix,drop_guard)
 - `crates/core`: modelo, maquetación en cm, SVG, DWG (crate `acadrust`), lector de .po.
 - `crates/app`: interfaz GPUI.
 - `po/`: plantilla `senalero.pot` y `es.po` (componente gettext bilingüe en Weblate: máscara `po/*.po`, plantilla `po/senalero.pot`).
-- `help/`: ayuda integrada (F1). `examples/`: `cargo run -p senalero-core --example gallery`.
+- `help/`: ayuda integrada (F1). `examples/`: `cargo run -p senalero-core --example gallery`; nombres en uno y dos renglones (y `help/img/`): `--example names`.
 - `docs/diseno.md`: diseño de interfaz. `docs/normativa.md`: qué está verificado y qué no.
 
 ## Licencias

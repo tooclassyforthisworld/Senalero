@@ -286,3 +286,15 @@ msgstr ""
 
 msgid "Rural"
 msgstr ""
+
+msgid "Automatic"
+msgstr ""
+
+msgid "One Line"
+msgstr ""
+
+msgid "Two Lines"
+msgstr ""
+
+msgid "Name lines (| sets the break)"
+msgstr ""

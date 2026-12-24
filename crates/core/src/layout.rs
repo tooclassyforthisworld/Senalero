@@ -365,7 +365,7 @@ fn nomenclature(sc: &mut Scene, b: &Board, n: &Nomenclature, y: f32) {
         let cap = b.letter.min(h - 2.0 * pad);
         let room = if delegation.is_empty() { inner } else { inner * 0.6 };
         let x = main_x + main_w / 2.0;
-        sc.text(&n.name, x, y + (h + cap) / 2.0, cap, room, 0.5, Black);
+        sc.text(&n.name.replace('|', " "), x, y + (h + cap) / 2.0, cap, room, 0.5, Black);
         if !delegation.is_empty() {
             let at = if top { top_y } else { bottom_y };
             sc.text(delegation, corner_x.0, at, small, inner * 0.19, corner_x.1, Black);
@@ -398,15 +398,71 @@ fn nomenclature(sc: &mut Scene, b: &Board, n: &Nomenclature, y: f32) {
     }
     // The name is centred in the space left between type and rule.
     let floor = if has_bottom { rule_y } else { y + h - pad };
-    let cap = b.letter.min((floor - top_y) * 0.62);
-    let name_base = top_y + (floor - top_y + cap) / 2.0;
-    sc.text(&n.name, edge, name_base, cap, inner, anchor, Black);
+    name(sc, b, n, edge, anchor, top_y, floor - top_y, inner);
     if !delegation.is_empty() && !top {
         let (fx, fa) = if right { (main_x + pad, 0.0) } else { (main_x + main_w - pad, 1.0) };
         sc.text(delegation, corner_x.0, bottom_y, small, inner * 0.42, corner_x.1, Black);
         sc.text(&footer, fx, bottom_y, small, inner * 0.54, fa, Black);
     } else {
         sc.text(&footer, edge, bottom_y, small, inner, anchor, Black);
+    }
+}
+
+/// Smallest name letter on low signs (Table III.4-8).
+fn name_minimum(model: NomenclatureModel, h: f32) -> f32 {
+    if model == NomenclatureModel::Post && h < 40.0 { 6.0 } else { 7.0 }
+}
+
+/// Distance between baselines of a two-line name, in letter heights.
+const PITCH: f32 = 1.35;
+
+/// Splits at `|`, or else at the space that makes the longer line shortest.
+pub fn split_name(name: &str) -> Option<(String, String)> {
+    let pair = |a: &str, b: &str| (a.trim().to_string(), b.trim().to_string());
+    if let Some((a, b)) = name.split_once('|') {
+        return Some(pair(a, &b.replace('|', " ")));
+    }
+    let width = |s: &str| font::text(s, 1.0, font::WIDTH_NORMAL, REGULAR).1;
+    let longest = |(a, b): &(String, String)| width(a).max(width(b));
+    let name = name.trim();
+    name.match_indices(' ')
+        .map(|(i, _)| pair(&name[..i], &name[i..]))
+        .min_by(|a, b| longest(a).total_cmp(&longest(b)))
+}
+
+/// Draws the street name in the `space` under `top`, in one or two lines.
+#[allow(clippy::too_many_arguments)]
+fn name(sc: &mut Scene, b: &Board, n: &Nomenclature, x: f32, anchor: f32, top: f32, space: f32, inner: f32) {
+    let one = n.name.replace('|', " ");
+    let cap = b.letter.min(space * 0.62);
+    // Letter height that each arrangement can reach.
+    let weight = sc.weight;
+    let reach = move |s: &str, cap: f32| cap.min(cap * inner / font::text(s, cap, font::WIDTH_MIN, weight).1);
+    let two_cap = b.letter.min(space / 3.0);
+    let pair = split_name(&n.name).filter(|(first, second)| match n.name_lines {
+        NameLines::One => false,
+        NameLines::Two => true,
+        NameLines::Auto => reach(&one, cap) < cap && reach(first, two_cap).min(reach(second, two_cap)) > reach(&one, cap),
+    });
+    let warned = sc.warnings.len();
+    let used = match &pair {
+        None => {
+            sc.text(&one, x, top + (space + cap) / 2.0, cap, inner, anchor, Black);
+            reach(&one, cap)
+        }
+        Some((first, second)) => {
+            // Both lines share the letter height of the longer one.
+            let size = reach(first, two_cap).min(reach(second, two_cap));
+            let base = top + (space - size * (1.0 + PITCH)) / 2.0 + size;
+            sc.text(first, x, base, size, inner + 0.01, anchor, Black);
+            sc.text(second, x, base + size * PITCH, size, inner + 0.01, anchor, Black);
+            size
+        }
+    };
+    // Warn only below the letter the Manual allows.
+    sc.warnings.truncate(warned);
+    if used < name_minimum(n.model, b.height).min(b.letter) - 0.01 {
+        sc.warnings.push(Warning::TextShrunk(one));
     }
 }
 

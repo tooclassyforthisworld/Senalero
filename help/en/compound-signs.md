@@ -39,6 +39,22 @@ Signs use the bold weights (Series 1 to 3) by default. Street names and boards w
 
 With "Route Shield" on, choose "Federal", "State" (with the state abbreviation) or "Rural".
 
+## Street names in one and two lines
+
+On low signs, "Name lines" offers three choices. "Automatic" uses two lines only when that gives a larger letter. "One Line" and "Two Lines" fix the arrangement. The name breaks at the space that makes the lines most even; to choose the break, type | in the name, as in Elvia|Carrillo Puerto. Elevated signs always hold one line.
+
+In the pictures, one line is on the left and two lines on the right. They are 90 × 40 cm post plates with letters up to 10 cm. Street type, neighborhood, postal code and borough are sample data.
+
+With "Automatic", Gertrudis Bocanegra, Ana María Rico Galán, Valentina Ramírez Avitia and Dolores Ibárruri La Pasionaria wrap to two lines. In one line, the last two fall below the 7 cm minimum letter.
+
+![Rita Guerrero to Elena Garro](../img/names-1.svg)
+
+![Margarita Magón to Josefa Ortiz](../img/names-2.svg)
+
+![Emma Goldman to Federica Montseny](../img/names-3.svg)
+
+Example file: examples/women.senalero
+
 ## Before manufacturing
 
-The status bar warns when a text did not fit and the letter ended up smaller than the set height. Widen the board in that case. Check sizes against the current Manual and standards: the app does not replace a signing project.
+The status bar warns when a text did not fit and the letter ended up smaller than the set height. For street names on low signs, the warning appears when the letter falls below the Manual minimum. Widen the board in those cases. Check sizes against the current Manual and standards: the app does not replace a signing project.

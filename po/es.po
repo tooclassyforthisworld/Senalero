@@ -287,3 +287,15 @@ msgstr "Estatal"
 
 msgid "Rural"
 msgstr "Rural"
+
+msgid "Automatic"
+msgstr "Automático"
+
+msgid "One Line"
+msgstr "Un renglón"
+
+msgid "Two Lines"
+msgstr "Dos renglones"
+
+msgid "Name lines (| sets the break)"
+msgstr "Renglones del nombre (| marca el corte)"

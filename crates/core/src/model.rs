@@ -85,6 +85,16 @@ pub enum Corner {
     BottomRight,
 }
 
+/// Lines of the street name on low signs. A `|` in the name sets the break.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub enum NameLines {
+    /// Two lines only when that gives a larger letter.
+    #[default]
+    Auto,
+    One,
+    Two,
+}
+
 /// Black panel with borough and traffic direction.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct DirectionPanel {
@@ -98,6 +108,8 @@ pub struct Nomenclature {
     pub model: NomenclatureModel,
     pub street_type: String,
     pub name: String,
+    #[serde(default)]
+    pub name_lines: NameLines,
     pub neighborhood: String,
     pub postal_code: String,
     /// Aguascalientes: shown in a corner only when there is no direction panel.
@@ -201,6 +213,7 @@ impl Board {
             model: NomenclatureModel::Post,
             street_type: "Avenida".into(),
             name: "Madero".into(),
+            name_lines: NameLines::Auto,
             neighborhood: "Zona Centro".into(),
             postal_code: "20000".into(),
             delegation: "Delegación Morelos".into(),

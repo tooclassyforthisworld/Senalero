@@ -30,6 +30,7 @@ Fuentes: *Manual de Señalización y Dispositivos para el Control del Tránsito 
 - Separación a la orilla en preventivas, turísticas y de servicios (medio filete).
 - Anchura del panel de flecha en nomenclatura elevada (el doble de la altura).
 - Posición del campo de delegación (requisito local).
+- Nombre de vía en dos renglones en señales bajas (no se encontró una regla en las partes consultadas; el Manual sí pide un solo renglón en las elevadas). La letra se mantiene en 7 cm o más (6 cm en 80×35) o se muestra un aviso; en la placa adosada de 70×30, dos renglones no alcanzan ese mínimo.
 - Altura de letra de los tableros adicionales y tamaño del símbolo.
 
 ## Pendiente
