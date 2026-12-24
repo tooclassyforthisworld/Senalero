@@ -1,10 +1,12 @@
 {
   "boards": [
     {
-      "width": 244.0,
+      "width": 300.0,
       "height": 40.0,
       "letter": 20.0,
       "visible": true,
+      "cycle_route": false,
+      "bold": null,
       "content": {
         "Destination": {
           "lines": [
@@ -13,6 +15,8 @@
               "arrow": "Up",
               "arrow_side": "Right",
               "shield": {
+                "kind": "Federal",
+                "state": "AGS",
                 "number": "70",
                 "suffix": "",
                 "side": "Right"
@@ -23,10 +27,12 @@
       }
     },
     {
-      "width": 244.0,
+      "width": 300.0,
       "height": 40.0,
       "letter": 20.0,
       "visible": true,
+      "cycle_route": false,
+      "bold": null,
       "content": {
         "Destination": {
           "lines": [
@@ -35,6 +41,8 @@
               "arrow": "UTurnLeft",
               "arrow_side": "Left",
               "shield": {
+                "kind": "Federal",
+                "state": "AGS",
                 "number": "45",
                 "suffix": "D",
                 "side": "Left"
@@ -45,10 +53,12 @@
       }
     },
     {
-      "width": 244.0,
+      "width": 300.0,
       "height": 40.0,
       "letter": 20.0,
       "visible": true,
+      "cycle_route": false,
+      "bold": null,
       "content": {
         "Destination": {
           "lines": [
@@ -57,6 +67,8 @@
               "arrow": "UTurnLeft",
               "arrow_side": "Left",
               "shield": {
+                "kind": "Federal",
+                "state": "AGS",
                 "number": "45",
                 "suffix": "D",
                 "side": "Left"

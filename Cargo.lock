@@ -4266,27 +4266,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "rotulo"
-version = "0.1.0"
-dependencies = [
- "gpui",
- "gpui_platform",
- "rotulo-core",
- "unicode-segmentation",
-]
-
-[[package]]
-name = "rotulo-core"
-version = "0.1.0"
-dependencies = [
- "acadrust",
- "serde",
- "serde_json",
- "ttf-parser",
- "usvg 0.45.1",
-]
-
-[[package]]
 name = "roxmltree"
 version = "0.20.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4438,6 +4417,27 @@ checksum = "8a7852d02fc848982e0c167ef163aaff9cd91dc640ba85e263cb1ce46fae51cd"
 dependencies = [
  "serde",
  "serde_core",
+]
+
+[[package]]
+name = "senalero"
+version = "0.2.0"
+dependencies = [
+ "gpui",
+ "gpui_platform",
+ "senalero-core",
+ "unicode-segmentation",
+]
+
+[[package]]
+name = "senalero-core"
+version = "0.2.0"
+dependencies = [
+ "acadrust",
+ "serde",
+ "serde_json",
+ "ttf-parser",
+ "usvg 0.45.1",
 ]
 
 [[package]]

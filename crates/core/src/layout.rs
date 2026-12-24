@@ -1,6 +1,6 @@
 //! Turns a document into filled shapes. All units are centimetres.
 use crate::color::SignColor;
-use crate::font;
+use crate::font::{self, BOLD, REGULAR};
 use crate::geom::{Path, Seg};
 use crate::model::*;
 
@@ -17,6 +17,8 @@ pub struct Scene {
     pub shapes: Vec<Shape>,
     /// Problems to show to the person (text that had to shrink, missing files).
     pub warnings: Vec<Warning>,
+    /// Font weight of the board being drawn.
+    weight: f32,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -34,10 +36,11 @@ impl Scene {
         }
     }
 
-    /// Background plus inset border line (filete).
-    fn plate(&mut self, x: f32, y: f32, w: f32, h: f32, r: f32, line: f32, bg: SignColor, fg: SignColor) {
+    /// Background plus border line (filete) set `inset` in from the edge.
+    #[allow(clippy::too_many_arguments)]
+    fn plate(&mut self, x: f32, y: f32, w: f32, h: f32, r: f32, inset: f32, line: f32, bg: SignColor, fg: SignColor) {
         self.add(Path::rounded_rect(x, y, w, h, r), bg);
-        let i = line / 2.0;
+        let i = inset;
         self.add(Path::rounded_rect(x + i, y + i, w - 2.0 * i, h - 2.0 * i, r - i), fg);
         let j = i + line;
         self.add(Path::rounded_rect(x + j, y + j, w - 2.0 * j, h - 2.0 * j, r - j), bg);
@@ -48,7 +51,7 @@ impl Scene {
         if s.is_empty() || max <= 0.0 {
             return;
         }
-        let (p, w, shrunk) = font::fit(s, cap, max, 400.0);
+        let (p, w, shrunk) = font::fit(s, cap, max, self.weight);
         if shrunk {
             self.warnings.push(Warning::TextShrunk(s.into()));
         }
@@ -62,36 +65,38 @@ impl Scene {
         }
     }
 
+    /// Black on white, outlines traced from Manual Figures III.4-23 to 26.
     fn shield(&mut self, s: &Shield, x: f32, y: f32, h: f32) {
-        let w = h * 0.8;
-        let outline = |inset: f32| {
-            let (x0, y0, x1, y1) = (x + inset, y + inset, x + w - inset, y + h - inset);
-            let m = x + w / 2.0;
-            Path(vec![
-                Seg::Move(x0 + w * 0.08, y0),
-                Seg::Quad(x + w * 0.3, y0 + h * 0.07, m, y0),
-                Seg::Quad(x + w * 0.7, y0 + h * 0.07, x1 - w * 0.08, y0),
-                Seg::Quad(x1, y0 + h * 0.08, x1, y0 + h * 0.2),
-                Seg::Cubic(x1 - w * 0.08, y0 + h * 0.4, x1, y0 + h * 0.5, x1, y0 + h * 0.62),
-                Seg::Cubic(x1, y0 + h * 0.86, x + w * 0.66, y1 - h * 0.1, m, y1),
-                Seg::Cubic(x + w * 0.34, y1 - h * 0.1, x0, y0 + h * 0.86, x0, y0 + h * 0.62),
-                Seg::Cubic(x0, y0 + h * 0.5, x0 + w * 0.08, y0 + h * 0.4, x0, y0 + h * 0.2),
-                Seg::Quad(x0, y0 + h * 0.08, x0 + w * 0.08, y0),
-                Seg::Close,
-            ])
-        };
-        self.add(outline(0.0), White);
-        self.add(outline(h * 0.025), Black);
-        self.add(outline(h * 0.055), White);
+        let w = h * shield_aspect(s.kind);
         let m = x + w / 2.0;
-        self.text("MÉXICO", m, y + h * 0.26, h * 0.13, w * 0.76, 0.5, Black);
-        self.add(Path::rounded_rect(x + w * 0.07, y + h * 0.3, w * 0.86, h * 0.022, 0.0), Black);
-        let suffix = !s.suffix.is_empty();
-        let (base, cap) = if suffix { (0.65, 0.28) } else { (0.73, 0.34) };
-        self.text(&s.number, m, y + h * base, h * cap, w * 0.72, 0.5, Black);
-        if suffix {
-            self.text(&s.suffix, m, y + h * 0.84, h * 0.13, w * 0.5, 0.5, Black);
+        // 2 cm of air and a 2.7 cm border on the 60 cm drawing.
+        for (inset, color) in [(0.0, White), (h * 0.033, Black), (h * 0.078, White)] {
+            self.add(shield_outline(s.kind, x + inset, y + inset, w - 2.0 * inset, h - 2.0 * inset), color);
         }
+        // Shields always use the series of the Manual, whatever the board says.
+        let weight = std::mem::replace(&mut self.weight, BOLD);
+        // Fitting inside the shield is normal, not something to warn about.
+        let warned = self.warnings.len();
+        let title = match s.kind {
+            ShieldKind::Federal => "MÉXICO",
+            ShieldKind::State => &s.state,
+            ShieldKind::Rural => "RURAL",
+        };
+        self.text(title, m, y + h * 0.275, h * 0.11, w * 0.70, 0.5, Black);
+        let rule = match s.kind {
+            ShieldKind::Federal => 0.84,
+            ShieldKind::State => 0.87,
+            ShieldKind::Rural => 0.90,
+        };
+        self.add(Path::rounded_rect(m - w * rule / 2.0, y + h * 0.30, w * rule, h * 0.025, 0.0), Black);
+        let suffix = !s.suffix.is_empty() && s.kind != ShieldKind::Rural;
+        let (base, cap) = if suffix { (0.63, 0.27) } else { (0.70, 0.31) };
+        self.text(&s.number, m, y + h * base, h * cap, w * 0.68, 0.5, Black);
+        if suffix {
+            self.text(&s.suffix, m, y + h * 0.80, h * 0.12, w * 0.4, 0.5, Black);
+        }
+        self.warnings.truncate(warned);
+        self.weight = weight;
     }
 
     /// Imports an SVG pictogram, painted in one colour and fitted to a square.
@@ -184,9 +189,65 @@ pub fn arrow_paths(a: Arrow) -> Vec<Path> {
     }
 }
 
-/// Corner radius and border width for destination boards (Table 22).
+fn shield_aspect(kind: ShieldKind) -> f32 {
+    match kind {
+        ShieldKind::Federal | ShieldKind::State => 45.0 / 60.0,
+        ShieldKind::Rural => 60.0 / 62.2,
+    }
+}
+
+/// Outline filling the box (x, y, w, h).
+fn shield_outline(kind: ShieldKind, x: f32, y: f32, w: f32, h: f32) -> Path {
+    use Seg::*;
+    // Unit coordinates.
+    let unit = match kind {
+        ShieldKind::Federal => vec![
+            Move(0.0, 0.085),
+            Line(0.15, 0.0),
+            Quad(0.23, 0.055, 0.32, 0.045),
+            Quad(0.42, 0.045, 0.5, 0.0),
+            Quad(0.58, 0.045, 0.68, 0.045),
+            Quad(0.77, 0.055, 0.85, 0.0),
+            Line(1.0, 0.085),
+            Cubic(0.96, 0.17, 0.94, 0.29, 0.955, 0.36),
+            Cubic(0.97, 0.43, 1.0, 0.50, 1.0, 0.60),
+            Cubic(1.0, 0.84, 0.76, 1.0, 0.5, 1.0),
+            Cubic(0.24, 1.0, 0.0, 0.84, 0.0, 0.60),
+            Cubic(0.0, 0.50, 0.03, 0.43, 0.045, 0.36),
+            Cubic(0.06, 0.29, 0.04, 0.17, 0.0, 0.085),
+            Close,
+        ],
+        ShieldKind::State => vec![
+            Move(0.0, 0.0),
+            Line(1.0, 0.0),
+            Line(1.0, 0.53),
+            Cubic(1.0, 0.76, 0.80, 0.90, 0.5, 1.0),
+            Cubic(0.20, 0.90, 0.0, 0.76, 0.0, 0.53),
+            Close,
+        ],
+        ShieldKind::Rural => vec![
+            Move(0.5, 0.0),
+            Cubic(0.80, 0.0, 1.0, 0.13, 1.0, 0.32),
+            Cubic(1.0, 0.50, 0.86, 0.68, 0.70, 0.84),
+            Cubic(0.62, 0.94, 0.57, 1.0, 0.5, 1.0),
+            Cubic(0.43, 1.0, 0.38, 0.94, 0.30, 0.84),
+            Cubic(0.14, 0.68, 0.0, 0.50, 0.0, 0.32),
+            Cubic(0.0, 0.13, 0.20, 0.0, 0.5, 0.0),
+            Close,
+        ],
+    };
+    Path(unit).transform([w, 0.0, 0.0, h, x, y])
+}
+
+/// Corner radius and filete of destination boards (Tables III.4-10 and 11).
+/// Letters of 26 cm or more are only used on elevated boards.
 fn destination_frame(letter: f32) -> (f32, f32) {
-    if letter <= 16.0 { (2.0, 1.0) } else if letter <= 20.0 { (3.0, 1.5) } else { (4.0, 2.0) }
+    match letter {
+        ..=16.0 => (2.0, 1.0),
+        ..=20.0 => (3.0, 1.5),
+        ..26.0 => (4.0, 2.0),
+        _ => (8.0, 4.0),
+    }
 }
 
 /// Radius, border and margin of square boards (Tables 13 and 27).
@@ -204,23 +265,28 @@ fn square_frame(side: f32) -> (f32, f32) {
 fn destination(sc: &mut Scene, b: &Board, lines: &[DestinationLine], y: f32) {
     let (w, h) = (b.width, b.height);
     let (r, line) = destination_frame(b.letter);
-    sc.plate(0.0, y, w, h, r, line, Green, White);
+    // Distance to the plate edge matches the filete (Appendix A5).
+    sc.plate(0.0, y, w, h, r, line, line, Green, White);
+    let elevated = b.letter >= 26.0;
     let row = h / lines.len().max(1) as f32;
     let symbol = (b.letter * 1.5).min(row * 0.8);
-    let (margin, gap) = (line * 2.0 + b.letter * 0.15, b.letter * 0.5);
+    // B1 margin after the filete and B2 gap before the text.
+    let b1 = if elevated { 8.0 } else if b.letter <= 16.0 { 2.0 } else if b.letter <= 20.0 { 3.0 } else { 4.0 };
+    let (margin, gap) = (line * 2.0 + b1, b.letter * 0.5);
     for (i, l) in lines.iter().enumerate() {
         let cy = y + row * (i as f32 + 0.5);
         let (mut left, mut right) = (margin, w - margin);
         // The shield goes outermost, then the arrow.
         if let Some(s) = &l.shield {
-            let sh = (row * 0.82).min(b.letter * 1.7);
+            let sh = (b.letter * if elevated { 2.0 } else { 1.5 }).min(row * 0.85);
+            let sw = sh * shield_aspect(s.kind);
             match s.side {
                 Side::Left => {
                     sc.shield(s, left, cy - sh / 2.0, sh);
-                    left += sh * 0.8 + gap;
+                    left += sw + gap;
                 }
                 Side::Right => {
-                    right -= sh * 0.8;
+                    right -= sw;
                     sc.shield(s, right, cy - sh / 2.0, sh);
                     right -= gap;
                 }
@@ -243,30 +309,70 @@ fn destination(sc: &mut Scene, b: &Board, lines: &[DestinationLine], y: f32) {
     }
 }
 
+/// Width of the secondary board: 40×40, 35×35 or 35×30 (Table III.4-2).
+/// Elevated arrow boards follow the proportion of Figure III.4-21.
+fn panel_width(model: NomenclatureModel, h: f32) -> f32 {
+    match model {
+        NomenclatureModel::Post => h,
+        NomenclatureModel::Wall => h * 35.0 / 30.0,
+        NomenclatureModel::Elevated => h * 2.0,
+    }
+}
+
 fn nomenclature(sc: &mut Scene, b: &Board, n: &Nomenclature, y: f32) {
     let (w, h) = (b.width, b.height);
     let elevated = n.model == NomenclatureModel::Elevated;
-    let (r, line) = if elevated { (8.0, 2.0) } else { (2.0, h * 0.025) };
-    let panel_w = n.panel.as_ref().map_or(0.0, |_| h);
+    // Low signs: 1 cm border and 1 cm filete. Elevated: 4 cm.
+    let (r, line) = if elevated { (8.0, 4.0) } else { (2.0, 1.0) };
+    let panel_w = n.panel.as_ref().map_or(0.0, |_| panel_width(n.model, h));
     let post_w = if n.model == NomenclatureModel::Post && n.panel.is_some() { h * 0.12 } else { 0.0 };
     let panel_left = n.panel.as_ref().is_some_and(|p| p.side == Side::Left);
     let main_x = if panel_left { panel_w + post_w } else { 0.0 };
     let main_w = w;
     if let Some(p) = &n.panel {
         let px = if panel_left { 0.0 } else { main_w + post_w };
-        sc.plate(px, y, panel_w, h, r, line, Black, White);
-        sc.text(&p.area, px + panel_w / 2.0, y + h * 0.28, h * 0.11, panel_w * 0.85, 0.5, White);
-        let arrow_y = if p.area.is_empty() { 0.1 } else { 0.30 };
-        sc.arrow(p.arrow, px + panel_w * 0.1, y + h * arrow_y, panel_w * 0.8, White);
+        sc.plate(px, y, panel_w, h, r, line, line, Black, White);
+        if elevated {
+            let s = panel_w * 0.7;
+            sc.arrow(p.arrow, px + (panel_w - s) / 2.0, y + (h - s) / 2.0, s, White);
+        } else {
+            sc.text(&p.area, px + panel_w / 2.0, y + h * 0.28, h * 0.08, panel_w * 0.8, 0.5, White);
+            let arrow_y = if p.area.is_empty() { 0.1 } else { 0.30 };
+            sc.arrow(p.arrow, px + panel_w * 0.1, y + h * arrow_y, panel_w * 0.8, White);
+        }
         if post_w > 0.0 {
             let x = if panel_left { panel_w } else { main_w };
             sc.add(Path::rounded_rect(x, y, post_w, h * 1.25, 0.0), Gray);
         }
     }
-    sc.plate(main_x, y, main_w, h, r, line, White, Black);
-    let pad = line * 2.0 + h * 0.05;
+    sc.plate(main_x, y, main_w, h, r, line, line, White, Black);
+    let pad = line * 2.0 + if elevated { 4.0 } else { 1.5 };
     let inner = main_w - 2.0 * pad;
-    let small = h * 0.11;
+    // Type, locality and postal code: 3 cm (Table III.4-8).
+    let small = if elevated { 4.0 } else { 3.0 };
+
+    // Delegation in a corner, only without a direction panel.
+    let delegation = if n.panel.is_none() { n.delegation.as_str() } else { "" };
+    let top = !delegation.is_empty()
+        && matches!(n.delegation_corner, Corner::TopLeft | Corner::TopRight);
+    let right = matches!(n.delegation_corner, Corner::TopRight | Corner::BottomRight);
+    let top_y = y + pad + small;
+    let bottom_y = y + h - pad;
+    let corner_x = if right { (main_x + main_w - pad, 1.0) } else { (main_x + pad, 0.0) };
+
+    // Elevated signs hold the name in a single centred line.
+    if elevated {
+        let cap = b.letter.min(h - 2.0 * pad);
+        let room = if delegation.is_empty() { inner } else { inner * 0.6 };
+        let x = main_x + main_w / 2.0;
+        sc.text(&n.name, x, y + (h + cap) / 2.0, cap, room, 0.5, Black);
+        if !delegation.is_empty() {
+            let at = if top { top_y } else { bottom_y };
+            sc.text(delegation, corner_x.0, at, small, inner * 0.19, corner_x.1, Black);
+        }
+        return;
+    }
+
     let footer = [
         n.neighborhood.clone(),
         if n.postal_code.is_empty() { String::new() } else { format!("C.P. {}", n.postal_code) },
@@ -276,66 +382,75 @@ fn nomenclature(sc: &mut Scene, b: &Board, n: &Nomenclature, y: f32) {
     .collect::<Vec<_>>()
     .join(", ");
 
-    // Delegation in a corner, only without a direction panel.
-    let delegation = if n.panel.is_none() { n.delegation.as_str() } else { "" };
-    let top = !delegation.is_empty()
-        && matches!(n.delegation_corner, Corner::TopLeft | Corner::TopRight);
-    let right = matches!(n.delegation_corner, Corner::TopRight | Corner::BottomRight);
-    let top_y = y + pad + small;
-    let bottom_y = y + h - pad;
-    // The street type moves aside when the delegation takes the top left corner.
-    let (type_x, type_anchor) = if top && !right { (main_x + main_w - pad, 1.0) } else { (main_x + pad, 0.0) };
+    // Low signs are justified towards the post or the union of both boards.
+    let towards_right = n.panel.is_some() && !panel_left;
+    let (edge, anchor) = if towards_right { (main_x + main_w - pad, 1.0) } else { (main_x + pad, 0.0) };
+    // The street type moves aside when the delegation takes its corner.
+    let (type_x, type_anchor) = if top && !right { (main_x + main_w - pad, 1.0) } else { (edge, anchor) };
     sc.text(&n.street_type, type_x, top_y, small, inner * 0.38, type_anchor, Black);
     if top {
-        let (x, a) = if right { (main_x + main_w - pad, 1.0) } else { (main_x + pad, 0.0) };
-        sc.text(delegation, x, top_y, small, inner * 0.6, a, Black);
+        sc.text(delegation, corner_x.0, top_y, small, inner * 0.6, corner_x.1, Black);
     }
-    let rule_y = y + h * 0.75;
     let has_bottom = !footer.is_empty() || (!delegation.is_empty() && !top);
+    let rule_y = bottom_y - small - 1.5 - line;
     if has_bottom {
-        sc.add(Path::rounded_rect(main_x + line, rule_y, main_w - 2.0 * line, line, 0.0), Black);
+        sc.add(Path::rounded_rect(main_x + 2.0 * line, rule_y, main_w - 4.0 * line, line, 0.0), Black);
     }
-    let cap = b.letter.min(h * 0.32);
-    let name_base = y + h * if has_bottom { 0.49 } else { 0.55 } + cap / 2.0;
-    sc.text(&n.name, main_x + main_w / 2.0, name_base, cap, inner, 0.5, Black);
+    // The name is centred in the space left between type and rule.
+    let floor = if has_bottom { rule_y } else { y + h - pad };
+    let cap = b.letter.min((floor - top_y) * 0.62);
+    let name_base = top_y + (floor - top_y + cap) / 2.0;
+    sc.text(&n.name, edge, name_base, cap, inner, anchor, Black);
     if !delegation.is_empty() && !top {
-        let (dx, fx, da, fa) = if right {
-            (main_x + main_w - pad, main_x + pad, 1.0, 0.0)
-        } else {
-            (main_x + pad, main_x + main_w - pad, 0.0, 1.0)
-        };
-        sc.text(delegation, dx, bottom_y, small, inner * 0.42, da, Black);
+        let (fx, fa) = if right { (main_x + pad, 0.0) } else { (main_x + main_w - pad, 1.0) };
+        sc.text(delegation, corner_x.0, bottom_y, small, inner * 0.42, corner_x.1, Black);
         sc.text(&footer, fx, bottom_y, small, inner * 0.54, fa, Black);
     } else {
-        sc.text(&footer, main_x + main_w / 2.0, bottom_y, small, inner, 0.5, Black);
+        sc.text(&footer, edge, bottom_y, small, inner, anchor, Black);
+    }
+}
+
+/// Additional board length (preventive) and height, Tables III.2-2 and III.5-2.
+fn plate_size(side: f32) -> (f32, f32) {
+    match side.round() as u32 {
+        ..=30 => (42.0, 10.0),
+        31..=45 => (63.0, 15.0),
+        46..=61 => (85.0, 20.0),
+        62..=71 => (100.0, 25.0),
+        72..=86 => (122.0, 30.0),
+        _ => (152.0, 40.0),
     }
 }
 
 /// Text plate under a square board (Tables 14 and 28). Returns its height.
-fn additional_plate(sc: &mut Scene, text: &str, side: f32, y: f32, width: f32, bg: SignColor, fg: SignColor) -> f32 {
+fn additional_plate(sc: &mut Scene, text: &str, side: f32, x: f32, y: f32, width: f32, bg: SignColor, fg: SignColor) -> f32 {
     if text.is_empty() {
         return 0.0;
     }
-    let h = side / 3.0;
+    let h = plate_size(side).1;
     let (r, line) = square_frame(side);
-    sc.plate(0.0, y, width, h, r, line, bg, fg);
+    sc.plate(x, y, width, h, r, line / 2.0, line, bg, fg);
     let cap = h * 0.45;
-    sc.text(text, width / 2.0, y + (h + cap) / 2.0, cap, width - line * 6.0, 0.5, fg);
+    sc.text(text, x + width / 2.0, y + (h + cap) / 2.0, cap, width - line * 6.0, 0.5, fg);
     h
 }
 
 fn board_width(b: &Board) -> f32 {
     match &b.content {
         Content::Nomenclature(n) if n.panel.is_some() => {
-            b.width + b.height + if n.model == NomenclatureModel::Post { b.height * 0.12 } else { 0.0 }
+            b.width + panel_width(n.model, b.height) + if n.model == NomenclatureModel::Post { b.height * 0.12 } else { 0.0 }
         }
-        Content::Preventive { .. } => b.width * std::f32::consts::SQRT_2,
+        Content::Preventive { plate, .. } => {
+            let diagonal = b.width * std::f32::consts::SQRT_2;
+            if plate.is_empty() { diagonal } else { diagonal.max(plate_size(b.width).0) }
+        }
         _ => b.width,
     }
 }
 
 /// Draws one board with its left edge at x = 0 and returns its height.
 fn board(sc: &mut Scene, b: &Board, y: f32) -> f32 {
+    sc.weight = if b.is_bold() { BOLD } else { REGULAR };
     match &b.content {
         Content::Destination { lines } => {
             destination(sc, b, lines, y);
@@ -351,25 +466,26 @@ fn board(sc: &mut Scene, b: &Board, y: f32) -> f32 {
             let d = side * std::f32::consts::SQRT_2;
             let (r, line) = square_frame(side);
             let c = std::f32::consts::FRAC_1_SQRT_2;
-            let turn = [c, c, -c, c, d / 2.0, y];
+            let full = board_width(b);
+            let turn = [c, c, -c, c, full / 2.0, y];
             let i = line / 2.0;
             sc.add(Path::rounded_rect(0.0, 0.0, side, side, r).transform(turn), Yellow);
             sc.add(Path::rounded_rect(i, i, side - line, side - line, r - i).transform(turn), Black);
             let j = i + line;
             sc.add(Path::rounded_rect(j, j, side - 2.0 * j, side - 2.0 * j, r - j).transform(turn), Yellow);
             let s = side * 0.7;
-            let (x, sy) = ((d - s) / 2.0, y + (d - s) / 2.0);
+            let (x, sy) = ((full - s) / 2.0, y + (d - s) / 2.0);
             match pictogram {
                 Some(f) => sc.pictogram(f, x, sy, s, Black),
                 None => sc.arrow(*arrow, x, sy, s, Black),
             }
-            let extra = additional_plate(sc, plate, side, y + d + 2.0, d, Yellow, Black);
+            let extra = additional_plate(sc, plate, side, (full - plate_size(side).0) / 2.0, y + d + 2.0, plate_size(side).0, Yellow, Black);
             d + if extra > 0.0 { extra + 2.0 } else { 0.0 }
         }
         Content::Service { pictogram, arrow, plate } | Content::Tourist { pictogram, arrow, plate } => {
             let side = b.width;
             let (r, line) = square_frame(side);
-            sc.plate(0.0, y, side, side, r, line, Blue, White);
+            sc.plate(0.0, y, side, side, r, line / 2.0, line, Blue, White);
             let s = side * if *arrow == Arrow::None { 0.7 } else { 0.48 };
             let py = y + if *arrow == Arrow::None { (side - s) / 2.0 } else { side * 0.1 };
             match pictogram {
@@ -377,7 +493,7 @@ fn board(sc: &mut Scene, b: &Board, y: f32) -> f32 {
                 None => sc.add(Path::rounded_rect((side - s) / 2.0, py, s, s, s * 0.08), White),
             }
             sc.arrow(*arrow, side * 0.36, y + side * 0.62, side * 0.28, White);
-            side + additional_plate(sc, plate, side, y + side, side, Blue, White)
+            side + additional_plate(sc, plate, side, 0.0, y + side, side, Blue, White)
         }
     }
 }

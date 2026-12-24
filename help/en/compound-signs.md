@@ -8,28 +8,36 @@ A compound sign is a stack of boards. Each board is a layer in the sidebar, draw
 2. Type Champotón in "Text". Choose the ↑ arrow and put it on the left.
 3. Turn on "Route Shield", type 180 and keep it on the left.
 4. Press "Add Line". Type Escárcega, arrow →, on the right.
-5. Set the board to 244 × 72 cm with 20 cm letters.
-6. Press "+ Street". Type Av. Solidaridad in "Street name" and clear the other texts.
-7. Choose "On wall", then set 200 × 30 cm with 16 cm letters.
-8. Turn on "Separate panel", choose ↔, put it on the right and clear the municipality.
+5. Set the board to a width of 305 cm, a height of 122 cm and 26 cm letters (elevated board sizes).
+6. Press "+ Street" and choose "Elevated". Type Av. Solidaridad in "Street name": elevated signs hold a single line.
+7. Set a width of 215 cm and a height of 45 cm, with 20 cm letters.
+8. Turn on "Separate panel", choose ↔ and put it on the right. With the panel (90 cm), the plate is as long as the destination board.
 9. Export: File ▸ Export as SVG… or Export as DWG….
 
-Example file: examples/sid-street.rotulo
+Example file: examples/sid-street.senalero
 
 ## Example 2: destinations with U-turns
 
 1. First board: Aguascalientes, ↑ arrow on the right, shield 70 on the right.
-2. Set 244 × 40 cm with 20 cm letters.
+2. Set a width of 300 cm and a height of 40 cm, with 20 cm letters.
 3. Duplicate the board (Ctrl+D; ⌘D on macOS).
 4. In the copy type Durango, ↶ arrow on the left, shield 45 with suffix D on the left.
 5. Duplicate the copy and change the text to Zacatecas.
 6. Use "Up" and "Down" to reorder boards. The circle hides or shows each layer.
 
-Example file: examples/u-turn.rotulo
+Example file: examples/u-turn.senalero
 
 ## Street names in Aguascalientes
 
 Without a separate panel, the "Borough" field is aligned to the corner you choose. With a separate panel, the panel shows municipality and direction, and the borough is not drawn.
+
+## Letter weight
+
+Signs use the bold weights (Series 1 to 3) by default. Street names and boards with "Cycle Route" turned on use the regular weight (Series 4). The "Bold" button changes the weight of the selected board.
+
+## Route shields
+
+With "Route Shield" on, choose "Federal", "State" (with the state abbreviation) or "Rural".
 
 ## Before manufacturing
 

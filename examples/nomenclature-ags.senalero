@@ -3,13 +3,15 @@
     {
       "width": 90.0,
       "height": 40.0,
-      "letter": 8.0,
+      "letter": 10.0,
       "visible": true,
+      "cycle_route": false,
+      "bold": null,
       "content": {
         "Nomenclature": {
           "model": "Post",
           "street_type": "Avenida",
-          "name": "Francisco I. Madero",
+          "name": "Madero",
           "neighborhood": "Zona Centro",
           "postal_code": "20000",
           "delegation": "Delegación Morelos",

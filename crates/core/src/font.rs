@@ -8,6 +8,10 @@ const DATA: &[u8] = include_bytes!("../../../assets/fonts/Mexico-VF.ttf");
 const CAP: f32 = 718.0;
 pub const WIDTH_NORMAL: f32 = 100.0;
 pub const WIDTH_MIN: f32 = 90.8;
+/// Weight of Series 1 to 3.
+pub const BOLD: f32 = 700.0;
+/// Weight of Series 4.
+pub const REGULAR: f32 = 400.0;
 
 struct Pen {
     path: Path,

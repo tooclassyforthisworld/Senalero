@@ -1,0 +1,83 @@
+{
+  "boards": [
+    {
+      "width": 300.0,
+      "height": 56.0,
+      "letter": 25.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Destination": {
+          "lines": [
+            {
+              "text": "Zacatecas",
+              "arrow": "Right",
+              "arrow_side": "Right",
+              "shield": {
+                "kind": "Federal",
+                "state": "AGS",
+                "number": "45",
+                "suffix": "",
+                "side": "Left"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "width": 300.0,
+      "height": 56.0,
+      "letter": 25.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Destination": {
+          "lines": [
+            {
+              "text": "Calvillo",
+              "arrow": "Right",
+              "arrow_side": "Right",
+              "shield": {
+                "kind": "State",
+                "state": "AGS",
+                "number": "70",
+                "suffix": "",
+                "side": "Left"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "width": 300.0,
+      "height": 56.0,
+      "letter": 25.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Destination": {
+          "lines": [
+            {
+              "text": "El Salitre",
+              "arrow": "Right",
+              "arrow_side": "Right",
+              "shield": {
+                "kind": "Rural",
+                "state": "AGS",
+                "number": "12",
+                "suffix": "",
+                "side": "Left"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "gap": 4.0
+}

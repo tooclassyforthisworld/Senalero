@@ -8,28 +8,36 @@ Una señal compuesta es una pila de tableros. Cada tablero es una capa del panel
 2. En «Texto» escriba Champotón. Elija la flecha ↑ y póngala a la izquierda.
 3. Active «Escudo de ruta», escriba 180 y déjelo a la izquierda.
 4. Pulse «Añadir renglón». Escriba Escárcega, flecha →, a la derecha.
-5. Ajuste el tablero a 244 × 72 cm con letra de 20 cm.
-6. Pulse «+ Calle». En «Nombre de vía» escriba Av. Solidaridad y borre los demás textos.
-7. Elija «Adosada» y luego fije 200 × 30 cm con letra de 16 cm.
-8. Active «Panel independiente», elija ↔, póngalo a la derecha y borre la demarcación.
+5. Ajuste el tablero a una anchura de 305 cm, una altura de 122 cm y letra de 26 cm (medidas de tablero elevado).
+6. Pulse «+ Calle» y elija «Elevada». En «Nombre de vía» escriba Av. Solidaridad: la señal elevada lleva un solo renglón.
+7. Fije 215 cm de anchura y 45 cm de altura, con letra de 20 cm.
+8. Active «Panel independiente», elija ↔ y póngalo a la derecha. Junto con el panel (90 cm), la placa mide lo mismo que el tablero de destino.
 9. Exporte: Archivo ▸ Exportar como SVG… o Exportar como DWG….
 
-Archivo de ejemplo: examples/sid-street.rotulo
+Archivo de ejemplo: examples/sid-street.senalero
 
 ## Ejemplo 2: destinos con vuelta en U
 
 1. Primer tablero: Aguascalientes, flecha ↑ a la derecha, escudo 70 a la derecha.
-2. Mida 244 × 40 cm con letra de 20 cm.
+2. Mida 300 cm de anchura por 40 cm de altura, con letra de 20 cm.
 3. Duplique el tablero (Ctrl+D; en macOS, ⌘D).
 4. En la copia escriba Durango, flecha ↶ a la izquierda, escudo 45 con sufijo D a la izquierda.
 5. Duplique la copia y cambie el texto a Zacatecas.
 6. Use «Subir» y «Bajar» para ordenar los tableros. El círculo oculta o muestra cada capa.
 
-Archivo de ejemplo: examples/u-turn.rotulo
+Archivo de ejemplo: examples/u-turn.senalero
 
 ## Nomenclatura en Aguascalientes
 
 Sin panel independiente, el campo «Delegación» se alinea a la esquina que elija. Con panel independiente, el panel muestra la demarcación y el sentido, y la delegación no se dibuja.
+
+## Peso de la letra
+
+Las señales usan de manera predeterminada los pesos en negrita (series 1 a 3). La nomenclatura y las señales con «Ruta ciclista» activado usan el peso regular (serie 4). El botón «Negrita» cambia el peso del tablero seleccionado.
+
+## Escudos de ruta
+
+Con «Escudo de ruta» activado, elija «Federal», «Estatal» (con la abreviatura de la entidad) o «Rural».
 
 ## Antes de fabricar
 

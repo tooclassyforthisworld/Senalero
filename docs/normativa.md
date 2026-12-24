@@ -1,26 +1,39 @@
 # Estado normativo
 
-Fuente consultada: [NOM-034-SCT2/SEDATU-2022](https://micrs.sct.gob.mx/images/DireccionesGrales/DGST/Normas_Oficiales_Mexicanas/NOM-034-SCT2_SEDATU-2022.pdf), mediante extracción automática de partes del texto; conviene cotejar las cifras con el PDF.
+Fuentes: *Manual de Señalización y Dispositivos para el Control del Tránsito en Calles y Carreteras* (PDF de 2023 aportado al proyecto; las páginas citadas son las impresas) y [NOM-034-SCT2/SEDATU-2022](https://micrs.sct.gob.mx/images/DireccionesGrales/DGST/Normas_Oficiales_Mexicanas/NOM-034-SCT2_SEDATU-2022.pdf). El cotejo se hizo sobre texto extraído y una muestra de figuras, no sobre el documento completo.
 
-## Tomado de la norma
+## Cotejado con el Manual
 
-- Áreas de color CIE (tabla 16).
-- SID bajas: alturas 30/40/56 cm, letra 16/20/25, radio 2/3/4, filete 1/1.5/2 (tabla 22).
-- Nomenclatura: 90×40, 80×35, 70×30 y 300–360×45 cm (tabla 21).
-- Tableros cuadrados SP y SIS/SIT y sus radios y filetes (tablas 13 y 27).
-- Tableros adicionales: altura de un renglón (tablas 14 y 28).
+| Elemento | Valor aplicado | Fuente |
+|---|---|---|
+| Destino bajo | alturas 30/40/56; letra 16/20/25; radio 2/3/4; filete 1/1.5/2; margen al escudo o flecha 2/3/4; escudo y flecha 24/30/37.5 | Tablas III.4-10 |
+| Destino elevado (letra ≥ 26) | 244×122, 366×152, 488×244; letra 26/30/35; radio 8; filete 4; escudo 52/60/70; flecha 39/45/52.5 | Tabla III.4-11 |
+| Separación del filete a la orilla en destino | igual al ancho del filete | Apéndice A5.3.2 |
+| Nomenclatura | 90×40 y 40×40; 80×35 y 35×35; 70×30 y 35×30; elevada 300 a 360×45 | Tabla III.4-2 |
+| Filete de nomenclatura | 1 cm, con marco de 1 cm; radio 2 (elevada: filete 4, radio 8) | pág. 229 y tabla III.4-2 |
+| Letras de nomenclatura | tipo, localidad y C.P. 3 cm; nombre 10/8/7 cm; serie 4 | Tabla III.4-8, pág. 256 |
+| Justificación de nomenclatura | hacia el poste o la unión de los tableros; elevada centrada y en un renglón | págs. 256 y 258 |
+| Preventivas, turísticas y de servicios | lados 30 a 117; radio y filete | Tablas III.2-1 y III.5-1 |
+| Tableros adicionales de un renglón | 42×10 a 152×40 (preventivas); 30×10 a 117×40 | Tablas III.2-2 y III.5-2 |
+| Escudos | federal y estatal 45×60; rural 60×62.2; negro sobre blanco; abreviaturas de entidad | Figuras III.4-23 a 26, tabla III.4-9 |
+| Colores | áreas CIE | tabla III.2-4 (coincide con la tabla 16 de la NOM-034) |
 
-## Elegido por la aplicación (no verificado)
+## Contradicciones encontradas en el Manual
 
-- Anchos de tableros SID (178, 239, 300 cm) y separaciones internas.
-- Alturas de texto, margen y posición de la franja en nomenclatura; grosor de sus filetes.
-- Dibujo de flechas y del escudo federal (trazos propios, no los oficiales).
+- **Filete de destino:** el apéndice A5 indica 2 cm para tableros de 40 cm y 3 cm para elevados; las tablas III.4-10 y III.4-11 indican 1.5 y 4 cm. Se siguieron las tablas.
+- **Letra de la nomenclatura elevada:** las figuras III.4-21 y 22 dicen serie 4; el texto de la pág. 258 dice «preferentemente Serie 1». Se usa el peso regular; el botón «Negrita» permite cambiarlo.
+
+## Elegido por la aplicación (no viene del Manual consultado)
+
+- Peso regular en rutas ciclistas (requisito del proyecto).
+- Trazo de los escudos: calcado a la vista de las figuras, no es el archivo oficial. Flechas: trazos propios.
+- Separación a la orilla en preventivas, turísticas y de servicios (medio filete).
+- Anchura del panel de flecha en nomenclatura elevada (el doble de la altura).
 - Posición del campo de delegación (requisito local).
-- Letra de los tableros adicionales y tamaño del símbolo.
+- Altura de letra de los tableros adicionales y tamaño del símbolo.
 
 ## Pendiente
 
-- El Manual de Señalización no se consultó.
 - NOM-086-SCT2-2023 (zonas de obra), NOM-036-SCT2-2023 (rampas de emergencia), NOM-033-SCT2-2024 y NOM-037-SICT2-2026 (barreras de protección) no se revisaron ni se aplican.
 - No incluye el catálogo de claves SP/SII/SIS/SIT ni sus pictogramas: se importan como SVG (solo rellenos, en un color).
-- Escudos estatales y rurales, tableros diagramáticos, anchos adicionales para dos o más renglones, cruz roja de SIS-4/17.
+- Escudos de cuota federal (SII-8), de ruta ciclista (SII-16) y de vías urbanas; tableros diagramáticos; tableros adicionales de dos o tres renglones; cruz roja de SIS-4/17.

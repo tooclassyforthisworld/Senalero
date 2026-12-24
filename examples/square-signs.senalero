@@ -5,6 +5,8 @@
       "height": 71.0,
       "letter": 8.875,
       "visible": true,
+      "cycle_route": false,
+      "bold": null,
       "content": {
         "Preventive": {
           "arrow": "UTurnLeft",
@@ -18,6 +20,8 @@
       "height": 71.0,
       "letter": 8.875,
       "visible": true,
+      "cycle_route": false,
+      "bold": null,
       "content": {
         "Service": {
           "pictogram": null,
@@ -31,6 +35,8 @@
       "height": 71.0,
       "letter": 8.875,
       "visible": true,
+      "cycle_route": false,
+      "bold": null,
       "content": {
         "Tourist": {
           "pictogram": null,

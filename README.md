@@ -1,11 +1,11 @@
-# Rótulo
+# Señalero
 
-Editor de señales de tránsito y nomenclatura vial de México. Rust + GPUI, tipografía México, exportación a SVG y DWG. **Versión 0.1.0: prototipo funcional, no validado para fabricación.**
+Editor de señales de tránsito y nomenclatura vial de México. Rust + GPUI, tipografía México, exportación a SVG y DWG. **Versión 0.2.0: prototipo funcional, no validado para fabricación.**
 
 ```sh
 # Debian/Ubuntu
 sudo apt install libxcb1-dev libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev libfreetype-dev libfontconfig-dev mesa-vulkan-drivers
-cargo run --release -p rotulo -- examples/u-turn.rotulo
+cargo run --release -p senalero -- examples/u-turn.senalero
 cargo test
 ```
 
@@ -19,8 +19,8 @@ RUSTC_BOOTSTRAP=1 RUSTFLAGS="-Zcrate-attr=feature(trim_prefix_suffix,drop_guard)
 
 - `crates/core`: modelo, maquetación en cm, SVG, DWG (crate `acadrust`), lector de .po.
 - `crates/app`: interfaz GPUI.
-- `po/`: plantilla `rotulo.pot` y `es.po` (componente gettext bilingüe en Weblate: máscara `po/*.po`, plantilla `po/rotulo.pot`).
-- `help/`: ayuda integrada (F1). `examples/`: `cargo run -p rotulo-core --example gallery`.
+- `po/`: plantilla `senalero.pot` y `es.po` (componente gettext bilingüe en Weblate: máscara `po/*.po`, plantilla `po/senalero.pot`).
+- `help/`: ayuda integrada (F1). `examples/`: `cargo run -p senalero-core --example gallery`.
 - `docs/diseno.md`: diseño de interfaz. `docs/normativa.md`: qué está verificado y qué no.
 
 ## Licencias

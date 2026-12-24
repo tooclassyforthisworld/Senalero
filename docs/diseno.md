@@ -1,8 +1,8 @@
-# Diseño de Rótulo
+# Diseño de Señalero
 
 ## Nombre
 
-**Rótulo**: sustantivo corto, de una palabra, que describe lo que se produce (GNOME HIG, «App Naming»). ID: `io.github.tooclassyforthisworld.Rotulo`. No se ha hecho búsqueda de marcas ni de otras aplicaciones con el mismo nombre.
+**Señalero**: nombre corto, de una palabra, que alude a lo que se produce: señales (GNOME HIG, «App Naming»). ID: `io.github.tooclassyforthisworld.Senalero`. No se ha hecho búsqueda de marcas ni de otras aplicaciones con el mismo nombre.
 
 ## Paleta de la interfaz (libadwaita)
 
@@ -22,7 +22,7 @@ Aproximaciones sRGB. La norma define áreas CIE x,y (tabla 16) y las pruebas com
 
 | Color | sRGB | Uso |
 |---|---|---|
-| Blanco | #FFFFFF | Leyendas, nomenclatura, escudos |
+| Blanco | #FFFFFF | Leyendas, nomenclatura, fondo de escudos |
 | Negro | #000000 | Nomenclatura, preventivas |
 | Verde | #006B47 | SID |
 | Azul | #0050A4 | SIS, SII de servicios, SIT |
@@ -45,24 +45,25 @@ Barra de herramientas: cinco grupos (documento, insertar, historial, vista, expo
 ## Panel lateral
 
 1. **Capas**: un renglón por tablero, visibilidad, subir, bajar, duplicar, eliminar.
-2. **Dimensiones**: medidas normativas de un clic; ancho, alto y altura de letra.
-3. **Contenido**, según el tipo: textos, flechas, escudos, modelo de nomenclatura, pictograma SVG, tablero adicional.
+2. **Dimensiones**: medidas normativas de un clic; anchura, altura y altura de letra; botones «Negrita» y «Ruta ciclista».
+3. **Contenido**, según el tipo: textos, flechas, escudos (federal, estatal o rural), modelo de nomenclatura, pictograma SVG, tablero adicional.
 
-### Ejemplo: nomenclatura de Aguascalientes (`examples/nomenclature-ags.rotulo`)
+### Ejemplo: nomenclatura de Aguascalientes (`examples/nomenclature-ags.senalero`)
 
 ```
 Capas
-  ● [SII · Francisco I. Madero]
+  ● [SII · Madero]
     Subir  Bajar  Duplicar  Eliminar
 Dimensiones (cm)
   [90 × 40]  80 × 35
-  Ancho            90
-  Alto             40
-  Altura de letra  8
+  Anchura          90
+  Altura           40
+  Altura de letra  10
+  Negrita (apagado)
 Señal de nomenclatura
   [En poste]  Adosada  Elevada
   Tipo de vía      Avenida
-  Nombre de vía    Francisco I. Madero
+  Nombre de vía    Madero
   Fraccionamiento  Zona Centro
   Código postal    20000
 Panel de sentido
@@ -84,7 +85,7 @@ En macOS se usa la barra global; en Linux y Windows, una barra dentro de la vent
 | File / Archivo | Save As… | Guardar como… | `Ctrl/⌘+Shift+S` |
 | File / Archivo | Export as SVG… | Exportar como SVG… | `Ctrl/⌘+E` |
 | File / Archivo | Export as DWG… | Exportar como DWG… | `Ctrl/⌘+Shift+E` |
-| File / Archivo | Quit Rótulo | Salir de Rótulo | `Ctrl/⌘+Q` |
+| File / Archivo | Quit Señalero | Salir de Señalero | `Ctrl/⌘+Q` |
 | Edit / Editar | Undo | Deshacer | `Ctrl/⌘+Z` |
 | Edit / Editar | Redo | Rehacer | `Ctrl/⌘+Shift+Z` |
 | Edit / Editar | Duplicate Board | Duplicar tablero | `Ctrl/⌘+D` |
@@ -103,6 +104,6 @@ En macOS se usa la barra global; en Linux y Windows, una barra dentro de la vent
 | View / Ver | Show Grid | Mostrar la retícula | `Ctrl/⌘+'` |
 | View / Ver | Show Sidebar | Mostrar el panel lateral | `F9` |
 | View / Ver | Switch Language | Cambiar de idioma | `Ctrl/⌘+Shift+L` |
-| Help / Ayuda | Rótulo Help | Ayuda de Rótulo | `F1` |
+| Help / Ayuda | Señalero Help | Ayuda de Señalero | `F1` |
 
 Además: `Esc` cierra menús y ayuda. En los campos de texto: copiar, cortar, pegar, seleccionar todo, Inicio y Fin.

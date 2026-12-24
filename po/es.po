@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: rotulo 0.1.0\n"
+"Project-Id-Version: senalero 0.2.0\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -39,8 +39,8 @@ msgstr "Exportar como SVG…"
 msgid "Export as DWG…"
 msgstr "Exportar como DWG…"
 
-msgid "Quit Rótulo"
-msgstr "Salir de Rótulo"
+msgid "Quit Señalero"
+msgstr "Salir de Señalero"
 
 msgid "Undo"
 msgstr "Deshacer"
@@ -96,8 +96,8 @@ msgstr "Mostrar el panel lateral"
 msgid "Switch Language"
 msgstr "Cambiar de idioma"
 
-msgid "Rótulo Help"
-msgstr "Ayuda de Rótulo"
+msgid "Señalero Help"
+msgstr "Ayuda de Señalero"
 
 msgid "New"
 msgstr "Nuevo"
@@ -157,10 +157,10 @@ msgid "Dimensions (cm)"
 msgstr "Dimensiones (cm)"
 
 msgid "Width"
-msgstr "Ancho"
+msgstr "Anchura"
 
 msgid "Height"
-msgstr "Alto"
+msgstr "Altura"
 
 msgid "Letter height"
 msgstr "Altura de letra"
@@ -272,3 +272,18 @@ msgstr "No se pudo cargar el pictograma:"
 
 msgid "Untitled Document"
 msgstr "Documento sin título"
+
+msgid "Bold"
+msgstr "Negrita"
+
+msgid "Cycle Route"
+msgstr "Ruta ciclista"
+
+msgid "Federal"
+msgstr "Federal"
+
+msgid "State"
+msgstr "Estatal"
+
+msgid "Rural"
+msgstr "Rural"

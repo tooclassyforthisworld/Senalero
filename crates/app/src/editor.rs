@@ -7,8 +7,8 @@ use gpui::{
     PathPromptOptions, PromptLevel, SharedString, Stateful, Subscription, Window, div, img,
     prelude::*, px,
 };
-use rotulo_core::layout::Warning;
-use rotulo_core::*;
+use senalero_core::layout::Warning;
+use senalero_core::*;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
@@ -259,14 +259,26 @@ impl Editor {
             Content::Destination { lines } => {
                 for (i, l) in lines.iter().enumerate() {
                     fields.push(Field::LineText(i));
-                    if l.shield.is_some() {
-                        fields.extend([Field::ShieldNumber(i), Field::ShieldSuffix(i)]);
+                    if let Some(s) = &l.shield {
+                        fields.push(Field::ShieldNumber(i));
+                        if s.kind != ShieldKind::Rural {
+                            fields.push(Field::ShieldSuffix(i));
+                        }
                     }
                 }
             }
             Content::Nomenclature(n) => {
-                fields.extend([Field::StreetType, Field::Name, Field::Neighborhood, Field::PostalCode]);
-                fields.push(if n.panel.is_some() { Field::Area } else { Field::Delegation });
+                // Elevated signs hold only the name (and the corner text).
+                let elevated = n.model == NomenclatureModel::Elevated;
+                fields.push(Field::Name);
+                if !elevated {
+                    fields.extend([Field::StreetType, Field::Neighborhood, Field::PostalCode]);
+                }
+                if n.panel.is_none() {
+                    fields.push(Field::Delegation);
+                } else if !elevated {
+                    fields.push(Field::Area);
+                }
             }
             _ => fields.push(Field::Plate),
         }
@@ -370,7 +382,7 @@ impl Editor {
         };
         match data.and_then(|d| std::fs::write(path, d).map_err(|e| e.to_string())) {
             Ok(()) => {
-                if extension == "rotulo" {
+                if extension == "senalero" {
                     self.saved = self.doc.to_json();
                     self.path = Some(path.into());
                 }
@@ -436,7 +448,8 @@ impl Editor {
         let mut row = div().flex().flex_wrap().gap_1().pb_1();
         for (label, value) in options.iter().copied() {
             let set = set.clone();
-            let text = if label.chars().any(char::is_alphabetic) { self.t(label) } else { label.into() };
+            let translate = label.chars().any(char::is_alphabetic) && !STATES.contains(&label);
+            let text = if translate { self.t(label) } else { label.into() };
             row = row.child(
                 self.button(format!("{id}-{label}"), text, value == current)
                     .on_click(cx.listener(move |this, _, _, cx| this.change(cx, |b| set(b, value)))),
@@ -520,6 +533,19 @@ impl Editor {
             .child(self.field(tk("Height"), Field::Height))
             .child(self.field(tk("Letter height"), Field::Letter));
 
+        // Weight: bold series unless it is a street name or a cycle route.
+        let (bold, cycle) = (b.is_bold(), b.cycle_route);
+        let mut weight = div().flex().flex_wrap().gap_1().pt_1().child(
+            self.button("bold", self.t("Bold"), bold)
+                .on_click(cx.listener(move |this, _, _, cx| this.change(cx, |b| b.bold = Some(!bold)))),
+        );
+        if !matches!(b.content, Content::Nomenclature(_)) {
+            weight = weight.child(self.button("cycle", self.t("Cycle Route"), cycle).on_click(cx.listener(
+                move |this, _, _, cx| this.change(cx, |b| (b.cycle_route, b.bold) = (!cycle, None)),
+            )));
+        }
+        panel = panel.child(weight);
+
         const ARROWS: [(&str, Arrow); 8] = [
             ("∅", Arrow::None), ("↑", Arrow::Up), ("←", Arrow::Left), ("→", Arrow::Right),
             ("↖", Arrow::UpLeft), ("↗", Arrow::UpRight), ("↶", Arrow::UTurnLeft), ("↷", Arrow::UTurnRight),
@@ -548,22 +574,41 @@ impl Editor {
                                     line(b, i, |l| {
                                         l.shield = match l.shield {
                                             Some(_) => None,
-                                            None => Some(Shield { number: "45".into(), suffix: String::new(), side: Side::Left }),
+                                            None => Some(Shield::new(ShieldKind::Federal, "45", "", Side::Left)),
                                         }
                                     })
                                 })
                             },
                         )));
                     if let Some(s) = &l.shield {
+                        const KINDS: [(&str, ShieldKind); 3] = [
+                            ("Federal", ShieldKind::Federal),
+                            ("State", ShieldKind::State),
+                            ("Rural", ShieldKind::Rural),
+                        ];
+                        let _ = (tk("Federal"), tk("State"), tk("Rural"));
+                        fn shield(b: &mut Board, i: usize, f: impl FnOnce(&mut Shield)) {
+                            line(b, i, |l| {
+                                if let Some(s) = &mut l.shield {
+                                    f(s)
+                                }
+                            })
+                        }
+                        panel = panel.child(div().pt_1().child(self.choices(format!("kind{i}"), &KINDS, s.kind, cx, move |b, v| {
+                            shield(b, i, |s| s.kind = v)
+                        })));
+                        if s.kind == ShieldKind::State {
+                            let states: Vec<(&'static str, &'static str)> = STATES.iter().map(|a| (*a, *a)).collect();
+                            let current = STATES.iter().copied().find(|a| *a == s.state).unwrap_or("");
+                            panel = panel.child(self.choices(format!("state{i}"), &states, current, cx, move |b, v| {
+                                shield(b, i, |s| s.state = v.into())
+                            }));
+                        }
                         panel = panel
                             .child(self.field(tk("Route number"), Field::ShieldNumber(i)))
                             .child(self.field(tk("Suffix"), Field::ShieldSuffix(i)))
                             .child(self.choices(format!("sside{i}"), &SIDES, s.side, cx, move |b, v| {
-                                line(b, i, |l| {
-                                    if let Some(s) = &mut l.shield {
-                                        s.side = v
-                                    }
-                                })
+                                shield(b, i, |s| s.side = v)
                             }));
                     }
                 }
@@ -851,7 +896,7 @@ impl Render for Editor {
         let zoom = format!("{}{}%", (self.zoom * 100.0).round(), if self.lang.spanish { "\u{a0}" } else { "" });
         let name = self.path.as_ref().and_then(|p| p.file_name()).and_then(|f| f.to_str()).map(str::to_string)
             .unwrap_or_else(|| self.t("Untitled Document"));
-        window.set_window_title(&format!("{name}{} — Rótulo", if self.dirty() { " •" } else { "" }));
+        window.set_window_title(&format!("{name}{} — Señalero", if self.dirty() { " •" } else { "" }));
 
         let body = if self.help {
             let text = if self.lang.spanish {
@@ -902,12 +947,12 @@ impl Render for Editor {
             }))
             .on_action(cx.listener(|this, _: &Save, w, cx| match this.path.clone() {
                 Some(p) => {
-                    this.write(&p, "rotulo");
+                    this.write(&p, "senalero");
                     cx.notify();
                 }
-                None => this.save_as_prompt("rotulo", w, cx),
+                None => this.save_as_prompt("senalero", w, cx),
             }))
-            .on_action(cx.listener(|this, _: &SaveAs, w, cx| this.save_as_prompt("rotulo", w, cx)))
+            .on_action(cx.listener(|this, _: &SaveAs, w, cx| this.save_as_prompt("senalero", w, cx)))
             .on_action(cx.listener(|this, _: &ExportSvg, w, cx| this.save_as_prompt("svg", w, cx)))
             .on_action(cx.listener(|this, _: &ExportDwg, w, cx| this.save_as_prompt("dwg", w, cx)))
             .on_action(cx.listener(|this, _: &Quit, w, cx| {

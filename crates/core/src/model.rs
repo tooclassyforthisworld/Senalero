@@ -20,12 +20,43 @@ pub enum Side {
     Right,
 }
 
+/// Route shield family (SII-7 federal, SII-9 state, SII-10 rural road).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub enum ShieldKind {
+    #[default]
+    Federal,
+    State,
+    Rural,
+}
+
+/// State abbreviations, Manual Table III.4-9.
+pub const STATES: [&str; 32] = [
+    "AGS", "BC", "BCS", "CAM", "COAH", "COL", "CHIS", "CHIH", "DGO", "CDMX", "GTO", "GRO", "HGO",
+    "JAL", "MEX", "MICH", "MOR", "NAY", "NL", "OAX", "PUE", "QRO", "QROO", "SLP", "SIN", "SON",
+    "TAB", "TAM", "TLAX", "VER", "YUC", "ZAC",
+];
+
+fn default_state() -> String {
+    STATES[0].into()
+}
+
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Shield {
+    #[serde(default)]
+    pub kind: ShieldKind,
+    /// Abbreviation shown on state shields.
+    #[serde(default = "default_state")]
+    pub state: String,
     pub number: String,
     /// Small letter under the number, e.g. "D" for toll roads.
     pub suffix: String,
     pub side: Side,
+}
+
+impl Shield {
+    pub fn new(kind: ShieldKind, number: &str, suffix: &str, side: Side) -> Self {
+        Shield { kind, state: default_state(), number: number.into(), suffix: suffix.into(), side }
+    }
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -97,6 +128,12 @@ pub struct Board {
     /// Capital letter height in cm.
     pub letter: f32,
     pub visible: bool,
+    /// Sign for a cycle route: defaults to the regular weight.
+    #[serde(default)]
+    pub cycle_route: bool,
+    /// Explicit weight choice; `None` follows the kind of sign.
+    #[serde(default)]
+    pub bold: Option<bool>,
     pub content: Content,
 }
 
@@ -107,17 +144,22 @@ pub struct Document {
     pub gap: f32,
 }
 
-/// Standard sizes (width, height, letter height) from NOM-034 Tables 21 to 28.
+/// Standard sizes (width, height, letter height) from the Manual: Tables
+/// III.2-1, III.4-2, III.4-8, III.4-10, III.4-11 and III.5-1.
 pub fn presets(content: &Content) -> Vec<(f32, f32, f32)> {
     match content {
         Content::Destination { lines } => {
             let n = lines.len().max(1) as f32;
-            // Table 22 gives the height of one line; widths are free.
-            vec![(178.0, 30.0 * n, 16.0), (239.0, 40.0 * n, 20.0), (300.0, 56.0 * n, 25.0)]
+            // Low boards are one per line; elevated sizes are whole boards.
+            let low = [(147.0, 30.0, 16.0), (178.0, 30.0, 16.0), (178.0, 40.0, 20.0), (239.0, 40.0, 20.0), (239.0, 56.0, 25.0), (300.0, 56.0, 25.0)];
+            low.iter()
+                .map(|&(w, h, l)| (w, h * n, l))
+                .chain([(244.0, 122.0, 26.0), (366.0, 152.0, 30.0), (488.0, 244.0, 35.0)])
+                .collect()
         }
         Content::Nomenclature(n) => match n.model {
-            NomenclatureModel::Post => vec![(90.0, 40.0, 8.0), (80.0, 35.0, 7.0)],
-            NomenclatureModel::Wall => vec![(70.0, 30.0, 7.5)],
+            NomenclatureModel::Post => vec![(90.0, 40.0, 10.0), (80.0, 35.0, 8.0)],
+            NomenclatureModel::Wall => vec![(70.0, 30.0, 7.0)],
             NomenclatureModel::Elevated => vec![(300.0, 45.0, 20.0), (360.0, 45.0, 20.0)],
         },
         _ => [30.0, 45.0, 61.0, 71.0, 86.0, 117.0].map(|s| (s, s, s / 8.0)).to_vec(),
@@ -128,12 +170,19 @@ impl Board {
     pub fn new(content: Content) -> Self {
         let all = presets(&content);
         let pick = match content {
-            Content::Destination { .. } => 1,
+            Content::Destination { .. } => 3,
             Content::Nomenclature(_) => 0,
             _ => 3,
         };
         let (width, height, letter) = all[pick.min(all.len() - 1)];
-        Board { width, height, letter, visible: true, content }
+        Board { width, height, letter, visible: true, cycle_route: false, bold: None, content }
+    }
+
+    /// Series 1 to 3 (bold) for every sign except street names and cycle
+    /// routes, which use Series 4 unless the person says otherwise.
+    pub fn is_bold(&self) -> bool {
+        let regular = self.cycle_route || matches!(self.content, Content::Nomenclature(_));
+        self.bold.unwrap_or(!regular)
     }
 
     pub fn destination(text: &str) -> Self {
@@ -151,7 +200,7 @@ impl Board {
         Self::new(Content::Nomenclature(Nomenclature {
             model: NomenclatureModel::Post,
             street_type: "Avenida".into(),
-            name: "Francisco I. Madero".into(),
+            name: "Madero".into(),
             neighborhood: "Zona Centro".into(),
             postal_code: "20000".into(),
             delegation: "Delegación Morelos".into(),

@@ -1,5 +1,5 @@
 use acadrust::{DwgReader, EntityType};
-use rotulo_core::*;
+use senalero_core::*;
 
 #[test]
 fn svg_is_self_contained() {
@@ -15,7 +15,7 @@ fn svg_is_self_contained() {
 fn dwg_reads_back() {
     let doc = Document { boards: vec![Board::destination("Aguascalientes"), Board::nomenclature()], gap: 2.0 };
     let scene = layout(&doc);
-    let path = std::env::temp_dir().join(format!("rotulo-test-{}.dwg", std::process::id()));
+    let path = std::env::temp_dir().join(format!("senalero-test-{}.dwg", std::process::id()));
     std::fs::write(&path, dwg::to_dwg(&scene).unwrap()).unwrap();
     let cad = DwgReader::from_file(&path).unwrap().read().unwrap();
     std::fs::remove_file(path).unwrap();
@@ -46,4 +46,35 @@ fn delegation_only_without_direction_panel() {
     let Content::Nomenclature(n) = &mut doc.boards[0].content else { panic!() };
     n.delegation = "Delegación Morelos".into();
     assert_eq!(shapes(&doc), without_text);
+}
+
+#[test]
+fn bold_by_default_except_street_names_and_cycle_routes() {
+    let mut sid = Board::destination("Calvillo");
+    assert!(sid.is_bold());
+    assert!(Board::preventive().is_bold());
+    assert!(!Board::nomenclature().is_bold());
+    sid.cycle_route = true;
+    assert!(!sid.is_bold());
+    sid.bold = Some(true);
+    assert!(sid.is_bold());
+}
+
+#[test]
+fn every_shield_draws_and_older_documents_open() {
+    let mut doc = Document { boards: vec![Board::destination("Calvillo")], gap: 2.0 };
+    for kind in [ShieldKind::Federal, ShieldKind::State, ShieldKind::Rural] {
+        let Content::Destination { lines } = &mut doc.boards[0].content else { panic!() };
+        lines[0].shield = Some(Shield::new(kind, "70", "D", Side::Left));
+        assert!(layout(&doc).warnings.is_empty());
+    }
+    // Files written by 0.1.0 have no weight, shield kind or state.
+    let mut old: serde_json::Value = serde_json::from_str(&doc.to_json()).unwrap();
+    let board = old["boards"][0].as_object_mut().unwrap();
+    board.remove("bold");
+    board.remove("cycle_route");
+    let shield = board["content"]["Destination"]["lines"][0]["shield"].as_object_mut().unwrap();
+    shield.remove("kind");
+    shield.remove("state");
+    assert!(Document::from_json(&old.to_string()).is_ok());
 }

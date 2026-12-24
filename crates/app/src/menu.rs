@@ -1,7 +1,7 @@
 //! Actions, keyboard shortcuts and the menu structure shared by the native
 //! menu bar (macOS) and the in-window one (Linux, Windows).
 use gpui::{Action, App, KeyBinding, Menu, MenuItem, actions};
-use rotulo_core::i18n::{ES, parse_po};
+use senalero_core::i18n::{ES, parse_po};
 use std::collections::HashMap;
 
 /// Marks a string for translation where it is translated later.
@@ -37,7 +37,7 @@ impl Lang {
 }
 
 actions!(
-    rotulo,
+    senalero,
     [
         NewDocument, Open, Save, SaveAs, ExportSvg, ExportDwg, Quit, Undo, Redo, DuplicateBoard,
         DeleteBoard, MoveUp, MoveDown, AddDestination, AddStreet, AddPreventive, AddService,
@@ -65,7 +65,7 @@ pub fn menus() -> Vec<(&'static str, Vec<Entry>)> {
             e(tk("Export as SVG…"), ExportSvg, "secondary-e"),
             e(tk("Export as DWG…"), ExportDwg, "secondary-shift-e"),
             None,
-            e(tk("Quit Rótulo"), Quit, "secondary-q"),
+            e(tk("Quit Señalero"), Quit, "secondary-q"),
         ]),
         (tk("Edit"), vec![
             e(tk("Undo"), Undo, "secondary-z"),
@@ -93,7 +93,7 @@ pub fn menus() -> Vec<(&'static str, Vec<Entry>)> {
             e(tk("Show Sidebar"), ToggleSidebar, "f9"),
             e(tk("Switch Language"), ToggleLanguage, "secondary-shift-l"),
         ]),
-        (tk("Help"), vec![e(tk("Rótulo Help"), Help, "f1")]),
+        (tk("Help"), vec![e(tk("Señalero Help"), Help, "f1")]),
     ]
 }
 

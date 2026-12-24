@@ -1,4 +1,4 @@
-//! Core of Rótulo: sign model, layout in centimetres and SVG/DWG export.
+//! Core of Señalero: sign model, layout in centimetres and SVG/DWG export.
 pub mod color;
 pub mod dwg;
 pub mod font;
