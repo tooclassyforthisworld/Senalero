@@ -77,6 +77,32 @@
           ]
         }
       }
+    },
+    {
+      "width": 300.0,
+      "height": 56.0,
+      "letter": 25.0,
+      "visible": true,
+      "cycle_route": true,
+      "bold": null,
+      "content": {
+        "Destination": {
+          "lines": [
+            {
+              "text": "Ciclovía",
+              "arrow": "Right",
+              "arrow_side": "Right",
+              "shield": {
+                "kind": "Cycle",
+                "state": "AGS",
+                "number": "3",
+                "suffix": "",
+                "side": "Left"
+              }
+            }
+          ]
+        }
+      }
     }
   ],
   "gap": 4.0

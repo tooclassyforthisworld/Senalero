@@ -15,7 +15,7 @@ Fuentes: *Manual de Señalización y Dispositivos para el Control del Tránsito 
 | Justificación de nomenclatura | hacia el poste o la unión de los tableros; elevada centrada y en un renglón | págs. 256 y 258 |
 | Preventivas, turísticas y de servicios | lados 30 a 117; radio y filete | Tablas III.2-1 y III.5-1 |
 | Tableros adicionales de un renglón | 42×10 a 152×40 (preventivas); 30×10 a 117×40 | Tablas III.2-2 y III.5-2 |
-| Escudos | federal y estatal 45×60; rural 60×62.2; negro sobre blanco; abreviaturas de entidad | Figuras III.4-23 a 26, tabla III.4-9 |
+| Escudos | federal, estatal y ciclista (SII-16) 45×60; rural 60×62.2; negro sobre blanco; abreviaturas de entidad | Figuras III.4-23 a 26, tabla III.4-9 |
 | Colores | áreas CIE | tabla III.2-4 (coincide con la tabla 16 de la NOM-034) |
 
 ## Contradicciones encontradas en el Manual
@@ -26,7 +26,7 @@ Fuentes: *Manual de Señalización y Dispositivos para el Control del Tránsito 
 ## Elegido por la aplicación (no viene del Manual consultado)
 
 - Peso regular en rutas ciclistas (requisito del proyecto).
-- Trazo de los escudos: calcado a la vista de las figuras, no es el archivo oficial. Flechas: trazos propios.
+- Trazo de los escudos y la bicicleta: calcado automáticamente de la lámina SII-7 a SII-16 (`tools/shields-reference.png`, con `tools/trace_shields.py`); no es el archivo CAD oficial. Los textos usan Tipografía México. Flechas: trazos propios.
 - Separación a la orilla en preventivas, turísticas y de servicios (medio filete).
 - Anchura del panel de flecha en nomenclatura elevada (el doble de la altura).
 - Posición del campo de delegación (requisito local).
@@ -37,4 +37,4 @@ Fuentes: *Manual de Señalización y Dispositivos para el Control del Tránsito 
 
 - NOM-086-SCT2-2023 (zonas de obra), NOM-036-SCT2-2023 (rampas de emergencia), NOM-033-SCT2-2024 y NOM-037-SICT2-2026 (barreras de protección) no se revisaron ni se aplican.
 - No incluye el catálogo de claves SP/SII/SIS/SIT ni sus pictogramas: se importan como SVG (solo rellenos, en un color).
-- Escudos de cuota federal (SII-8), de ruta ciclista (SII-16) y de vías urbanas; tableros diagramáticos; tableros adicionales de dos o tres renglones; cruz roja de SIS-4/17.
+- Escudos de vías urbanas (SII-17 y SII-18); tableros diagramáticos; tableros adicionales de dos o tres renglones; cruz roja de SIS-4/17.

@@ -1,5 +1,6 @@
 //! Turns a document into filled shapes. All units are centimetres.
 use crate::color::SignColor;
+use crate::shields::*;
 use crate::font::{self, BOLD, REGULAR};
 use crate::geom::{Path, Seg};
 use crate::model::*;
@@ -65,35 +66,40 @@ impl Scene {
         }
     }
 
-    /// Black on white, outlines traced from Manual Figures III.4-23 to 26.
+    /// Black on white; outlines and positions traced from the SII drawings.
     fn shield(&mut self, s: &Shield, x: f32, y: f32, h: f32) {
         let w = h * shield_aspect(s.kind);
-        let m = x + w / 2.0;
-        // 2 cm of air and a 2.7 cm border on the 60 cm drawing.
-        for (inset, color) in [(0.0, White), (h * 0.033, Black), (h * 0.078, White)] {
-            self.add(shield_outline(s.kind, x + inset, y + inset, w - 2.0 * inset, h - 2.0 * inset), color);
+        let place = |segs: &[Seg]| Path(segs.to_vec()).transform([w, 0.0, 0.0, h, x, y]);
+        let layers = match s.kind {
+            ShieldKind::Federal => [FEDERAL_BOARD, FEDERAL_BAND, FEDERAL_TOP, FEDERAL_BOTTOM],
+            ShieldKind::State => [STATE_BOARD, STATE_BAND, STATE_TOP, STATE_BOTTOM],
+            ShieldKind::Rural => [RURAL_BOARD, RURAL_BAND, RURAL_TOP, RURAL_BOTTOM],
+            ShieldKind::Cycle => [CYCLE_BOARD, CYCLE_BAND, CYCLE_TOP, CYCLE_BOTTOM],
+        };
+        for (segs, color) in layers.into_iter().zip([White, Black, White, White]) {
+            self.add(place(segs), color);
         }
         // Shields always use the series of the Manual, whatever the board says.
         let weight = std::mem::replace(&mut self.weight, BOLD);
         // Fitting inside the shield is normal, not something to warn about.
         let warned = self.warnings.len();
-        let title = match s.kind {
-            ShieldKind::Federal => "MÉXICO",
-            ShieldKind::State => &s.state,
-            ShieldKind::Rural => "RURAL",
+        let m = x + w / 2.0;
+        match s.kind {
+            ShieldKind::Federal => self.text("MÉXICO", m, y + h * 0.269, h * 0.100, w * 0.72, 0.5, Black),
+            ShieldKind::State => self.text(&s.state, m, y + h * 0.244, h * 0.116, w * 0.66, 0.5, Black),
+            ShieldKind::Rural => self.text("RURAL", m, y + h * 0.262, h * 0.111, w * 0.62, 0.5, Black),
+            ShieldKind::Cycle => self.add(place(BICYCLE), Black),
+        }
+        let suffix = !s.suffix.is_empty() && matches!(s.kind, ShieldKind::Federal | ShieldKind::State);
+        let (base, cap) = match s.kind {
+            ShieldKind::Cycle => (0.710, 0.254),
+            ShieldKind::Rural => (0.765, 0.328),
+            _ if suffix => (0.715, 0.305),
+            _ => (0.737, 0.340),
         };
-        self.text(title, m, y + h * 0.275, h * 0.11, w * 0.70, 0.5, Black);
-        let rule = match s.kind {
-            ShieldKind::Federal => 0.84,
-            ShieldKind::State => 0.87,
-            ShieldKind::Rural => 0.90,
-        };
-        self.add(Path::rounded_rect(m - w * rule / 2.0, y + h * 0.30, w * rule, h * 0.025, 0.0), Black);
-        let suffix = !s.suffix.is_empty() && s.kind != ShieldKind::Rural;
-        let (base, cap) = if suffix { (0.63, 0.27) } else { (0.70, 0.31) };
-        self.text(&s.number, m, y + h * base, h * cap, w * 0.68, 0.5, Black);
+        self.text(&s.number, m, y + h * base, h * cap, w * 0.66, 0.5, Black);
         if suffix {
-            self.text(&s.suffix, m, y + h * 0.80, h * 0.12, w * 0.4, 0.5, Black);
+            self.text(&s.suffix, m, y + h * 0.896, h * 0.149, w * 0.4, 0.5, Black);
         }
         self.warnings.truncate(warned);
         self.weight = weight;
@@ -191,52 +197,9 @@ pub fn arrow_paths(a: Arrow) -> Vec<Path> {
 
 fn shield_aspect(kind: ShieldKind) -> f32 {
     match kind {
-        ShieldKind::Federal | ShieldKind::State => 45.0 / 60.0,
+        ShieldKind::Federal | ShieldKind::State | ShieldKind::Cycle => 45.0 / 60.0,
         ShieldKind::Rural => 60.0 / 62.2,
     }
-}
-
-/// Outline filling the box (x, y, w, h).
-fn shield_outline(kind: ShieldKind, x: f32, y: f32, w: f32, h: f32) -> Path {
-    use Seg::*;
-    // Unit coordinates.
-    let unit = match kind {
-        ShieldKind::Federal => vec![
-            Move(0.0, 0.085),
-            Line(0.15, 0.0),
-            Quad(0.23, 0.055, 0.32, 0.045),
-            Quad(0.42, 0.045, 0.5, 0.0),
-            Quad(0.58, 0.045, 0.68, 0.045),
-            Quad(0.77, 0.055, 0.85, 0.0),
-            Line(1.0, 0.085),
-            Cubic(0.96, 0.17, 0.94, 0.29, 0.955, 0.36),
-            Cubic(0.97, 0.43, 1.0, 0.50, 1.0, 0.60),
-            Cubic(1.0, 0.84, 0.76, 1.0, 0.5, 1.0),
-            Cubic(0.24, 1.0, 0.0, 0.84, 0.0, 0.60),
-            Cubic(0.0, 0.50, 0.03, 0.43, 0.045, 0.36),
-            Cubic(0.06, 0.29, 0.04, 0.17, 0.0, 0.085),
-            Close,
-        ],
-        ShieldKind::State => vec![
-            Move(0.0, 0.0),
-            Line(1.0, 0.0),
-            Line(1.0, 0.53),
-            Cubic(1.0, 0.76, 0.80, 0.90, 0.5, 1.0),
-            Cubic(0.20, 0.90, 0.0, 0.76, 0.0, 0.53),
-            Close,
-        ],
-        ShieldKind::Rural => vec![
-            Move(0.5, 0.0),
-            Cubic(0.80, 0.0, 1.0, 0.13, 1.0, 0.32),
-            Cubic(1.0, 0.50, 0.86, 0.68, 0.70, 0.84),
-            Cubic(0.62, 0.94, 0.57, 1.0, 0.5, 1.0),
-            Cubic(0.43, 1.0, 0.38, 0.94, 0.30, 0.84),
-            Cubic(0.14, 0.68, 0.0, 0.50, 0.0, 0.32),
-            Cubic(0.0, 0.13, 0.20, 0.0, 0.5, 0.0),
-            Close,
-        ],
-    };
-    Path(unit).transform([w, 0.0, 0.0, h, x, y])
 }
 
 /// Corner radius and filete of destination boards (Tables III.4-10 and 11).

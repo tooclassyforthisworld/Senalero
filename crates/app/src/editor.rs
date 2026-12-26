@@ -261,7 +261,7 @@ impl Editor {
                     fields.push(Field::LineText(i));
                     if let Some(s) = &l.shield {
                         fields.push(Field::ShieldNumber(i));
-                        if s.kind != ShieldKind::Rural {
+                        if matches!(s.kind, ShieldKind::Federal | ShieldKind::State) {
                             fields.push(Field::ShieldSuffix(i));
                         }
                     }
@@ -581,12 +581,13 @@ impl Editor {
                             },
                         )));
                     if let Some(s) = &l.shield {
-                        const KINDS: [(&str, ShieldKind); 3] = [
+                        const KINDS: [(&str, ShieldKind); 4] = [
                             ("Federal", ShieldKind::Federal),
                             ("State", ShieldKind::State),
                             ("Rural", ShieldKind::Rural),
+                            ("Cycle", ShieldKind::Cycle),
                         ];
-                        let _ = (tk("Federal"), tk("State"), tk("Rural"));
+                        let _ = (tk("Federal"), tk("State"), tk("Rural"), tk("Cycle"));
                         fn shield(b: &mut Board, i: usize, f: impl FnOnce(&mut Shield)) {
                             line(b, i, |l| {
                                 if let Some(s) = &mut l.shield {
@@ -595,6 +596,14 @@ impl Editor {
                             })
                         }
                         panel = panel.child(div().pt_1().child(self.choices(format!("kind{i}"), &KINDS, s.kind, cx, move |b, v| {
+                            // The cycle shield marks the board as a cycle route (regular weight).
+                            let was = match &b.content {
+                                Content::Destination { lines } => lines.get(i).and_then(|l| l.shield.as_ref()).map(|s| s.kind),
+                                _ => None,
+                            };
+                            if (v == ShieldKind::Cycle) != (was == Some(ShieldKind::Cycle)) {
+                                (b.cycle_route, b.bold) = (v == ShieldKind::Cycle, None);
+                            }
                             shield(b, i, |s| s.kind = v)
                         })));
                         if s.kind == ShieldKind::State {

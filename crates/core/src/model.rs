@@ -20,13 +20,15 @@ pub enum Side {
     Right,
 }
 
-/// Route shield family (SII-7 federal, SII-9 state, SII-10 rural road).
+/// Route shield family (SII-7 federal, SII-9 state, SII-10 rural road,
+/// SII-16 independent cycle route).
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub enum ShieldKind {
     #[default]
     Federal,
     State,
     Rural,
+    Cycle,
 }
 
 /// State abbreviations, Manual Table III.4-9.

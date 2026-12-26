@@ -57,6 +57,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         s.state = "AGS".into();
         let mut b = Board::new(Content::Destination { lines: vec![line(text, Arrow::Right, Side::Right, Some(s))] });
         (b.width, b.height, b.letter) = (300.0, 56.0, 25.0);
+        b.cycle_route = kind == ShieldKind::Cycle;
         b
     };
     let shields = Document {
@@ -64,6 +65,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             kind("Zacatecas", ShieldKind::Federal, "45"),
             kind("Calvillo", ShieldKind::State, "70"),
             kind("El Salitre", ShieldKind::Rural, "12"),
+            kind("Ciclovía", ShieldKind::Cycle, "3"),
         ],
         gap: 4.0,
     };

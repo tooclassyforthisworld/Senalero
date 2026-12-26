@@ -6,6 +6,7 @@ pub mod geom;
 pub mod i18n;
 pub mod layout;
 pub mod model;
+mod shields;
 pub mod svg;
 
 pub use layout::{Scene, layout};

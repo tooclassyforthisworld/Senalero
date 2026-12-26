@@ -63,7 +63,7 @@ fn bold_by_default_except_street_names_and_cycle_routes() {
 #[test]
 fn every_shield_draws_and_older_documents_open() {
     let mut doc = Document { boards: vec![Board::destination("Calvillo")], gap: 2.0 };
-    for kind in [ShieldKind::Federal, ShieldKind::State, ShieldKind::Rural] {
+    for kind in [ShieldKind::Federal, ShieldKind::State, ShieldKind::Rural, ShieldKind::Cycle] {
         let Content::Destination { lines } = &mut doc.boards[0].content else { panic!() };
         lines[0].shield = Some(Shield::new(kind, "70", "D", Side::Left));
         assert!(layout(&doc).warnings.is_empty());

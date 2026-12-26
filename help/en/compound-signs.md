@@ -37,7 +37,7 @@ Signs use the bold weights (Series 1 to 3) by default. Street names and boards w
 
 ## Route shields
 
-With "Route Shield" on, choose "Federal", "State" (with the state abbreviation) or "Rural".
+With "Route Shield" on, choose "Federal", "State" (with the state abbreviation), "Rural" or "Cycle" (independent cycle route, SII-16). The cycle shield turns on "Cycle Route". For the federal toll shield (SII-8), choose "Federal" and type D in "Suffix".
 
 ## Street names in one and two lines
 

@@ -299,3 +299,6 @@ msgstr "Dos renglones"
 
 msgid "Name lines (| sets the break)"
 msgstr "Renglones del nombre (| marca el corte)"
+
+msgid "Cycle"
+msgstr "Ciclista"

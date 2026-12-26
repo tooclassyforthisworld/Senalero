@@ -37,7 +37,7 @@ Las señales usan de manera predeterminada los pesos en negrita (series 1 a 3). 
 
 ## Escudos de ruta
 
-Con «Escudo de ruta» activado, elija «Federal», «Estatal» (con la abreviatura de la entidad) o «Rural».
+Con «Escudo de ruta» activado, elija «Federal», «Estatal» (con la abreviatura de la entidad), «Rural» o «Ciclista» (vía ciclista de trazo independiente, SII-16). El escudo ciclista activa «Ruta ciclista». Para el escudo federal de cuota (SII-8), elija «Federal» y escriba D en «Sufijo».
 
 ## Nombres de vía en uno y dos renglones
 

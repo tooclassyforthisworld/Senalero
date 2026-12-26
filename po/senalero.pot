@@ -298,3 +298,6 @@ msgstr ""
 
 msgid "Name lines (| sets the break)"
 msgstr ""
+
+msgid "Cycle"
+msgstr ""
