@@ -1,0 +1,110 @@
+{
+  "boards": [
+    {
+      "width": 90.0,
+      "height": 40.0,
+      "letter": 10.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Nomenclature": {
+          "model": "Post",
+          "street_type": "Circuito",
+          "name": "Misión de Santa María de Jesús Sacramentado Venegas de la Torre",
+          "name_lines": "Auto",
+          "neighborhood": "Fraccionamiento Misión de Santa Lucía",
+          "postal_code": "20299",
+          "delegation": "Delegación Mujeres Ilustres",
+          "delegation_corner": "TopRight",
+          "panel": null
+        }
+      }
+    },
+    {
+      "width": 90.0,
+      "height": 40.0,
+      "letter": 10.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Nomenclature": {
+          "model": "Post",
+          "street_type": "Circuito",
+          "name": "Misión Santa María|de Jesús Venegas",
+          "name_lines": "Auto",
+          "neighborhood": "Fracc. Misión de Santa Lucía",
+          "postal_code": "20299",
+          "delegation": "Delegación Mujeres Ilustres",
+          "delegation_corner": "TopRight",
+          "panel": null
+        }
+      }
+    },
+    {
+      "width": 80.0,
+      "height": 35.0,
+      "letter": 8.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Nomenclature": {
+          "model": "Post",
+          "street_type": "Circuito",
+          "name": "Misión Santa María|de Jesús Venegas",
+          "name_lines": "Auto",
+          "neighborhood": "Fracc. Misión de Santa Lucía",
+          "postal_code": "20299",
+          "delegation": "Delegación Mujeres Ilustres",
+          "delegation_corner": "TopRight",
+          "panel": null
+        }
+      }
+    },
+    {
+      "width": 70.0,
+      "height": 30.0,
+      "letter": 7.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Nomenclature": {
+          "model": "Wall",
+          "street_type": "Cto.",
+          "name": "Misión Santa|María Venegas",
+          "name_lines": "Auto",
+          "neighborhood": "Fracc. Misión de Sta. Lucía",
+          "postal_code": "20299",
+          "delegation": "Del. Mujeres Ilustres",
+          "delegation_corner": "TopRight",
+          "panel": null
+        }
+      }
+    },
+    {
+      "width": 360.0,
+      "height": 45.0,
+      "letter": 20.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Nomenclature": {
+          "model": "Elevated",
+          "street_type": "",
+          "name": "Misión Santa María Venegas",
+          "name_lines": "Auto",
+          "neighborhood": "",
+          "postal_code": "",
+          "delegation": "",
+          "delegation_corner": "TopRight",
+          "panel": null
+        }
+      }
+    }
+  ],
+  "gap": 4.0
+}
