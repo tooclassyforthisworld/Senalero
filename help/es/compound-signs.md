@@ -74,4 +74,4 @@ Archivo de ejemplo: examples/women.senalero
 
 ## Antes de fabricar
 
-La barra de estado avisa si un texto no cupo y la letra quedó más chica que la altura fijada. En los nombres de vía de señales bajas, el aviso sale cuando la letra baja del mínimo del Manual. En esos casos, ensanche el tablero. Revise las medidas contra el Manual y las normas vigentes: la aplicación no sustituye el proyecto de señalamiento.
+La barra de estado avisa si un texto no cupo y la letra quedó más chica que la altura fijada. En los nombres de vía de señales bajas, el aviso sale cuando la letra baja del mínimo del Manual. En esos casos, ensanche el tablero. Coteje las medidas con el Manual y las normas vigentes: la aplicación no sustituye el proyecto de señalamiento.

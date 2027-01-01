@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="face" x1="0" y1="18" x2="0" y2="84" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#12a06c"/>
+      <stop offset="1" stop-color="#007a4f"/>
+    </linearGradient>
+    <linearGradient id="post" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9a9996"/>
+      <stop offset="0.35" stop-color="#deddda"/>
+      <stop offset="1" stop-color="#77767b"/>
+    </linearGradient>
+  </defs>
+  <!-- ground shadow -->
+  <ellipse cx="64" cy="117" rx="50" ry="6" fill="#000" fill-opacity="0.16"/>
+  <!-- two posts -->
+  <path fill="url(#post)" d="M28 88h14v27c0 1.7-3.1 3-7 3s-7-1.3-7-3z"/>
+  <path fill="url(#post)" d="M86 88h14v27c0 1.7-3.1 3-7 3s-7-1.3-7-3z"/>
+  <path fill="#000" fill-opacity="0.25" d="M28 96h14v5H28zM86 96h14v5H86z"/>
+  <!-- the board, tipped a little; its filete reaches the edge -->
+  <g transform="rotate(-4 64 55)">
+    <rect x="7" y="22" width="114" height="76" rx="14" fill="#c0bfbc"/>
+    <rect x="7" y="16" width="114" height="76" rx="14" fill="#fff"/>
+    <rect x="13" y="22" width="102" height="64" rx="8" fill="url(#face)"/>
+    <!-- a bouncy exit arrow -->
+    <path fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" d="M41 74V62c0-11 7-17 18-17h23"/>
+    <path fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" d="M77 30.5 99 45 77 59.5z"/>
+    <!-- route marker -->
+    <path fill="#fff" d="M80 61q4 2 9 0q5 2 9 0l2 3q-2 3-1 6c0 7-4 10-10 13-6-3-10-6-10-13q1-3-1-6z"/>
+    <path fill="#241f31" d="M80 66.5h18v3H80z"/>
+  </g>
+</svg>

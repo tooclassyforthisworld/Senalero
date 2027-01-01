@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Señales en puente — Señalero</title>
+<meta name="description" content="Tutorial de señales previas y decisivas elevadas con destinos reales.">
+<link rel="icon" href="../../img/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../estilo.css">
+</head>
+<body>
+<header><a href="../../"><img src="../../img/icono.svg" alt="" width="40" height="40">Señalero</a></header>
+<main>
+
+<h1>Señales en puente: qué carril tomar y cuándo</h1>
+<p>En una vía de varios carriles, el conductor necesita saber con anticipación en cuál ir. Las señales en puente (SID-15) lo indican con un tablero sobre cada carril. En este tutorial armamos con Señalero dos recorridos completos, con lugares del Bajío y de Aguascalientes y con el acomodo de las figuras III.4-45 y III.4-46 (pág. 309) del <a href="https://www.gob.mx/cms/uploads/sedatu/Manual_de_sealizacin_2023_VF.pdf">Manual de Señalización y Dispositivos para el Control del Tránsito en Calles y Carreteras</a>, la referencia nacional.</p>
+<p class="dim">Agradecemos al <a href="https://www.semovi.cdmx.gob.mx/storage/app/media/Manuales/2024/MDCT_.pdf">manual de Ciudad de México</a> la idea de este tutorial, que salió de sus imágenes 8.7 y 8.8 (págs. 372 y 373). Es un manual local que cumple con el nacional. En todo lo relativo a diagramación y diseño, Señalero se apega a este último; para lo que no está previsto en él, el de Ciudad de México también nos servirá de inspiración.</p>
+
+<div class="nota"><p><strong>Es un ejercicio didáctico, no un proyecto de señalamiento.</strong> Los lugares existen, pero la posición de los puentes, el número de carriles y el lado y orden de cada salida o giro son ilustrativos y no se verificaron en campo.</p></div>
+
+<h2>Dos señales para cada decisión</h2>
+<ul>
+<li><strong>Previa elevada:</strong> al menos 200 m antes. Cada tablero lleva una flecha hacia abajo, sobre su carril.</li>
+<li><strong>Decisiva elevada:</strong> en la salida o el cruce. La flecha apunta de frente (↑), a la salida (↗) o al lado del giro (← →).</li>
+<li><strong>Un destino por tablero</strong>, en mayúsculas y minúsculas y en tres renglones como máximo (Manual, pág. 307).</li>
+</ul>
+
+<h2>La regla de oro: tres carriles, tres destinos</h2>
+<p>En cada punto, los tableros muestran los tres destinos siguientes. El más cercano va del lado por donde se llega a él. Al pasar una salida, su nombre desaparece y entra el que seguía en la lista. Así los destinos se anuncian antes de que haya que maniobrar. Los dos esquemas comienzan en la decisiva de la salida A; en la vía, su previa va antes.</p>
+
+<h2>1. Vía de acceso controlado: de Querétaro hacia Aguascalientes</h2>
+<p>Todas las salidas están a la derecha: Celaya (A), Salamanca (B), Irapuato (C) y Silao (D). Siguen de frente León, Lagos de Moreno y Aguascalientes.</p>
+<figure><a href="img/esquema-autopista.svg"><img src="img/esquema-autopista.svg" alt="Ocho puentes, alternando decisivas y previas, con salidas a la derecha hacia Celaya, Salamanca, Irapuato y Silao. El detalle está en la tabla siguiente."></a><figcaption>Se lee de abajo hacia arriba, como se recorre. Toque para ampliar.</figcaption></figure>
+<div class="tabla"><table><thead><tr><th>Puente</th><th>Clase</th><th>Carril izquierdo</th><th>Central</th><th>Derecho</th></tr></thead><tbody><tr><td>1</td><td>Decisiva</td><td>↑ Irapuato</td><td>↑ Salamanca</td><td>↗ Celaya</td></tr><tr><td>2</td><td>Previa</td><td>↓ Silao</td><td>↓ Irapuato</td><td>↓ Salamanca</td></tr><tr><td>3</td><td>Decisiva</td><td>↑ Silao</td><td>↑ Irapuato</td><td>↗ Salamanca</td></tr><tr><td>4</td><td>Previa</td><td>↓ León</td><td>↓ Silao</td><td>↓ Irapuato</td></tr><tr><td>5</td><td>Decisiva</td><td>↑ León</td><td>↑ Silao</td><td>↗ Irapuato</td></tr><tr><td>6</td><td>Previa</td><td>↓ Lagos de Moreno</td><td>↓ León</td><td>↓ Silao</td></tr><tr><td>7</td><td>Decisiva</td><td>↑ Lagos de Moreno</td><td>↑ León</td><td>↗ Silao</td></tr><tr><td>8</td><td>Previa</td><td>↓ Aguascalientes</td><td>↓ Lagos de Moreno</td><td>↓ León</td></tr></tbody></table></div>
+<p>Descargas: <a href="archivos/autopista.senalero" download>archivo de Señalero</a> · <a href="archivos/autopista.dwg" download>DWG</a></p>
+
+<h2>2. Vía con giros a ambos lados: de Aguascalientes hacia Zacatecas</h2>
+<p>Aquí se gira a la izquierda hacia Jesús María (A) y San José de Gracia (C), y a la derecha hacia Asientos (B) y Tepezalá (D). De frente siguen Rincón de Romos, Cosío y Zacatecas.</p>
+<figure><a href="img/esquema-giros.svg"><img src="img/esquema-giros.svg" alt="Ocho puentes, alternando decisivas y previas, con giros a la izquierda y a la derecha. El detalle está en la tabla siguiente."></a><figcaption>El destino que obliga a girar ocupa el carril de ese lado en la decisiva.</figcaption></figure>
+<div class="tabla"><table><thead><tr><th>Puente</th><th>Clase</th><th>Carril izquierdo</th><th>Central</th><th>Derecho</th></tr></thead><tbody><tr><td>1</td><td>Decisiva</td><td>← Jesús María</td><td>↑ San José de Gracia</td><td>↑ Asientos</td></tr><tr><td>2</td><td>Previa</td><td>↓ San José de Gracia</td><td>↓ Tepezalá</td><td>↓ Asientos</td></tr><tr><td>3</td><td>Decisiva</td><td>↑ San José de Gracia</td><td>↑ Tepezalá</td><td>→ Asientos</td></tr><tr><td>4</td><td>Previa</td><td>↓ San José de Gracia</td><td>↓ Rincón de Romos</td><td>↓ Tepezalá</td></tr><tr><td>5</td><td>Decisiva</td><td>← San José de Gracia</td><td>↑ Rincón de Romos</td><td>↑ Tepezalá</td></tr><tr><td>6</td><td>Previa</td><td>↓ Rincón de Romos</td><td>↓ Cosío</td><td>↓ Tepezalá</td></tr><tr><td>7</td><td>Decisiva</td><td>↑ Rincón de Romos</td><td>↑ Cosío</td><td>→ Tepezalá</td></tr><tr><td>8</td><td>Previa</td><td>↓ Rincón de Romos</td><td>↓ Zacatecas</td><td>↓ Cosío</td></tr></tbody></table></div>
+<p>Descargas: <a href="archivos/giros.senalero" download>archivo de Señalero</a> · <a href="archivos/giros.dwg" download>DWG</a></p>
+<p>Observe que entre una previa y su decisiva, cada destino conserva su carril. En cambio, de un par al siguiente algunos se mueven: Tepezalá pasa del carril central al derecho. En un proyecto real, verifique que haya distancia suficiente para cambiarse de carril.</p>
+
+<h2>Cómo hacer un puente en Señalero</h2>
+<ol>
+<li>En un documento nuevo, elija <strong>Insertar ▸ Señal decisiva elevada</strong> y elimine el tablero inicial de la lista de capas. En «Texto» escriba <em>Irapuato</em>.</li>
+<li>Oprima <strong>+ Puente</strong> dos veces y escriba <em>Salamanca</em> y <em>Celaya</em>. La lista de capas va de izquierda a derecha. En cada tablero elija 366 × 152.</li>
+<li>En el tablero de Celaya elija la flecha ↗: se pasa sola al lado derecho.</li>
+<li>Si la vía tiene número de ruta, <a href="#escudos">añada su escudo</a>.</li>
+<li>Para la previa, use <strong>Insertar ▸ Señal previa elevada</strong> y repita con <em>Silao</em>, <em>Irapuato</em> y <em>Salamanca</em>.</li>
+<li>Exporte con los botones <strong>SVG</strong> o <strong>DWG</strong>.</li>
+</ol>
+<p>Los tableros seguidos de la misma clase forman un solo puente y comparten altura, letra y serie. Por eso, en un mismo archivo, alterne previas y decisivas, o guarde cada puente por separado.</p>
+
+<h2 id="escudos">Cómo añadir escudos de ruta</h2>
+<ol>
+<li>En la lista de capas, seleccione el tablero.</li>
+<li>Active <strong>Escudo de ruta</strong>. Aparece un escudo federal con el número 45.</li>
+<li>Elija <strong>Federal</strong>, <strong>Estatal</strong>, <strong>Rural</strong> o <strong>Ciclista</strong>. Con «Estatal», elija además la entidad, por ejemplo AGS.</li>
+<li>Escriba el <strong>Número de ruta</strong>.</li>
+<li>Si la ruta es federal de cuota, escriba D en <strong>Sufijo</strong>, como en la 45D.</li>
+<li>Elija <strong>Izquierda</strong> o <strong>Derecha</strong>. En una decisiva con salida a la derecha, el escudo va en la orilla derecha, después de la flecha. En la previa va a la izquierda, antes del nombre.</li>
+</ol>
+<figure><img src="img/controles-escudo.png" alt="Panel de Señalero con Escudo de ruta activado: tipo Federal, número 45, sufijo vacío y lado derecho." style="max-width:22rem"><figcaption>Los controles del escudo, en el panel derecho.</figcaption></figure>
+<figure><img src="img/escudos.svg" alt="Decisiva y previa con escudos federales: 45D hacia Irapuato y Salamanca, y 45 hacia Celaya."><figcaption>Arriba, la decisiva de la salida a Celaya; abajo, la misma información como previa.</figcaption></figure>
+<figure><img src="img/tipos-de-escudo.svg" alt="Tres tableros con escudo federal, estatal de Aguascalientes y rural."><figcaption>Las tres formas de escudo para carretera. Los números son de muestra.</figcaption></figure>
+<p>Cada tablero en puente admite un escudo. «Ciclista» es para vías ciclistas de trazo independiente y pone el tablero sin negritas.</p>
+
+<h2>Nombres largos</h2>
+<p>Con «Automático», un nombre que no cabe pasa a dos renglones, como <em>San José de Gracia</em> en una decisiva, y la flecha crece a dos veces la altura de la letra. Para elegir el corte, escriba <code>|</code>: <em>San José|de Gracia</em>. Para dos renglones se ocupan tableros de 152 cm de altura.</p>
+
+<h2>Antes de llevarlo a obra</h2>
+<ul>
+<li>Levante en campo las salidas, los carriles y los sentidos de giro.</li>
+<li>Confirme los nombres y escudos con la autoridad responsable de la vía.</li>
+<li>Coteje las distancias, los tamaños y la estructura con el Manual y las normas vigentes.</li>
+</ul>
+</main>
+<footer><p><a href="https://github.com/tooclassyforthisworld/Senalero">Código fuente en GitHub</a> · GPL-3.0 o posterior</p></footer>
+</body>
+</html>

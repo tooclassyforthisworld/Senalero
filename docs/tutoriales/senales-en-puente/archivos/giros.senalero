@@ -1,0 +1,437 @@
+{
+  "boards": [
+    {
+      "width": 366.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Advance",
+          "text": "Rincón de Romos",
+          "name_lines": "Auto",
+          "arrow": "Up",
+          "arrow_side": "Left",
+          "shield": null
+        }
+      }
+    },
+    {
+      "width": 366.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Advance",
+          "text": "Zacatecas",
+          "name_lines": "Auto",
+          "arrow": "Up",
+          "arrow_side": "Left",
+          "shield": null
+        }
+      }
+    },
+    {
+      "width": 366.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Advance",
+          "text": "Cosío",
+          "name_lines": "Auto",
+          "arrow": "Up",
+          "arrow_side": "Left",
+          "shield": null
+        }
+      }
+    },
+    {
+      "width": 366.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Decision",
+          "text": "Rincón de Romos",
+          "name_lines": "Auto",
+          "arrow": "Up",
+          "arrow_side": "Left",
+          "shield": null
+        }
+      }
+    },
+    {
+      "width": 366.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Decision",
+          "text": "Cosío",
+          "name_lines": "Auto",
+          "arrow": "Up",
+          "arrow_side": "Left",
+          "shield": null
+        }
+      }
+    },
+    {
+      "width": 366.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Decision",
+          "text": "Tepezalá",
+          "name_lines": "Auto",
+          "arrow": "Right",
+          "arrow_side": "Right",
+          "shield": null
+        }
+      }
+    },
+    {
+      "width": 366.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Advance",
+          "text": "Rincón de Romos",
+          "name_lines": "Auto",
+          "arrow": "Up",
+          "arrow_side": "Left",
+          "shield": null
+        }
+      }
+    },
+    {
+      "width": 366.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Advance",
+          "text": "Cosío",
+          "name_lines": "Auto",
+          "arrow": "Up",
+          "arrow_side": "Left",
+          "shield": null
+        }
+      }
+    },
+    {
+      "width": 366.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Advance",
+          "text": "Tepezalá",
+          "name_lines": "Auto",
+          "arrow": "Up",
+          "arrow_side": "Left",
+          "shield": null
+        }
+      }
+    },
+    {
+      "width": 366.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Decision",
+          "text": "San José de Gracia",
+          "name_lines": "Auto",
+          "arrow": "Left",
+          "arrow_side": "Left",
+          "shield": null
+        }
+      }
+    },
+    {
+      "width": 366.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Decision",
+          "text": "Rincón de Romos",
+          "name_lines": "Auto",
+          "arrow": "Up",
+          "arrow_side": "Left",
+          "shield": null
+        }
+      }
+    },
+    {
+      "width": 366.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Decision",
+          "text": "Tepezalá",
+          "name_lines": "Auto",
+          "arrow": "Up",
+          "arrow_side": "Left",
+          "shield": null
+        }
+      }
+    },
+    {
+      "width": 366.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Advance",
+          "text": "San José de Gracia",
+          "name_lines": "Auto",
+          "arrow": "Up",
+          "arrow_side": "Left",
+          "shield": null
+        }
+      }
+    },
+    {
+      "width": 366.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Advance",
+          "text": "Rincón de Romos",
+          "name_lines": "Auto",
+          "arrow": "Up",
+          "arrow_side": "Left",
+          "shield": null
+        }
+      }
+    },
+    {
+      "width": 366.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Advance",
+          "text": "Tepezalá",
+          "name_lines": "Auto",
+          "arrow": "Up",
+          "arrow_side": "Left",
+          "shield": null
+        }
+      }
+    },
+    {
+      "width": 366.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Decision",
+          "text": "San José de Gracia",
+          "name_lines": "Auto",
+          "arrow": "Up",
+          "arrow_side": "Left",
+          "shield": null
+        }
+      }
+    },
+    {
+      "width": 366.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Decision",
+          "text": "Tepezalá",
+          "name_lines": "Auto",
+          "arrow": "Up",
+          "arrow_side": "Left",
+          "shield": null
+        }
+      }
+    },
+    {
+      "width": 366.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Decision",
+          "text": "Asientos",
+          "name_lines": "Auto",
+          "arrow": "Right",
+          "arrow_side": "Right",
+          "shield": null
+        }
+      }
+    },
+    {
+      "width": 366.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Advance",
+          "text": "San José de Gracia",
+          "name_lines": "Auto",
+          "arrow": "Up",
+          "arrow_side": "Left",
+          "shield": null
+        }
+      }
+    },
+    {
+      "width": 366.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Advance",
+          "text": "Tepezalá",
+          "name_lines": "Auto",
+          "arrow": "Up",
+          "arrow_side": "Left",
+          "shield": null
+        }
+      }
+    },
+    {
+      "width": 366.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Advance",
+          "text": "Asientos",
+          "name_lines": "Auto",
+          "arrow": "Up",
+          "arrow_side": "Left",
+          "shield": null
+        }
+      }
+    },
+    {
+      "width": 366.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Decision",
+          "text": "Jesús María",
+          "name_lines": "Auto",
+          "arrow": "Left",
+          "arrow_side": "Left",
+          "shield": null
+        }
+      }
+    },
+    {
+      "width": 366.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Decision",
+          "text": "San José de Gracia",
+          "name_lines": "Auto",
+          "arrow": "Up",
+          "arrow_side": "Left",
+          "shield": null
+        }
+      }
+    },
+    {
+      "width": 366.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Decision",
+          "text": "Asientos",
+          "name_lines": "Auto",
+          "arrow": "Up",
+          "arrow_side": "Left",
+          "shield": null
+        }
+      }
+    }
+  ],
+  "gap": 2.0
+}

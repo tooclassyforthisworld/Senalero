@@ -26,6 +26,10 @@ sudo PREFIX=/usr/local ./install.sh           # para todo el sistema
 
 Instala el ejecutable, el lanzador (`data/*.desktop`), los íconos y el tipo de archivo `application/x-senalero`, para que Señalero aparezca en el menú de aplicaciones y abra los archivos `.senalero` con doble clic.
 
+## Sitio web
+
+El sitio está en `docs/` (GitHub Pages: *Settings ▸ Pages*, rama `main`, carpeta `/docs`). Las señales del tutorial se regeneran con `cargo run -p senalero-core --example tutorial && python3 tools/esquemas_tutorial.py` (requiere fontTools, brotli y uharfbuzz).
+
 ## Estructura
 
 - `crates/core`: modelo, maquetación en cm, SVG, DWG (crate `acadrust`), lector de .po.

@@ -1,0 +1,437 @@
+{
+  "boards": [
+    {
+      "width": 366.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Advance",
+          "text": "Aguascalientes",
+          "name_lines": "Auto",
+          "arrow": "Up",
+          "arrow_side": "Left",
+          "shield": null
+        }
+      }
+    },
+    {
+      "width": 366.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Advance",
+          "text": "Lagos de Moreno",
+          "name_lines": "Auto",
+          "arrow": "Up",
+          "arrow_side": "Left",
+          "shield": null
+        }
+      }
+    },
+    {
+      "width": 366.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Advance",
+          "text": "León",
+          "name_lines": "Auto",
+          "arrow": "Up",
+          "arrow_side": "Left",
+          "shield": null
+        }
+      }
+    },
+    {
+      "width": 366.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Decision",
+          "text": "Lagos de Moreno",
+          "name_lines": "Auto",
+          "arrow": "Up",
+          "arrow_side": "Left",
+          "shield": null
+        }
+      }
+    },
+    {
+      "width": 366.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Decision",
+          "text": "León",
+          "name_lines": "Auto",
+          "arrow": "Up",
+          "arrow_side": "Left",
+          "shield": null
+        }
+      }
+    },
+    {
+      "width": 366.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Decision",
+          "text": "Silao",
+          "name_lines": "Auto",
+          "arrow": "UpRight",
+          "arrow_side": "Right",
+          "shield": null
+        }
+      }
+    },
+    {
+      "width": 366.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Advance",
+          "text": "Lagos de Moreno",
+          "name_lines": "Auto",
+          "arrow": "Up",
+          "arrow_side": "Left",
+          "shield": null
+        }
+      }
+    },
+    {
+      "width": 366.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Advance",
+          "text": "León",
+          "name_lines": "Auto",
+          "arrow": "Up",
+          "arrow_side": "Left",
+          "shield": null
+        }
+      }
+    },
+    {
+      "width": 366.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Advance",
+          "text": "Silao",
+          "name_lines": "Auto",
+          "arrow": "Up",
+          "arrow_side": "Left",
+          "shield": null
+        }
+      }
+    },
+    {
+      "width": 366.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Decision",
+          "text": "León",
+          "name_lines": "Auto",
+          "arrow": "Up",
+          "arrow_side": "Left",
+          "shield": null
+        }
+      }
+    },
+    {
+      "width": 366.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Decision",
+          "text": "Silao",
+          "name_lines": "Auto",
+          "arrow": "Up",
+          "arrow_side": "Left",
+          "shield": null
+        }
+      }
+    },
+    {
+      "width": 366.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Decision",
+          "text": "Irapuato",
+          "name_lines": "Auto",
+          "arrow": "UpRight",
+          "arrow_side": "Right",
+          "shield": null
+        }
+      }
+    },
+    {
+      "width": 366.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Advance",
+          "text": "León",
+          "name_lines": "Auto",
+          "arrow": "Up",
+          "arrow_side": "Left",
+          "shield": null
+        }
+      }
+    },
+    {
+      "width": 366.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Advance",
+          "text": "Silao",
+          "name_lines": "Auto",
+          "arrow": "Up",
+          "arrow_side": "Left",
+          "shield": null
+        }
+      }
+    },
+    {
+      "width": 366.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Advance",
+          "text": "Irapuato",
+          "name_lines": "Auto",
+          "arrow": "Up",
+          "arrow_side": "Left",
+          "shield": null
+        }
+      }
+    },
+    {
+      "width": 366.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Decision",
+          "text": "Silao",
+          "name_lines": "Auto",
+          "arrow": "Up",
+          "arrow_side": "Left",
+          "shield": null
+        }
+      }
+    },
+    {
+      "width": 366.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Decision",
+          "text": "Irapuato",
+          "name_lines": "Auto",
+          "arrow": "Up",
+          "arrow_side": "Left",
+          "shield": null
+        }
+      }
+    },
+    {
+      "width": 366.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Decision",
+          "text": "Salamanca",
+          "name_lines": "Auto",
+          "arrow": "UpRight",
+          "arrow_side": "Right",
+          "shield": null
+        }
+      }
+    },
+    {
+      "width": 366.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Advance",
+          "text": "Silao",
+          "name_lines": "Auto",
+          "arrow": "Up",
+          "arrow_side": "Left",
+          "shield": null
+        }
+      }
+    },
+    {
+      "width": 366.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Advance",
+          "text": "Irapuato",
+          "name_lines": "Auto",
+          "arrow": "Up",
+          "arrow_side": "Left",
+          "shield": null
+        }
+      }
+    },
+    {
+      "width": 366.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Advance",
+          "text": "Salamanca",
+          "name_lines": "Auto",
+          "arrow": "Up",
+          "arrow_side": "Left",
+          "shield": null
+        }
+      }
+    },
+    {
+      "width": 366.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Decision",
+          "text": "Irapuato",
+          "name_lines": "Auto",
+          "arrow": "Up",
+          "arrow_side": "Left",
+          "shield": null
+        }
+      }
+    },
+    {
+      "width": 366.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Decision",
+          "text": "Salamanca",
+          "name_lines": "Auto",
+          "arrow": "Up",
+          "arrow_side": "Left",
+          "shield": null
+        }
+      }
+    },
+    {
+      "width": 366.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Decision",
+          "text": "Celaya",
+          "name_lines": "Auto",
+          "arrow": "UpRight",
+          "arrow_side": "Right",
+          "shield": null
+        }
+      }
+    }
+  ],
+  "gap": 2.0
+}

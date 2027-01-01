@@ -1,0 +1,33 @@
+/* Estedad for text; arrows and triangles always come from DejaVu Sans. */
+@font-face { font-family: "Estedad"; font-weight: 100 900; font-display: swap;
+  src: url(fonts/estedad-latin-wght-normal.woff2) format("woff2");
+  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122, U+2212; }
+@font-face { font-family: "Estedad"; font-weight: 100 900; font-display: swap;
+  src: url(fonts/estedad-latin-ext-wght-normal.woff2) format("woff2");
+  unicode-range: U+100-130, U+132-151, U+154-17F, U+1E00-1E9E, U+1EF2-1EF9; }
+@font-face { font-family: "DejaVu Sans simbolos"; font-weight: 400; font-display: swap;
+  src: url(fonts/dejavu-sans-simbolos-regular.woff2) format("woff2"); }
+@font-face { font-family: "DejaVu Sans simbolos"; font-weight: 700; font-display: swap;
+  src: url(fonts/dejavu-sans-simbolos-bold.woff2) format("woff2"); }
+:root { --bg: #fafafb; --card: #fff; --text: #1f1e24; --dim: #5e5c64; --line: #deddda; --accent: #006b47; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #222226; --card: #2e2e32; --text: #f6f5f4; --dim: #b5b3bb; --line: #47474d; --accent: #57d9a3; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 1.05rem/1.65 "Estedad", "DejaVu Sans simbolos", "DejaVu Sans", sans-serif; }
+main, header, footer { max-width: 46rem; margin: 0 auto; padding: 0 16px; }
+header { padding-top: 1.5rem; }
+header a { display: inline-flex; align-items: center; gap: .6rem; font-weight: 700; text-decoration: none; color: var(--text); }
+h1 { line-height: 1.2; font-size: 2rem; text-wrap: balance; }
+h2 { line-height: 1.25; margin-top: 2.5rem; }
+a { color: var(--accent); }
+figure { margin: 1.5rem 0; }
+figure img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+figcaption, .dim, footer { color: var(--dim); font-size: .9rem; }
+.tabla { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+th, td { text-align: left; padding: .4rem .6rem; border-bottom: 1px solid var(--line); }
+pre { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: .8rem 1rem; }
+.card { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.25rem; text-decoration: none; color: var(--text); }
+.nota { border-left: 4px solid var(--accent); padding: .1rem 1rem; background: var(--card); }
+footer { margin-top: 3rem; padding-bottom: 2rem; }
