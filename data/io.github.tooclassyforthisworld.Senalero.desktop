@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Name=Señalero
+GenericName=Road Sign Editor
+GenericName[es]=Editor de señales viales
+Comment=Design Mexican road signs and street name signs
+Comment[es]=Diseñe señales viales y de nomenclatura de México
+Exec=senalero %f
+TryExec=senalero
+Icon=io.github.tooclassyforthisworld.Senalero
+Terminal=false
+Categories=Graphics;2DGraphics;VectorGraphics;Engineering;
+Keywords=road;sign;street;traffic;SVG;DWG;
+Keywords[es]=señal;vial;tránsito;calle;nomenclatura;SVG;DWG;
+StartupNotify=true
+StartupWMClass=io.github.tooclassyforthisworld.Senalero

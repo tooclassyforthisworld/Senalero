@@ -15,6 +15,17 @@ GPUI 0.3.0 necesita un Rust estable más reciente que 1.97 (usa `trim_prefix_suf
 RUSTC_BOOTSTRAP=1 RUSTFLAGS="-Zcrate-attr=feature(trim_prefix_suffix,drop_guard)" cargo build
 ```
 
+## Instalación en Linux
+
+```sh
+cargo build --release
+./install.sh                                  # en ~/.local
+sudo PREFIX=/usr/local ./install.sh           # para todo el sistema
+./install.sh --uninstall                      # desinstala (con el mismo PREFIX)
+```
+
+Instala el ejecutable, el lanzador (`data/*.desktop`) y los íconos, para que Señalero aparezca con su ícono en el menú de aplicaciones.
+
 ## Estructura
 
 - `crates/core`: modelo, maquetación en cm, SVG, DWG (crate `acadrust`), lector de .po.
