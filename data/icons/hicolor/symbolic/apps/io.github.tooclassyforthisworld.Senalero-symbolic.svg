@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
-  <path fill="#222222" d="M3 2h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9v3H7v-3H3a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm5 2v2H4v2h4v2l4-3z"/>
+  <path fill="#222222" d="M3 1h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-1v4h-2v-4H6v4H4v-4H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2zm6 2v2H7a3 3 0 0 0-3 3v1h2V8a1 1 0 0 1 1-1h2v2l3-3z"/>
 </svg>
