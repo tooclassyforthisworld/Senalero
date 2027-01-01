@@ -27,6 +27,23 @@ Archivo de ejemplo: examples/sid-street.senalero
 
 Archivo de ejemplo: examples/u-turn.senalero
 
+## Señales en puente: previas y decisivas elevadas
+
+Sirven para decir qué carril o salida debe tomar cada quien (SID-15). La previa elevada va al menos 200 m antes de la bifurcación, con una flecha hacia abajo sobre cada carril. La decisiva elevada va en la bifurcación, con flechas de frente, a los lados o inclinadas. Cada tablero es un carril.
+
+1. Pulse «+ Puente», o use Insertar ▸ Señal previa elevada o Señal decisiva elevada.
+2. En «Texto» escriba el destino. Para partirlo en dos renglones escriba |, como en San Francisco|de los Romo, o elija «Dos renglones». «Automático» usa dos solo si el nombre no cabe en uno.
+3. En la decisiva, elija la flecha. Se coloca del lado hacia el que apunta; puede cambiarlo.
+4. Añada los demás carriles. La lista de capas va de izquierda a derecha: «Subir» mueve el tablero a la izquierda y «Bajar», a la derecha.
+
+Los tableros seguidos de la misma clase cuelgan del mismo puente y comparten altura, altura de letra y serie: manda la leyenda más larga. Los de dos renglones necesitan 152 cm de altura como mínimo; si no caben, la barra de estado avisa.
+
+![Figura III.4-31: decisiva arriba y previa abajo](../img/gantry-1.svg)
+
+![Destinos en dos renglones](../img/gantry-2.svg)
+
+Archivos de ejemplo: examples/gantry.senalero y examples/gantry-two-lines.senalero
+
 ## Nomenclatura en Aguascalientes
 
 Sin panel independiente, el campo «Delegación» se alinea a la esquina que elija. Con panel independiente, el panel muestra la demarcación y el sentido, y la delegación no se dibuja.

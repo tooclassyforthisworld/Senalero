@@ -27,6 +27,23 @@ Example file: examples/sid-street.senalero
 
 Example file: examples/u-turn.senalero
 
+## Gantry signs: advance and decision boards
+
+They tell drivers which lane or exit to take (SID-15, "previa elevada" and "decisiva elevada"). The advance sign hangs at least 200 m before the fork, with a down arrow over each lane. The decision sign hangs at the fork, with arrows pointing ahead, sideways or diagonally. Each board is one lane.
+
+1. Press “+ Gantry”, or use Insert ▸ Advance Gantry Sign or Decision Gantry Sign.
+2. Type the destination in “Text”. To split it into two lines type |, as in San Francisco|de los Romo, or choose “Two Lines”. “Automatic” uses two only when the name does not fit in one.
+3. On a decision board, choose the arrow. It goes on the side it points to; you can change that.
+4. Add the other lanes. Layers are listed from left to right: “Up” moves a board left and “Down” moves it right.
+
+Consecutive boards of the same kind hang from one gantry and share height, letter height and series: the longest legend sets them. Two lines need a board at least 152 cm tall; the status bar warns when they do not fit.
+
+![Figure III.4-31: decision sign above, advance sign below](../img/gantry-1.svg)
+
+![Two-line destinations](../img/gantry-2.svg)
+
+Example files: examples/gantry.senalero and examples/gantry-two-lines.senalero
+
 ## Street names in Aguascalientes
 
 Without a separate panel, the "Borough" field is aligned to the corner you choose. With a separate panel, the panel shows municipality and direction, and the borough is not drawn.

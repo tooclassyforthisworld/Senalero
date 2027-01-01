@@ -97,6 +97,30 @@ pub enum NameLines {
     Two,
 }
 
+/// SID-15 "puente": the two signs of a lane assignment.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum GantryStage {
+    /// Previa elevada: at least 200 m ahead, a down arrow over the lane.
+    Advance,
+    /// Decisiva elevada: at the fork, straight or turning arrows.
+    Decision,
+}
+
+/// One board of a gantry sign, hung over one lane. Consecutive boards of the
+/// same stage hang side by side, in list order from left to right.
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct Gantry {
+    pub stage: GantryStage,
+    /// Destination; `|` sets the line breaks (up to three lines).
+    pub text: String,
+    #[serde(default)]
+    pub name_lines: NameLines,
+    /// Direction on decision boards; advance boards always point down.
+    pub arrow: Arrow,
+    pub arrow_side: Side,
+    pub shield: Option<Shield>,
+}
+
 /// Black panel with borough and traffic direction.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct DirectionPanel {
@@ -124,6 +148,8 @@ pub struct Nomenclature {
 pub enum Content {
     /// SID
     Destination { lines: Vec<DestinationLine> },
+    /// SID-15 Puente previo and decisivo
+    Gantry(Gantry),
     /// SII street name sign
     Nomenclature(Nomenclature),
     /// SP: diamond, with an optional additional plate.
@@ -171,6 +197,18 @@ pub fn presets(content: &Content) -> Vec<(f32, f32, f32)> {
                 .chain([(244.0, 122.0, 26.0), (366.0, 152.0, 30.0), (488.0, 244.0, 35.0)])
                 .collect()
         }
+        // Heights of Table III.4-11; lengths of Table III.4-11.1.
+        Content::Gantry(_) => vec![
+            (244.0, 122.0, 26.0),
+            (305.0, 122.0, 26.0),
+            (366.0, 122.0, 26.0),
+            (244.0, 152.0, 30.0),
+            (305.0, 152.0, 30.0),
+            (366.0, 152.0, 30.0),
+            (488.0, 152.0, 30.0),
+            (366.0, 244.0, 35.0),
+            (488.0, 244.0, 35.0),
+        ],
         Content::Nomenclature(n) => match n.model {
             NomenclatureModel::Post => vec![(90.0, 40.0, 10.0), (80.0, 35.0, 8.0)],
             NomenclatureModel::Wall => vec![(70.0, 30.0, 7.0)],
@@ -185,6 +223,7 @@ impl Board {
         let all = presets(&content);
         let pick = match content {
             Content::Destination { .. } => 3,
+            Content::Gantry(_) => 4,
             Content::Nomenclature(_) => 0,
             _ => 3,
         };
@@ -208,6 +247,25 @@ impl Board {
                 shield: None,
             }],
         })
+    }
+
+    /// Down arrows on advance boards; straight ahead on decision boards.
+    pub fn gantry(stage: GantryStage, text: &str) -> Self {
+        Self::new(Content::Gantry(Gantry {
+            stage,
+            text: text.into(),
+            name_lines: NameLines::Auto,
+            arrow: Arrow::Up,
+            arrow_side: Side::Left,
+            shield: None,
+        }))
+    }
+
+    pub fn gantry_stage(&self) -> Option<GantryStage> {
+        match &self.content {
+            Content::Gantry(g) => Some(g.stage),
+            _ => None,
+        }
     }
 
     pub fn nomenclature() -> Self {
@@ -244,6 +302,16 @@ impl Default for Document {
 }
 
 impl Document {
+    /// The boards that hang from the same gantry as board `i`: its run of
+    /// consecutive gantry boards of the same stage.
+    pub fn gantry_row(&self, i: usize) -> std::ops::Range<usize> {
+        let Some(stage) = self.boards.get(i).and_then(Board::gantry_stage) else { return i..i };
+        let same = |b: &&Board| b.gantry_stage() == Some(stage);
+        let start = i - self.boards[..i].iter().rev().take_while(same).count();
+        let end = i + self.boards[i..].iter().take_while(same).count();
+        start..end
+    }
+
     pub fn to_json(&self) -> String {
         serde_json::to_string_pretty(self).expect("plain data serializes")
     }

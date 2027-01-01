@@ -1,0 +1,125 @@
+{
+  "boards": [
+    {
+      "width": 366.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Decision",
+          "text": "Juriquilla",
+          "name_lines": "Auto",
+          "arrow": "Up",
+          "arrow_side": "Left",
+          "shield": null
+        }
+      }
+    },
+    {
+      "width": 488.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Decision",
+          "text": "B. Quintana Nte.",
+          "name_lines": "Auto",
+          "arrow": "Up",
+          "arrow_side": "Left",
+          "shield": null
+        }
+      }
+    },
+    {
+      "width": 305.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Decision",
+          "text": "Celaya",
+          "name_lines": "Auto",
+          "arrow": "UpRight",
+          "arrow_side": "Right",
+          "shield": {
+            "kind": "Federal",
+            "state": "AGS",
+            "number": "45",
+            "suffix": "",
+            "side": "Right"
+          }
+        }
+      }
+    },
+    {
+      "width": 305.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Advance",
+          "text": "Juriquilla",
+          "name_lines": "Auto",
+          "arrow": "Up",
+          "arrow_side": "Left",
+          "shield": null
+        }
+      }
+    },
+    {
+      "width": 366.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Advance",
+          "text": "B. Quintana Nte.",
+          "name_lines": "Auto",
+          "arrow": "Up",
+          "arrow_side": "Left",
+          "shield": null
+        }
+      }
+    },
+    {
+      "width": 305.0,
+      "height": 152.0,
+      "letter": 30.0,
+      "visible": true,
+      "cycle_route": false,
+      "bold": null,
+      "content": {
+        "Gantry": {
+          "stage": "Advance",
+          "text": "Celaya",
+          "name_lines": "Auto",
+          "arrow": "Up",
+          "arrow_side": "Left",
+          "shield": {
+            "kind": "Federal",
+            "state": "AGS",
+            "number": "45",
+            "suffix": "",
+            "side": "Left"
+          }
+        }
+      }
+    }
+  ],
+  "gap": 2.0
+}

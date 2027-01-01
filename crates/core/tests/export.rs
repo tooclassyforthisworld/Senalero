@@ -95,3 +95,37 @@ fn long_names_wrap_and_accept_a_manual_break() {
     n.name_lines = NameLines::One;
     assert!(!layout(&doc).warnings.is_empty());
 }
+
+#[test]
+fn gantry_boards_share_a_row_and_a_size() {
+    let board = |stage, text: &str| Board::gantry(stage, text);
+    let mut doc = Document {
+        boards: vec![
+            board(GantryStage::Decision, "Celaya"),
+            board(GantryStage::Decision, "Juriquilla"),
+            board(GantryStage::Advance, "Celaya"),
+        ],
+        gap: 2.0,
+    };
+    assert_eq!(doc.gantry_row(1), 0..2);
+    assert_eq!(doc.gantry_row(2), 2..3);
+    let scene = layout(&doc);
+    assert!(scene.warnings.is_empty(), "{:?}", scene.warnings);
+    // Two boards side by side on top, 15 cm apart; the other gantry below.
+    assert_eq!((scene.width, scene.height), (625.0, 344.0));
+    // The tallest board sets the height of its gantry.
+    doc.boards[0].height = 244.0;
+    assert_eq!(layout(&doc).height, 436.0);
+}
+
+#[test]
+fn gantry_names_in_one_or_two_lines() {
+    let mut doc = Document { boards: vec![Board::gantry(GantryStage::Advance, "San Francisco|de los Romo")], gap: 2.0 };
+    assert!(layout(&doc).warnings.is_empty());
+    // A 122 cm board only holds one line (Table III.4-11).
+    (doc.boards[0].height, doc.boards[0].letter) = (122.0, 26.0);
+    assert!(matches!(layout(&doc).warnings[..], [layout::Warning::BoardTooLow(_)]));
+    let Content::Gantry(g) = &mut doc.boards[0].content else { panic!() };
+    g.name_lines = NameLines::One;
+    assert!(!layout(&doc).warnings.iter().any(|w| matches!(w, layout::Warning::BoardTooLow(_))));
+}

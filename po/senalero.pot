@@ -301,3 +301,27 @@ msgstr ""
 
 msgid "Cycle"
 msgstr ""
+
+msgid "Advance Gantry Sign"
+msgstr ""
+
+msgid "Decision Gantry Sign"
+msgstr ""
+
+msgid "Advance"
+msgstr ""
+
+msgid "Decision"
+msgstr ""
+
+msgid "Gantry Sign (SID-15)"
+msgstr ""
+
+msgid "One board per lane, listed from left to right."
+msgstr ""
+
+msgid "The board is too low for the lines of"
+msgstr ""
+
+msgid "+ Gantry"
+msgstr ""

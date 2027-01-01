@@ -21,6 +21,7 @@ enum Field {
     Height,
     Letter,
     LineText(usize),
+    Legend,
     ShieldNumber(usize),
     ShieldSuffix(usize),
     StreetType,
@@ -133,10 +134,24 @@ impl Editor {
         self.status = None;
     }
 
+    /// Boards on one gantry share their height and letter height.
+    fn sync_gantry(&mut self) {
+        let Some(b) = self.doc.boards.get(self.selected) else { return };
+        let (height, letter) = (b.height, b.letter);
+        for i in self.doc.gantry_row(self.selected) {
+            (self.doc.boards[i].height, self.doc.boards[i].letter) = (height, letter);
+        }
+    }
+
     fn change(&mut self, cx: &mut Context<Self>, f: impl FnOnce(&mut Board)) {
         if self.selected < self.doc.boards.len() {
             self.checkpoint(None);
-            f(&mut self.doc.boards[self.selected]);
+            let b = &mut self.doc.boards[self.selected];
+            let size = (b.height, b.letter);
+            f(b);
+            if (b.height, b.letter) != size {
+                self.sync_gantry();
+            }
             self.rebuild_inputs(cx);
             cx.notify();
         }
@@ -147,6 +162,11 @@ impl Editor {
         let at = (self.selected + 1).min(self.doc.boards.len());
         self.doc.boards.insert(at, board);
         self.selected = at;
+        // A board joining a gantry takes the size of its neighbours.
+        if let Some(i) = self.doc.gantry_row(at).find(|&i| i != at) {
+            let (height, letter) = (self.doc.boards[i].height, self.doc.boards[i].letter);
+            (self.doc.boards[at].height, self.doc.boards[at].letter) = (height, letter);
+        }
         self.rebuild_inputs(cx);
         cx.notify();
     }
@@ -179,6 +199,10 @@ impl Editor {
             Content::Destination { lines } => lines.get(i),
             _ => None,
         };
+        let shield = |i: usize| match &b.content {
+            Content::Gantry(g) => g.shield.as_ref(),
+            _ => line(i).and_then(|l| l.shield.as_ref()),
+        };
         let street = match &b.content {
             Content::Nomenclature(n) => Some(n),
             _ => None,
@@ -188,8 +212,12 @@ impl Editor {
             Field::Height => b.height.to_string(),
             Field::Letter => b.letter.to_string(),
             Field::LineText(i) => line(i).map(|l| l.text.clone()).unwrap_or_default(),
-            Field::ShieldNumber(i) => line(i).and_then(|l| l.shield.as_ref()).map(|s| s.number.clone()).unwrap_or_default(),
-            Field::ShieldSuffix(i) => line(i).and_then(|l| l.shield.as_ref()).map(|s| s.suffix.clone()).unwrap_or_default(),
+            Field::ShieldNumber(i) => shield(i).map(|s| s.number.clone()).unwrap_or_default(),
+            Field::ShieldSuffix(i) => shield(i).map(|s| s.suffix.clone()).unwrap_or_default(),
+            Field::Legend => match &b.content {
+                Content::Gantry(g) => g.text.clone(),
+                _ => String::new(),
+            },
             Field::StreetType => street.map(|n| n.street_type.clone()).unwrap_or_default(),
             Field::Name => street.map(|n| n.name.clone()).unwrap_or_default(),
             Field::Neighborhood => street.map(|n| n.neighborhood.clone()).unwrap_or_default(),
@@ -217,21 +245,23 @@ impl Editor {
             Field::Width => b.width = number.unwrap(),
             Field::Height => b.height = number.unwrap(),
             Field::Letter => b.letter = number.unwrap(),
+            Field::ShieldNumber(i) => {
+                if let Some(Some(s)) = shield_slot(b, i) {
+                    s.number = v
+                }
+            }
+            Field::ShieldSuffix(i) => {
+                if let Some(Some(s)) = shield_slot(b, i) {
+                    s.suffix = v
+                }
+            }
             _ => match &mut b.content {
-                Content::Destination { lines } => match field {
-                    Field::LineText(i) => lines[i].text = v,
-                    Field::ShieldNumber(i) => {
-                        if let Some(s) = &mut lines[i].shield {
-                            s.number = v
-                        }
+                Content::Destination { lines } => {
+                    if let Field::LineText(i) = field {
+                        lines[i].text = v
                     }
-                    Field::ShieldSuffix(i) => {
-                        if let Some(s) = &mut lines[i].shield {
-                            s.suffix = v
-                        }
-                    }
-                    _ => {}
-                },
+                }
+                Content::Gantry(g) => g.text = v,
                 Content::Nomenclature(n) => match field {
                     Field::StreetType => n.street_type = v,
                     Field::Name => n.name = v,
@@ -248,6 +278,9 @@ impl Editor {
                 Content::Preventive { plate, .. } | Content::Service { plate, .. } | Content::Tourist { plate, .. } => *plate = v,
             },
         }
+        if matches!(field, Field::Height | Field::Letter) {
+            self.sync_gantry();
+        }
         cx.notify();
     }
 
@@ -260,11 +293,14 @@ impl Editor {
                 for (i, l) in lines.iter().enumerate() {
                     fields.push(Field::LineText(i));
                     if let Some(s) = &l.shield {
-                        fields.push(Field::ShieldNumber(i));
-                        if matches!(s.kind, ShieldKind::Federal | ShieldKind::State) {
-                            fields.push(Field::ShieldSuffix(i));
-                        }
+                        fields.extend(shield_fields(s, i));
                     }
+                }
+            }
+            Content::Gantry(g) => {
+                fields.push(Field::Legend);
+                if let Some(s) = &g.shield {
+                    fields.extend(shield_fields(s, 0));
                 }
             }
             Content::Nomenclature(n) => {
@@ -464,6 +500,13 @@ impl Editor {
             let name = match &b.content {
                 Content::Destination { lines } => format!("SID · {}", lines.iter().map(|l| l.text.as_str()).collect::<Vec<_>>().join(", ")),
                 Content::Nomenclature(n) => format!("SII · {}", n.name.replace('|', " ")),
+                Content::Gantry(g) => {
+                    let stage = match g.stage {
+                        GantryStage::Advance => "↓",
+                        GantryStage::Decision => "↑",
+                    };
+                    format!("SID-15 {stage} {}", g.text.replace('|', " "))
+                }
                 Content::Preventive { .. } => "SP".into(),
                 Content::Service { .. } => "SIS".into(),
                 Content::Tourist { .. } => "SIT".into(),
@@ -539,7 +582,7 @@ impl Editor {
             self.button("bold", self.t("Bold"), bold)
                 .on_click(cx.listener(move |this, _, _, cx| this.change(cx, |b| b.bold = Some(!bold)))),
         );
-        if !matches!(b.content, Content::Nomenclature(_)) {
+        if !matches!(b.content, Content::Nomenclature(_) | Content::Gantry(_)) {
             weight = weight.child(self.button("cycle", self.t("Cycle Route"), cycle).on_click(cx.listener(
                 move |this, _, _, cx| this.change(cx, |b| (b.cycle_route, b.bold) = (!cycle, None)),
             )));
@@ -567,59 +610,8 @@ impl Editor {
                         .child(self.heading("Destination"))
                         .child(self.field(tk("Text"), Field::LineText(i)))
                         .child(self.choices(format!("arrow{i}"), &ARROWS, l.arrow, cx, move |b, v| line(b, i, |l| l.arrow = v)))
-                        .child(self.choices(format!("aside{i}"), &SIDES, l.arrow_side, cx, move |b, v| line(b, i, |l| l.arrow_side = v)))
-                        .child(self.button(format!("shield{i}"), self.t("Route Shield"), l.shield.is_some()).on_click(cx.listener(
-                            move |this, _, _, cx| {
-                                this.change(cx, |b| {
-                                    line(b, i, |l| {
-                                        l.shield = match l.shield {
-                                            Some(_) => None,
-                                            None => Some(Shield::new(ShieldKind::Federal, "45", "", Side::Left)),
-                                        }
-                                    })
-                                })
-                            },
-                        )));
-                    if let Some(s) = &l.shield {
-                        const KINDS: [(&str, ShieldKind); 4] = [
-                            ("Federal", ShieldKind::Federal),
-                            ("State", ShieldKind::State),
-                            ("Rural", ShieldKind::Rural),
-                            ("Cycle", ShieldKind::Cycle),
-                        ];
-                        let _ = (tk("Federal"), tk("State"), tk("Rural"), tk("Cycle"));
-                        fn shield(b: &mut Board, i: usize, f: impl FnOnce(&mut Shield)) {
-                            line(b, i, |l| {
-                                if let Some(s) = &mut l.shield {
-                                    f(s)
-                                }
-                            })
-                        }
-                        panel = panel.child(div().pt_1().child(self.choices(format!("kind{i}"), &KINDS, s.kind, cx, move |b, v| {
-                            // The cycle shield marks the board as a cycle route (regular weight).
-                            let was = match &b.content {
-                                Content::Destination { lines } => lines.get(i).and_then(|l| l.shield.as_ref()).map(|s| s.kind),
-                                _ => None,
-                            };
-                            if (v == ShieldKind::Cycle) != (was == Some(ShieldKind::Cycle)) {
-                                (b.cycle_route, b.bold) = (v == ShieldKind::Cycle, None);
-                            }
-                            shield(b, i, |s| s.kind = v)
-                        })));
-                        if s.kind == ShieldKind::State {
-                            let states: Vec<(&'static str, &'static str)> = STATES.iter().map(|a| (*a, *a)).collect();
-                            let current = STATES.iter().copied().find(|a| *a == s.state).unwrap_or("");
-                            panel = panel.child(self.choices(format!("state{i}"), &states, current, cx, move |b, v| {
-                                shield(b, i, |s| s.state = v.into())
-                            }));
-                        }
-                        panel = panel
-                            .child(self.field(tk("Route number"), Field::ShieldNumber(i)))
-                            .child(self.field(tk("Suffix"), Field::ShieldSuffix(i)))
-                            .child(self.choices(format!("sside{i}"), &SIDES, s.side, cx, move |b, v| {
-                                shield(b, i, |s| s.side = v)
-                            }));
-                    }
+                        .child(self.choices(format!("aside{i}"), &SIDES, l.arrow_side, cx, move |b, v| line(b, i, |l| l.arrow_side = v)));
+                    panel = self.shield_controls(panel, i, l.shield.as_ref(), cx);
                 }
                 panel = panel.child(
                     div()
@@ -646,6 +638,46 @@ impl Editor {
                                 }
                             })
                         }))),
+                );
+            }
+            Content::Gantry(g) => {
+                const STAGES: [(&str, GantryStage); 2] = [("Advance", GantryStage::Advance), ("Decision", GantryStage::Decision)];
+                const TURNS: [(&str, Arrow); 5] = [
+                    ("↑", Arrow::Up), ("←", Arrow::Left), ("→", Arrow::Right), ("↖", Arrow::UpLeft), ("↗", Arrow::UpRight),
+                ];
+                const LINES: [(&str, NameLines); 3] =
+                    [("Automatic", NameLines::Auto), ("One Line", NameLines::One), ("Two Lines", NameLines::Two)];
+                let _ = (tk("Advance"), tk("Decision"));
+                fn gantry(b: &mut Board, f: impl FnOnce(&mut Gantry)) {
+                    if let Content::Gantry(g) = &mut b.content {
+                        f(g)
+                    }
+                }
+                panel = panel
+                    .child(self.heading("Gantry Sign (SID-15)"))
+                    .child(self.choices("stage".into(), &STAGES, g.stage, cx, |b, v| gantry(b, |g| g.stage = v)))
+                    .child(self.field(tk("Text"), Field::Legend))
+                    .child(div().pt_1().text_size(px(12.)).text_color(self.theme.dim).child(self.t("Name lines (| sets the break)")))
+                    .child(self.choices("glines".into(), &LINES, g.name_lines, cx, |b, v| gantry(b, |g| g.name_lines = v)));
+                if g.stage == GantryStage::Decision {
+                    panel = panel
+                        .child(self.heading("Arrow"))
+                        .child(self.choices("garrow".into(), &TURNS, g.arrow, cx, |b, v| {
+                            gantry(b, |g| {
+                                // The arrow goes on the side it points to.
+                                g.arrow = v;
+                                g.arrow_side = if matches!(v, Arrow::Right | Arrow::UpRight) { Side::Right } else { Side::Left };
+                            })
+                        }))
+                        .child(self.choices("gaside".into(), &SIDES, g.arrow_side, cx, |b, v| gantry(b, |g| g.arrow_side = v)));
+                }
+                panel = self.shield_controls(panel, 0, g.shield.as_ref(), cx);
+                panel = panel.child(
+                    div()
+                        .pt_2()
+                        .text_size(px(12.))
+                        .text_color(self.theme.dim)
+                        .child(self.t("One board per lane, listed from left to right.")),
                 );
             }
             Content::Nomenclature(n) => {
@@ -770,6 +802,55 @@ impl Editor {
         panel
     }
 
+    /// Route shield of destination line `i`, or of a gantry board.
+    fn shield_controls(&self, panel: Stateful<Div>, i: usize, shield: Option<&Shield>, cx: &mut Context<Self>) -> Stateful<Div> {
+        const KINDS: [(&str, ShieldKind); 4] = [
+            ("Federal", ShieldKind::Federal),
+            ("State", ShieldKind::State),
+            ("Rural", ShieldKind::Rural),
+            ("Cycle", ShieldKind::Cycle),
+        ];
+        const SIDES: [(&str, Side); 2] = [("Left", Side::Left), ("Right", Side::Right)];
+        let _ = (tk("Federal"), tk("State"), tk("Rural"), tk("Cycle"));
+        fn edit(b: &mut Board, i: usize, f: impl FnOnce(&mut Shield)) {
+            if let Some(Some(s)) = shield_slot(b, i) {
+                f(s)
+            }
+        }
+        let mut panel = panel.child(self.button(format!("shield{i}"), self.t("Route Shield"), shield.is_some()).on_click(
+            cx.listener(move |this, _, _, cx| {
+                this.change(cx, |b| {
+                    if let Some(slot) = shield_slot(b, i) {
+                        *slot = match slot {
+                            Some(_) => None,
+                            None => Some(Shield::new(ShieldKind::Federal, "45", "", Side::Left)),
+                        }
+                    }
+                })
+            }),
+        ));
+        let Some(s) = shield else { return panel };
+        panel = panel.child(div().pt_1().child(self.choices(format!("kind{i}"), &KINDS, s.kind, cx, move |b, v| {
+            // The cycle shield marks the board as a cycle route (regular weight).
+            let was = shield_slot(b, i).and_then(|s| s.as_ref()).map(|s| s.kind);
+            if (v == ShieldKind::Cycle) != (was == Some(ShieldKind::Cycle)) {
+                (b.cycle_route, b.bold) = (v == ShieldKind::Cycle, None);
+            }
+            edit(b, i, |s| s.kind = v)
+        })));
+        if s.kind == ShieldKind::State {
+            let states: Vec<(&'static str, &'static str)> = STATES.iter().map(|a| (*a, *a)).collect();
+            let current = STATES.iter().copied().find(|a| *a == s.state).unwrap_or("");
+            panel = panel.child(self.choices(format!("state{i}"), &states, current, cx, move |b, v| {
+                edit(b, i, |s| s.state = v.into())
+            }));
+        }
+        panel
+            .child(self.field(tk("Route number"), Field::ShieldNumber(i)))
+            .child(self.field(tk("Suffix"), Field::ShieldSuffix(i)))
+            .child(self.choices(format!("sside{i}"), &SIDES, s.side, cx, move |b, v| edit(b, i, |s| s.side = v)))
+    }
+
     fn menubar(&self, cx: &mut Context<Self>) -> Div {
         let mut bar = div().flex().gap_1().px_2().py_1().bg(self.theme.bar);
         for (i, (title, _)) in menus().into_iter().enumerate() {
@@ -843,6 +924,7 @@ impl Editor {
             .child(
                 group()
                     .child(self.command("+ SID", AddDestination))
+                    .child(self.command("+ Gantry", AddGantry))
                     .child(self.command("+ Street", AddStreet))
                     .child(self.command("+ SP", AddPreventive))
                     .child(self.command("+ SIS", AddService))
@@ -904,12 +986,28 @@ impl Editor {
     }
 }
 
+fn shield_fields(s: &Shield, i: usize) -> Vec<Field> {
+    let suffix = matches!(s.kind, ShieldKind::Federal | ShieldKind::State);
+    [Some(Field::ShieldNumber(i)), suffix.then_some(Field::ShieldSuffix(i))].into_iter().flatten().collect()
+}
+
+/// Where the shield of destination line `i`, or of a gantry board, is kept.
+fn shield_slot(b: &mut Board, i: usize) -> Option<&mut Option<Shield>> {
+    match &mut b.content {
+        Content::Destination { lines } => lines.get_mut(i).map(|l| &mut l.shield),
+        Content::Gantry(g) => Some(&mut g.shield),
+        _ => None,
+    }
+}
+
 /// Pictures of the help pages: `![text](../img/name.svg)`.
 fn help_image(line: &str) -> Option<Arc<Image>> {
-    static SHEETS: [(&str, &[u8]); 3] = [
+    static SHEETS: [(&str, &[u8]); 5] = [
         ("names-1.svg", include_bytes!("../../../help/img/names-1.svg")),
         ("names-2.svg", include_bytes!("../../../help/img/names-2.svg")),
         ("names-3.svg", include_bytes!("../../../help/img/names-3.svg")),
+        ("gantry-1.svg", include_bytes!("../../../help/img/gantry-1.svg")),
+        ("gantry-2.svg", include_bytes!("../../../help/img/gantry-2.svg")),
     ];
     let file = line.strip_prefix("![")?.rsplit_once("](../img/")?.1.strip_suffix(')')?;
     let (_, data) = SHEETS.iter().find(|(name, _)| *name == file)?;
@@ -924,6 +1022,7 @@ impl Render for Editor {
         if let Some(w) = warnings.first() {
             status = match w {
                 Warning::TextShrunk(s) => format!("{} “{s}”", self.t("Letter reduced below the set height to fit:")),
+                Warning::BoardTooLow(s) => format!("{} “{s}”", self.t("The board is too low for the lines of")),
                 Warning::Pictogram(s) => format!("{} {s}", self.t("Could not load the pictogram:")),
             };
         }
@@ -1016,6 +1115,13 @@ impl Render for Editor {
             .on_action(cx.listener(|this, _: &MoveUp, _, cx| this.move_board(-1, cx)))
             .on_action(cx.listener(|this, _: &MoveDown, _, cx| this.move_board(1, cx)))
             .on_action(cx.listener(|this, _: &AddDestination, _, cx| this.add(Board::destination("Destino"), cx)))
+            .on_action(cx.listener(|this, _: &AddGantry, _, cx| {
+                // The toolbar button keeps adding to the gantry in hand.
+                let stage = this.doc.boards.get(this.selected).and_then(Board::gantry_stage);
+                this.add(Board::gantry(stage.unwrap_or(GantryStage::Advance), "Destino"), cx)
+            }))
+            .on_action(cx.listener(|this, _: &AddAdvanceGantry, _, cx| this.add(Board::gantry(GantryStage::Advance, "Destino"), cx)))
+            .on_action(cx.listener(|this, _: &AddDecisionGantry, _, cx| this.add(Board::gantry(GantryStage::Decision, "Destino"), cx)))
             .on_action(cx.listener(|this, _: &AddStreet, _, cx| this.add(Board::nomenclature(), cx)))
             .on_action(cx.listener(|this, _: &AddPreventive, _, cx| this.add(Board::preventive(), cx)))
             .on_action(cx.listener(|this, _: &AddService, _, cx| this.add(Board::service(), cx)))

@@ -40,7 +40,7 @@ actions!(
     senalero,
     [
         NewDocument, Open, Save, SaveAs, ExportSvg, ExportDwg, Quit, Undo, Redo, DuplicateBoard,
-        DeleteBoard, MoveUp, MoveDown, AddDestination, AddStreet, AddPreventive, AddService,
+        DeleteBoard, MoveUp, MoveDown, AddDestination, AddGantry, AddAdvanceGantry, AddDecisionGantry, AddStreet, AddPreventive, AddService,
         AddTourist, ZoomIn, ZoomOut, ZoomActual, ZoomFit, ToggleGrid, ToggleSidebar,
         ToggleLanguage, Help, Cancel,
     ]
@@ -82,6 +82,9 @@ pub fn menus() -> Vec<(&'static str, Vec<Entry>)> {
             e(tk("Warning Sign"), AddPreventive, "alt-3"),
             e(tk("Service Sign"), AddService, "alt-4"),
             e(tk("Tourist Sign"), AddTourist, "alt-5"),
+            None,
+            e(tk("Advance Gantry Sign"), AddAdvanceGantry, "alt-6"),
+            e(tk("Decision Gantry Sign"), AddDecisionGantry, "alt-7"),
         ]),
         (tk("View"), vec![
             e(tk("Zoom In"), ZoomIn, "secondary-="),

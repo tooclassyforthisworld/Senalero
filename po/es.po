@@ -302,3 +302,27 @@ msgstr "Renglones del nombre (| marca el corte)"
 
 msgid "Cycle"
 msgstr "Ciclista"
+
+msgid "Advance Gantry Sign"
+msgstr "Señal previa elevada"
+
+msgid "Decision Gantry Sign"
+msgstr "Señal decisiva elevada"
+
+msgid "Advance"
+msgstr "Previa elevada"
+
+msgid "Decision"
+msgstr "Decisiva elevada"
+
+msgid "Gantry Sign (SID-15)"
+msgstr "Señal en puente (SID-15)"
+
+msgid "One board per lane, listed from left to right."
+msgstr "Un tablero por carril, en orden de izquierda a derecha."
+
+msgid "The board is too low for the lines of"
+msgstr "El tablero no tiene altura para los renglones de"
+
+msgid "+ Gantry"
+msgstr "+ Puente"

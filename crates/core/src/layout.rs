@@ -25,6 +25,8 @@ pub struct Scene {
 #[derive(Debug, Clone, PartialEq)]
 pub enum Warning {
     TextShrunk(String),
+    /// A gantry board without room for its lines.
+    BoardTooLow(String),
     Pictogram(String),
 }
 
@@ -195,6 +197,92 @@ pub fn arrow_paths(a: Arrow) -> Vec<Path> {
     }
 }
 
+/// Arrow of informative signs (Figure III.4-35), `len` long from tip to tail,
+/// with its left edge at x = 0 and centred on y = 0. Returns it with its width.
+/// U-turn and two-way arrows are not in the figure and keep their own shape.
+fn info_arrow(a: Arrow, len: f32) -> (Vec<Path>, f32) {
+    let deg: f32 = match a {
+        Arrow::Up => 0.0,
+        Arrow::Right => 90.0,
+        Arrow::Left => -90.0,
+        Arrow::UpRight => 45.0,
+        Arrow::UpLeft => -45.0,
+        Arrow::None => return (vec![], 0.0),
+        _ => {
+            let place = |p: Path| p.transform([len, 0.0, 0.0, len, 0.0, -len / 2.0]);
+            return (arrow_paths(a).into_iter().map(place).collect(), len);
+        }
+    };
+    // Pointing up, about the centre of the diamond, in units of the length.
+    const OUTLINE: [(f32, f32); 9] = [
+        (0.0, -0.5), (0.5, 0.0), (0.323, 0.177), (0.097, -0.081), (0.125, 0.5),
+        (-0.125, 0.5), (-0.097, -0.081), (-0.323, 0.177), (-0.5, 0.0),
+    ];
+    let (s, c) = deg.to_radians().sin_cos();
+    let turned = OUTLINE.map(|(x, y)| (x * c - y * s, x * s + y * c));
+    let extent = |v: fn(&(f32, f32)) -> f32| {
+        turned.iter().map(v).fold((f32::MAX, f32::MIN), |(lo, hi), v| (lo.min(v), hi.max(v)))
+    };
+    let (x0, x1) = extent(|p| p.0);
+    let (y0, y1) = extent(|p| p.1);
+    let points = turned.map(|(x, y)| ((x - x0) * len, (y - (y0 + y1) / 2.0) * len));
+    (vec![Path::polygon(&points)], (x1 - x0) * len)
+}
+
+/// Down arrow over a lane (Figure III.4-35), `len` tall, centred on x = `cx`.
+fn lane_arrow(cx: f32, top: f32, len: f32) -> Path {
+    // Units of the length: rounded side corners, 45° tip.
+    const R: f32 = 1.0 / 20.0;
+    let centre = (2.0 / 3.0, 1.0 / 3.0);
+    // Angle, seen from the corner circle, of the tangent from point `p`.
+    let tangents = |p: (f32, f32)| {
+        let (dx, dy) = (p.0 - centre.0, p.1 - centre.1);
+        let (towards, half) = (dy.atan2(dx), (R / dx.hypot(dy)).acos());
+        [towards - half, towards + half]
+    };
+    let on_circle = |a: f32| (centre.0 + R * a.cos(), centre.1 + R * a.sin());
+    let notch = (0.0, 5.0 / 12.0);
+    let pick = |v: [f32; 2], key: fn((f32, f32)) -> f32, f: &dyn Fn(f32) -> (f32, f32)| {
+        if key(f(v[0])) >= key(f(v[1])) { v[0] } else { v[1] }
+    };
+    let from = pick(tangents(notch), |p| -p.1, &on_circle);
+    let to = pick(tangents((0.0, 1.0)), |p| p.0, &on_circle);
+    // Clockwise (on screen) round the outside of the corner.
+    let sweep = (to - from).rem_euclid(std::f32::consts::TAU);
+    let upper = on_circle(from);
+    let shoulder = notch.1 + (upper.1 - notch.1) * (1.0 / 6.0) / upper.0;
+    let k = 4.0 / 3.0 * (sweep / 8.0).tan() * R;
+    let mut arc = vec![];
+    for i in 0..2 {
+        let (a, b) = (from + sweep * i as f32 / 2.0, from + sweep * (i + 1) as f32 / 2.0);
+        let (p, q) = (on_circle(a), on_circle(b));
+        arc.push([
+            p,
+            (p.0 - k * a.sin(), p.1 + k * a.cos()),
+            (q.0 + k * b.sin(), q.1 - k * b.cos()),
+            q,
+        ]);
+    }
+    let mut segs = vec![
+        Seg::Move(-1.0 / 6.0, 0.0),
+        Seg::Line(1.0 / 6.0, 0.0),
+        Seg::Line(1.0 / 6.0, shoulder),
+        Seg::Line(upper.0, upper.1),
+    ];
+    for [_, a, b, q] in &arc {
+        segs.push(Seg::Cubic(a.0, a.1, b.0, b.1, q.0, q.1));
+    }
+    segs.push(Seg::Line(0.0, 1.0));
+    let lower = arc[1][3];
+    segs.push(Seg::Line(-lower.0, lower.1));
+    for [p, a, b, _] in arc.iter().rev() {
+        segs.push(Seg::Cubic(-b.0, b.1, -a.0, a.1, -p.0, p.1));
+    }
+    segs.push(Seg::Line(-1.0 / 6.0, shoulder));
+    segs.push(Seg::Close);
+    Path(segs).transform([len, 0.0, 0.0, len, cx, top])
+}
+
 fn shield_aspect(kind: ShieldKind) -> f32 {
     match kind {
         ShieldKind::Federal | ShieldKind::State | ShieldKind::Cycle => 45.0 / 60.0,
@@ -256,20 +344,184 @@ fn destination(sc: &mut Scene, b: &Board, lines: &[DestinationLine], y: f32) {
             }
         }
         if l.arrow != Arrow::None {
+            let (paths, aw) = info_arrow(l.arrow, symbol);
             let x = match l.arrow_side {
                 Side::Left => {
-                    left += symbol + gap;
-                    left - symbol - gap
+                    left += aw + gap;
+                    left - aw - gap
                 }
                 Side::Right => {
-                    right -= symbol + gap;
+                    right -= aw + gap;
                     right + gap
                 }
             };
-            sc.arrow(l.arrow, x, cy - symbol / 2.0, symbol, White);
+            for p in paths {
+                sc.add(p.transform([1.0, 0.0, 0.0, 1.0, x, cy]), White);
+            }
         }
         sc.text(&l.text, (left + right) / 2.0, cy + b.letter / 2.0, b.letter, right - left, 0.5, White);
     }
+}
+
+/// Space between neighbouring boards on a gantry.
+const LANE_GAP: f32 = 15.0;
+
+/// Legend lines of a gantry board, given the room for a single line.
+fn gantry_lines(g: &Gantry, cap: f32, room: f32, weight: f32) -> Vec<String> {
+    let one = || vec![g.text.replace('|', " ")];
+    let split = || split_name(&g.text).map_or_else(one, |(a, b)| vec![a, b]);
+    match g.name_lines {
+        NameLines::One => one(),
+        _ if g.text.contains('|') => g.text.splitn(3, '|').map(|s| s.replace('|', " ").trim().to_string()).collect(),
+        NameLines::Two => split(),
+        NameLines::Auto if font::text(&one()[0], cap, font::WIDTH_MIN, weight).1 > room => split(),
+        NameLines::Auto => one(),
+    }
+}
+
+/// What one gantry board needs before the shared letter size is known.
+struct Hung<'a> {
+    board: &'a Board,
+    g: &'a Gantry,
+    x: f32,
+    lines: Vec<String>,
+    weight: f32,
+    /// Horizontal span left for the legend.
+    left: f32,
+    right: f32,
+}
+
+/// Draws the boards of one gantry side by side and returns their height. The
+/// Manual asks all of them to share height, letter height and series, so the
+/// largest height and letter apply and the longest legend sets the series.
+fn gantry_row(sc: &mut Scene, boards: &[(&Board, &Gantry)], x: f32, y: f32) -> f32 {
+    let h = boards.iter().map(|(b, _)| b.height).fold(0.0, f32::max);
+    let letter = boards.iter().map(|(b, _)| b.letter).fold(0.0, f32::max);
+    let (r, line) = destination_frame(letter);
+    let margin = line * 2.0 + 8.0;
+    let gap = letter * 0.5;
+    let shield_h = (letter * 2.0).min(h * 0.6);
+
+    let mut hung = vec![];
+    let mut at = x;
+    for &(b, g) in boards {
+        let w = b.width;
+        let weight = if b.is_bold() { BOLD } else { REGULAR };
+        sc.plate(at, y, w, h, r, line, line, Green, White);
+        let (mut left, mut right) = (at + margin, at + w - margin);
+        if let Some(s) = &g.shield {
+            let sw = shield_h * shield_aspect(s.kind);
+            // Advance boards keep the shield on the line of the legend.
+            match s.side {
+                Side::Left => left += sw + gap,
+                Side::Right => right -= sw + gap,
+            }
+        }
+        let decision = g.stage == GantryStage::Decision;
+        let short = if decision { info_arrow(g.arrow, letter * 1.5).1 } else { 0.0 };
+        let taken = if short > 0.0 { short + gap } else { 0.0 };
+        let lines = gantry_lines(g, letter, right - left - taken, weight);
+        // Two or more lines take the longer arrow.
+        let len = letter * if lines.len() > 1 { 2.0 } else { 1.5 };
+        if decision && g.arrow != Arrow::None {
+            let aw = info_arrow(g.arrow, len).1;
+            match g.arrow_side {
+                Side::Left => left += aw + gap,
+                Side::Right => right -= aw + gap,
+            }
+        }
+        hung.push(Hung { board: b, g, x: at, lines, weight, left, right });
+        at += w + LANE_GAP;
+    }
+
+    // One series for all, then one smaller letter only if that is not enough.
+    let widest = |width: f32| {
+        hung.iter()
+            .flat_map(|u| u.lines.iter().map(move |s| font::text(s, letter, width, u.weight).1 / (u.right - u.left).max(1.0)))
+            .fold(0.0, f32::max)
+    };
+    let series = [font::WIDTH_NORMAL, 95.4, font::WIDTH_MIN].into_iter().find(|&w| widest(w) <= 1.0);
+    let (series, cap) = match series {
+        Some(w) => (w, letter),
+        None => (font::WIDTH_MIN, letter / widest(font::WIDTH_MIN)),
+    };
+
+    for u in &hung {
+        let (b, g, n) = (u.board, u.g, u.lines.len());
+        if cap < letter {
+            let longest = u.lines.iter().any(|s| font::text(s, letter, series, u.weight).1 > u.right - u.left);
+            if longest {
+                sc.warnings.push(Warning::TextShrunk(g.text.replace('|', " ")));
+            }
+        }
+        // B3 of Table III.4-11 is about 0.77 of the letter.
+        let spacing = cap * 1.77;
+        let (first, pitch) = match g.stage {
+            GantryStage::Decision => {
+                let block = cap + spacing * (n - 1) as f32;
+                if block > h - 4.0 * line {
+                    sc.warnings.push(Warning::BoardTooLow(g.text.replace('|', " ")));
+                }
+                (y + (h - block) / 2.0 + cap, spacing)
+            }
+            GantryStage::Advance => {
+                let len = letter * 1.5;
+                let arrow_top = y + h - 2.0 * line - 2.0 - len;
+                sc.add(lane_arrow(u.x + b.width / 2.0, arrow_top, len), White);
+                // Accents need room above the capitals, descenders below.
+                let clear = cap * 0.27;
+                let top = y + 2.0 * line + clear;
+                let room = arrow_top - top - clear;
+                let pitch = if n > 1 { spacing.min((room - cap) / (n - 1) as f32) } else { 0.0 };
+                let block = cap + pitch * (n - 1) as f32;
+                if block > room + 0.1 || (n > 1 && pitch < cap * 1.4) {
+                    sc.warnings.push(Warning::BoardTooLow(g.text.replace('|', " ")));
+                }
+                (top + (room - block) / 2.0 + cap, pitch)
+            }
+        };
+        let text_w = u.lines.iter().map(|s| font::text(s, cap, series, u.weight).1).fold(0.0, f32::max);
+        // On advance boards shield and legend are centred as one group.
+        let (mut left, mut right) = (u.left, u.right);
+        if g.stage == GantryStage::Advance && g.shield.is_some() {
+            let spare = ((right - left - text_w) / 2.0).max(0.0);
+            (left, right) = (left + spare, right - spare);
+        }
+        if let Some(s) = &g.shield {
+            let sw = shield_h * shield_aspect(s.kind);
+            let sx = match (g.stage, s.side) {
+                (GantryStage::Decision, Side::Left) => u.x + margin,
+                (GantryStage::Decision, Side::Right) => u.x + b.width - margin - sw,
+                (GantryStage::Advance, Side::Left) => left - gap - sw,
+                (GantryStage::Advance, Side::Right) => right + gap,
+            };
+            let mid = match g.stage {
+                GantryStage::Decision => y + h / 2.0,
+                GantryStage::Advance => first - cap / 2.0 + pitch * (n - 1) as f32 / 2.0,
+            };
+            sc.shield(s, sx, (mid - shield_h / 2.0).max(y + 2.0 * line), shield_h);
+        }
+        if g.stage == GantryStage::Decision {
+            let (paths, aw) = info_arrow(g.arrow, letter * if n > 1 { 2.0 } else { 1.5 });
+            let ax = match g.arrow_side {
+                Side::Left => u.left - gap - aw,
+                Side::Right => u.right + gap,
+            };
+            for p in paths {
+                sc.add(p.transform([1.0, 0.0, 0.0, 1.0, ax, y + h / 2.0]), White);
+            }
+        }
+        for (i, s) in u.lines.iter().enumerate() {
+            let (path, w) = font::text(s, cap, series, u.weight);
+            let tx = (left + right - w) / 2.0;
+            sc.add(path.transform([1.0, 0.0, 0.0, 1.0, tx, first + pitch * i as f32]), White);
+        }
+    }
+    h
+}
+
+fn row_width(boards: &[&Board]) -> f32 {
+    boards.iter().map(|b| board_width(b)).sum::<f32>() + LANE_GAP * boards.len().saturating_sub(1) as f32
 }
 
 /// Width of the secondary board: 40×40, 35×35 or 35×30 (Table III.4-2).
@@ -471,6 +723,8 @@ fn board_width(b: &Board) -> f32 {
 fn board(sc: &mut Scene, b: &Board, y: f32) -> f32 {
     sc.weight = if b.is_bold() { BOLD } else { REGULAR };
     match &b.content {
+        // Gantry boards are drawn a whole row at a time.
+        Content::Gantry(g) => gantry_row(sc, &[(b, g)], 0.0, y),
         Content::Destination { lines } => {
             destination(sc, b, lines, y);
             b.height
@@ -517,21 +771,38 @@ fn board(sc: &mut Scene, b: &Board, y: f32) -> f32 {
     }
 }
 
-/// Lays out every visible board, centred on the widest one.
+/// Lays out every visible board, centred on the widest row. Consecutive
+/// gantry boards of one stage share a row; every other board has its own.
 pub fn layout(doc: &Document) -> Scene {
     let visible: Vec<&Board> = doc.boards.iter().filter(|b| b.visible).collect();
-    let width = visible.iter().map(|b| board_width(b)).fold(1.0, f32::max);
+    let rows: Vec<&[&Board]> = visible
+        .chunk_by(|a, b| a.gantry_stage().is_some() && a.gantry_stage() == b.gantry_stage())
+        .collect();
+    let width = rows.iter().map(|r| row_width(r)).fold(1.0, f32::max);
     let mut scene = Scene { width, ..Default::default() };
-    let mut y = 0.0;
-    for b in visible {
+    let (mut y, mut gap) = (0.0, 0.0);
+    for row in rows {
+        // Separate gantries are separate structures: keep them well apart.
+        gap = if row[0].gantry_stage().is_some() { doc.gap.max(40.0) } else { doc.gap };
+        let dx = (width - row_width(row)) / 2.0;
         let start = scene.shapes.len();
-        let h = board(&mut scene, b, y);
-        let dx = (width - board_width(b)) / 2.0;
+        let h = if row[0].gantry_stage().is_some() {
+            let hung: Vec<(&Board, &Gantry)> = row
+                .iter()
+                .filter_map(|b| match &b.content {
+                    Content::Gantry(g) => Some((*b, g)),
+                    _ => None,
+                })
+                .collect();
+            gantry_row(&mut scene, &hung, 0.0, y)
+        } else {
+            board(&mut scene, row[0], y)
+        };
         for s in &mut scene.shapes[start..] {
             s.path = s.path.transform([1.0, 0.0, 0.0, 1.0, dx, 0.0]);
         }
-        y += h + doc.gap;
+        y += h + gap;
     }
-    scene.height = (y - doc.gap).max(1.0);
+    scene.height = (y - gap).max(1.0);
     scene
 }
