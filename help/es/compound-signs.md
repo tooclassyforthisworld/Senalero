@@ -62,7 +62,7 @@ En las señales bajas, «Renglones del nombre» ofrece tres opciones. «Automát
 
 En las imágenes, a la izquierda va un renglón y a la derecha dos. Son placas en poste de 90 × 40 cm con letra de hasta 10 cm. El tipo de vía, el fraccionamiento, el código postal y la delegación son datos de muestra.
 
-En «Automático», Gertrudis Bocanegra, Ana María Rico Galán, Valentina Ramírez Avitia y Dolores Ibárruri La Pasionaria pasan a dos renglones. En un renglón, los dos últimos quedan por debajo de la letra mínima de 7 cm.
+En «Automático», Rosario Castellanos, Leonora Carrington, Gertrudis Bocanegra, Ana María Rico Galán, Valentina Ramírez Avitia y Dolores Ibárruri La Pasionaria pasan a dos renglones. En un renglón, los dos últimos quedan por debajo de la letra mínima de 7 cm.
 
 ![Rita Guerrero a Elena Garro](../img/names-1.svg)
 

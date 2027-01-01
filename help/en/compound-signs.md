@@ -62,7 +62,7 @@ On low signs, "Name lines" offers three choices. "Automatic" uses two lines only
 
 In the pictures, one line is on the left and two lines on the right. They are 90 × 40 cm post plates with letters up to 10 cm. Street type, neighborhood, postal code and borough are sample data.
 
-With "Automatic", Gertrudis Bocanegra, Ana María Rico Galán, Valentina Ramírez Avitia and Dolores Ibárruri La Pasionaria wrap to two lines. In one line, the last two fall below the 7 cm minimum letter.
+With "Automatic", Rosario Castellanos, Leonora Carrington, Gertrudis Bocanegra, Ana María Rico Galán, Valentina Ramírez Avitia and Dolores Ibárruri La Pasionaria wrap to two lines. In one line, the last two fall below the 7 cm minimum letter.
 
 ![Rita Guerrero to Elena Garro](../img/names-1.svg)
 

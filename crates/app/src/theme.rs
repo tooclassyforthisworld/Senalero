@@ -4,6 +4,8 @@ use gpui::{Hsla, WindowAppearance, rgb, rgba};
 #[derive(Clone, Copy)]
 pub struct Theme {
     pub window: Hsla,
+    /// Behind the sign: dark enough for a white filete at the sheet edge.
+    pub canvas: Hsla,
     pub bar: Hsla,
     pub sidebar: Hsla,
     pub field: Hsla,
@@ -24,6 +26,7 @@ impl Theme {
         let a = |light: u32, d: u32| Hsla::from(rgba(if dark { d } else { light }));
         Theme {
             window: c(0xfafafb, 0x222226),
+            canvas: c(0xdeddda, 0x222226),
             bar: c(0xffffff, 0x2e2e32),
             sidebar: c(0xebebed, 0x2e2e32),
             field: c(0xffffff, 0x1d1d20),

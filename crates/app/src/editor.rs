@@ -981,6 +981,7 @@ impl Editor {
             .h_full()
             .overflow_scroll()
             .p_8()
+            .bg(self.theme.canvas)
             .child(img(image).flex_none().w(px(scene.width * k)).h(px(scene.height * k)));
         (area, scene.warnings)
     }

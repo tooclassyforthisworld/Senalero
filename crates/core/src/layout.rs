@@ -39,14 +39,12 @@ impl Scene {
         }
     }
 
-    /// Background plus border line (filete) set `inset` in from the edge.
+    /// Background framed by a border line (filete) flush with the sheet edge.
     #[allow(clippy::too_many_arguments)]
-    fn plate(&mut self, x: f32, y: f32, w: f32, h: f32, r: f32, inset: f32, line: f32, bg: SignColor, fg: SignColor) {
-        self.add(Path::rounded_rect(x, y, w, h, r), bg);
-        let i = inset;
-        self.add(Path::rounded_rect(x + i, y + i, w - 2.0 * i, h - 2.0 * i, r - i), fg);
-        let j = i + line;
-        self.add(Path::rounded_rect(x + j, y + j, w - 2.0 * j, h - 2.0 * j, r - j), bg);
+    fn plate(&mut self, x: f32, y: f32, w: f32, h: f32, r: f32, line: f32, bg: SignColor, fg: SignColor) {
+        self.add(Path::rounded_rect(x, y, w, h, r), fg);
+        let inner = (r - line).max(0.0);
+        self.add(Path::rounded_rect(x + line, y + line, w - 2.0 * line, h - 2.0 * line, inner), bg);
     }
 
     /// Draws text fitted to `max`; `anchor` 0 = left, 0.5 = centred, 1 = right.
@@ -301,7 +299,7 @@ fn destination_frame(letter: f32) -> (f32, f32) {
     }
 }
 
-/// Radius, border and margin of square boards (Tables 13 and 27).
+/// Radius and filete of square boards (Tables 13 and 27).
 fn square_frame(side: f32) -> (f32, f32) {
     match side.round() as u32 {
         ..=30 => (2.0, 0.8),
@@ -316,14 +314,13 @@ fn square_frame(side: f32) -> (f32, f32) {
 fn destination(sc: &mut Scene, b: &Board, lines: &[DestinationLine], y: f32) {
     let (w, h) = (b.width, b.height);
     let (r, line) = destination_frame(b.letter);
-    // Distance to the plate edge matches the filete (Appendix A5).
-    sc.plate(0.0, y, w, h, r, line, line, Green, White);
+    sc.plate(0.0, y, w, h, r, line, Green, White);
     let elevated = b.letter >= 26.0;
     let row = h / lines.len().max(1) as f32;
     let symbol = (b.letter * 1.5).min(row * 0.8);
     // B1 margin after the filete and B2 gap before the text.
     let b1 = if elevated { 8.0 } else if b.letter <= 16.0 { 2.0 } else if b.letter <= 20.0 { 3.0 } else { 4.0 };
-    let (margin, gap) = (line * 2.0 + b1, b.letter * 0.5);
+    let (margin, gap) = (line + b1, b.letter * 0.5);
     for (i, l) in lines.iter().enumerate() {
         let cy = y + row * (i as f32 + 0.5);
         let (mut left, mut right) = (margin, w - margin);
@@ -398,7 +395,7 @@ fn gantry_row(sc: &mut Scene, boards: &[(&Board, &Gantry)], x: f32, y: f32) -> f
     let h = boards.iter().map(|(b, _)| b.height).fold(0.0, f32::max);
     let letter = boards.iter().map(|(b, _)| b.letter).fold(0.0, f32::max);
     let (r, line) = destination_frame(letter);
-    let margin = line * 2.0 + 8.0;
+    let margin = line + 8.0;
     let gap = letter * 0.5;
     let shield_h = (letter * 2.0).min(h * 0.6);
 
@@ -407,7 +404,7 @@ fn gantry_row(sc: &mut Scene, boards: &[(&Board, &Gantry)], x: f32, y: f32) -> f
     for &(b, g) in boards {
         let w = b.width;
         let weight = if b.is_bold() { BOLD } else { REGULAR };
-        sc.plate(at, y, w, h, r, line, line, Green, White);
+        sc.plate(at, y, w, h, r, line, Green, White);
         let (mut left, mut right) = (at + margin, at + w - margin);
         if let Some(s) = &g.shield {
             let sw = shield_h * shield_aspect(s.kind);
@@ -459,18 +456,18 @@ fn gantry_row(sc: &mut Scene, boards: &[(&Board, &Gantry)], x: f32, y: f32) -> f
         let (first, pitch) = match g.stage {
             GantryStage::Decision => {
                 let block = cap + spacing * (n - 1) as f32;
-                if block > h - 4.0 * line {
+                if block > h - 2.0 * line {
                     sc.warnings.push(Warning::BoardTooLow(g.text.replace('|', " ")));
                 }
                 (y + (h - block) / 2.0 + cap, spacing)
             }
             GantryStage::Advance => {
                 let len = letter * 1.5;
-                let arrow_top = y + h - 2.0 * line - 2.0 - len;
+                let arrow_top = y + h - line - 4.0 - len;
                 sc.add(lane_arrow(u.x + b.width / 2.0, arrow_top, len), White);
                 // Accents need room above the capitals, descenders below.
                 let clear = cap * 0.27;
-                let top = y + 2.0 * line + clear;
+                let top = y + line + clear;
                 let room = arrow_top - top - clear;
                 let pitch = if n > 1 { spacing.min((room - cap) / (n - 1) as f32) } else { 0.0 };
                 let block = cap + pitch * (n - 1) as f32;
@@ -499,7 +496,7 @@ fn gantry_row(sc: &mut Scene, boards: &[(&Board, &Gantry)], x: f32, y: f32) -> f
                 GantryStage::Decision => y + h / 2.0,
                 GantryStage::Advance => first - cap / 2.0 + pitch * (n - 1) as f32 / 2.0,
             };
-            sc.shield(s, sx, (mid - shield_h / 2.0).max(y + 2.0 * line), shield_h);
+            sc.shield(s, sx, (mid - shield_h / 2.0).max(y + line), shield_h);
         }
         if g.stage == GantryStage::Decision {
             let (paths, aw) = info_arrow(g.arrow, letter * if n > 1 { 2.0 } else { 1.5 });
@@ -546,7 +543,7 @@ fn nomenclature(sc: &mut Scene, b: &Board, n: &Nomenclature, y: f32) {
     let main_w = w;
     if let Some(p) = &n.panel {
         let px = if panel_left { 0.0 } else { main_w + post_w };
-        sc.plate(px, y, panel_w, h, r, line, line, Black, White);
+        sc.plate(px, y, panel_w, h, r, line, Black, White);
         if elevated {
             let s = panel_w * 0.7;
             sc.arrow(p.arrow, px + (panel_w - s) / 2.0, y + (h - s) / 2.0, s, White);
@@ -560,8 +557,8 @@ fn nomenclature(sc: &mut Scene, b: &Board, n: &Nomenclature, y: f32) {
             sc.add(Path::rounded_rect(x, y, post_w, h * 1.25, 0.0), Gray);
         }
     }
-    sc.plate(main_x, y, main_w, h, r, line, line, White, Black);
-    let pad = line * 2.0 + if elevated { 4.0 } else { 1.5 };
+    sc.plate(main_x, y, main_w, h, r, line, White, Black);
+    let pad = line + if elevated { 4.0 } else { 1.5 };
     let inner = main_w - 2.0 * pad;
     // Type, locality and postal code: 3 cm (Table III.4-8).
     let small = if elevated { 4.0 } else { 3.0 };
@@ -609,7 +606,7 @@ fn nomenclature(sc: &mut Scene, b: &Board, n: &Nomenclature, y: f32) {
     let has_bottom = !footer.is_empty() || (!delegation.is_empty() && !top);
     let rule_y = bottom_y - small - 1.5 - line;
     if has_bottom {
-        sc.add(Path::rounded_rect(main_x + 2.0 * line, rule_y, main_w - 4.0 * line, line, 0.0), Black);
+        sc.add(Path::rounded_rect(main_x + line, rule_y, main_w - 2.0 * line, line, 0.0), Black);
     }
     // The name is centred in the space left between type and rule.
     let floor = if has_bottom { rule_y } else { y + h - pad };
@@ -700,7 +697,7 @@ fn additional_plate(sc: &mut Scene, text: &str, side: f32, x: f32, y: f32, width
     }
     let h = plate_size(side).1;
     let (r, line) = square_frame(side);
-    sc.plate(x, y, width, h, r, line / 2.0, line, bg, fg);
+    sc.plate(x, y, width, h, r, line, bg, fg);
     let cap = h * 0.45;
     sc.text(text, x + width / 2.0, y + (h + cap) / 2.0, cap, width - line * 6.0, 0.5, fg);
     h
@@ -741,11 +738,9 @@ fn board(sc: &mut Scene, b: &Board, y: f32) -> f32 {
             let c = std::f32::consts::FRAC_1_SQRT_2;
             let full = board_width(b);
             let turn = [c, c, -c, c, full / 2.0, y];
-            let i = line / 2.0;
-            sc.add(Path::rounded_rect(0.0, 0.0, side, side, r).transform(turn), Yellow);
-            sc.add(Path::rounded_rect(i, i, side - line, side - line, r - i).transform(turn), Black);
-            let j = i + line;
-            sc.add(Path::rounded_rect(j, j, side - 2.0 * j, side - 2.0 * j, r - j).transform(turn), Yellow);
+            sc.add(Path::rounded_rect(0.0, 0.0, side, side, r).transform(turn), Black);
+            let inner = side - 2.0 * line;
+            sc.add(Path::rounded_rect(line, line, inner, inner, (r - line).max(0.0)).transform(turn), Yellow);
             let s = side * 0.7;
             let (x, sy) = ((full - s) / 2.0, y + (d - s) / 2.0);
             match pictogram {
@@ -758,7 +753,7 @@ fn board(sc: &mut Scene, b: &Board, y: f32) -> f32 {
         Content::Service { pictogram, arrow, plate } | Content::Tourist { pictogram, arrow, plate } => {
             let side = b.width;
             let (r, line) = square_frame(side);
-            sc.plate(0.0, y, side, side, r, line / 2.0, line, Blue, White);
+            sc.plate(0.0, y, side, side, r, line, Blue, White);
             let s = side * if *arrow == Arrow::None { 0.7 } else { 0.48 };
             let py = y + if *arrow == Arrow::None { (side - s) / 2.0 } else { side * 0.1 };
             match pictogram {
