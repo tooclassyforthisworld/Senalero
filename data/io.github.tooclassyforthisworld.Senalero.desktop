@@ -14,3 +14,4 @@ Keywords=road;sign;street;traffic;SVG;DWG;
 Keywords[es]=señal;vial;tránsito;calle;nomenclatura;SVG;DWG;
 StartupNotify=true
 StartupWMClass=io.github.tooclassyforthisworld.Senalero
+MimeType=application/x-senalero;

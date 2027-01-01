@@ -24,7 +24,7 @@ sudo PREFIX=/usr/local ./install.sh           # para todo el sistema
 ./install.sh --uninstall                      # desinstala (con el mismo PREFIX)
 ```
 
-Instala el ejecutable, el lanzador (`data/*.desktop`) y los íconos, para que Señalero aparezca con su ícono en el menú de aplicaciones.
+Instala el ejecutable, el lanzador (`data/*.desktop`), los íconos y el tipo de archivo `application/x-senalero`, para que Señalero aparezca en el menú de aplicaciones y abra los archivos `.senalero` con doble clic.
 
 ## Estructura
 
