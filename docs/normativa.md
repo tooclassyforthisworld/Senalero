@@ -15,6 +15,7 @@ Fuentes: *Manual de Señalización y Dispositivos para el Control del Tránsito 
 | Nomenclatura | 90×40 y 40×40; 80×35 y 35×35; 70×30 y 35×30; elevada 300 a 360×45 | Tabla III.4-2 |
 | Filete de nomenclatura | 1 cm; radio 2 (elevada: filete 4, radio 8) | pág. 229 y tabla III.4-2 |
 | Letras de nomenclatura | tipo, localidad y C.P. 3 cm; nombre 10/8/7 cm; serie 4 | Tabla III.4-8, pág. 256 |
+| Series de letra | se prefiere la serie 1; la 2 o 3 solo si el texto no cabe (Señalero prueba también las intermedias 1.5 y 2.5); número de los escudos federal, estatal y rural en serie 3 | págs. 259 y 292; figuras III.4-23 a 27 |
 | Justificación de nomenclatura | hacia el poste o la unión de los tableros; elevada centrada y en un renglón | págs. 256 y 258 |
 | Preventivas, turísticas y de servicios | lados 30 a 117; radio y filete | Tablas III.2-1 y III.5-1 |
 | Tableros adicionales de un renglón | 42×10 a 152×40 (preventivas); 30×10 a 117×40 | Tablas III.2-2 y III.5-2 |

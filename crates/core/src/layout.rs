@@ -47,12 +47,19 @@ impl Scene {
         self.add(Path::rounded_rect(x + line, y + line, w - 2.0 * line, h - 2.0 * line, inner), bg);
     }
 
-    /// Draws text fitted to `max`; `anchor` 0 = left, 0.5 = centred, 1 = right.
+    /// Draws text fitted to `max` in the widest series that holds it;
+    /// `anchor` 0 = left, 0.5 = centred, 1 = right.
     fn text(&mut self, s: &str, x: f32, baseline: f32, cap: f32, max: f32, anchor: f32, color: SignColor) {
+        self.text_in(font::WIDTH_MAX, s, x, baseline, cap, max, anchor, color);
+    }
+
+    /// Like `text`, for legends that the Manual sets in a narrower series.
+    #[allow(clippy::too_many_arguments)]
+    fn text_in(&mut self, series: f32, s: &str, x: f32, baseline: f32, cap: f32, max: f32, anchor: f32, color: SignColor) {
         if s.is_empty() || max <= 0.0 {
             return;
         }
-        let (p, w, shrunk) = font::fit(s, cap, max, self.weight);
+        let (p, w, shrunk) = font::fit(s, cap, max, self.weight, series);
         if shrunk {
             self.warnings.push(Warning::TextShrunk(s.into()));
         }
@@ -97,9 +104,11 @@ impl Scene {
             _ if suffix => (0.715, 0.305),
             _ => (0.737, 0.340),
         };
-        self.text(&s.number, m, y + h * base, h * cap, w * 0.66, 0.5, Black);
+        // Figures III.4-23 to 27: road numbers in Series 3, cycle routes in 1.
+        let series = if s.kind == ShieldKind::Cycle { font::WIDTH_MAX } else { font::WIDTH_MIN };
+        self.text_in(series, &s.number, m, y + h * base, h * cap, w * 0.66, 0.5, Black);
         if suffix {
-            self.text(&s.suffix, m, y + h * 0.896, h * 0.149, w * 0.4, 0.5, Black);
+            self.text_in(series, &s.suffix, m, y + h * 0.896, h * 0.149, w * 0.4, 0.5, Black);
         }
         self.warnings.truncate(warned);
         self.weight = weight;
@@ -321,6 +330,7 @@ fn destination(sc: &mut Scene, b: &Board, lines: &[DestinationLine], y: f32) {
     // B1 margin after the filete and B2 gap before the text.
     let b1 = if elevated { 8.0 } else if b.letter <= 16.0 { 2.0 } else if b.letter <= 20.0 { 3.0 } else { 4.0 };
     let (margin, gap) = (line + b1, b.letter * 0.5);
+    let mut legends = vec![];
     for (i, l) in lines.iter().enumerate() {
         let cy = y + row * (i as f32 + 0.5);
         let (mut left, mut right) = (margin, w - margin);
@@ -356,7 +366,12 @@ fn destination(sc: &mut Scene, b: &Board, lines: &[DestinationLine], y: f32) {
                 sc.add(p.transform([1.0, 0.0, 0.0, 1.0, x, cy]), White);
             }
         }
-        sc.text(&l.text, (left + right) / 2.0, cy + b.letter / 2.0, b.letter, right - left, 0.5, White);
+        legends.push((l.text.as_str(), (left + right) / 2.0, cy + b.letter / 2.0, right - left));
+    }
+    let rooms: Vec<_> = legends.iter().map(|&(s, _, _, room)| (s, room)).collect();
+    let series = font::common_series(&rooms, b.letter, sc.weight);
+    for (s, x, baseline, room) in legends {
+        sc.text_in(series, s, x, baseline, b.letter, room, 0.5, White);
     }
 }
 
@@ -437,7 +452,7 @@ fn gantry_row(sc: &mut Scene, boards: &[(&Board, &Gantry)], x: f32, y: f32) -> f
             .flat_map(|u| u.lines.iter().map(move |s| font::text(s, letter, width, u.weight).1 / (u.right - u.left).max(1.0)))
             .fold(0.0, f32::max)
     };
-    let series = [font::WIDTH_NORMAL, 95.4, font::WIDTH_MIN].into_iter().find(|&w| widest(w) <= 1.0);
+    let series = font::SERIES.into_iter().find(|&w| widest(w) <= 1.0);
     let (series, cap) = match series {
         Some(w) => (w, letter),
         None => (font::WIDTH_MIN, letter / widest(font::WIDTH_MIN)),
@@ -634,7 +649,7 @@ pub fn split_name(name: &str) -> Option<(String, String)> {
     if let Some((a, b)) = name.split_once('|') {
         return Some(pair(a, &b.replace('|', " ")));
     }
-    let width = |s: &str| font::text(s, 1.0, font::WIDTH_NORMAL, REGULAR).1;
+    let width = |s: &str| font::text(s, 1.0, font::WIDTH_MAX, REGULAR).1;
     let longest = |(a, b): &(String, String)| width(a).max(width(b));
     let name = name.trim();
     name.match_indices(' ')
@@ -666,8 +681,10 @@ fn name(sc: &mut Scene, b: &Board, n: &Nomenclature, x: f32, anchor: f32, top: f
             // Both lines share the letter height of the longer one.
             let size = reach(first, two_cap).min(reach(second, two_cap));
             let base = top + (space - size * (1.0 + PITCH)) / 2.0 + size;
-            sc.text(first, x, base, size, inner + 0.01, anchor, Black);
-            sc.text(second, x, base + size * PITCH, size, inner + 0.01, anchor, Black);
+            let room = inner + 0.01;
+            let series = font::common_series(&[(first, room), (second, room)], size, weight);
+            sc.text_in(series, first, x, base, size, room, anchor, Black);
+            sc.text_in(series, second, x, base + size * PITCH, size, room, anchor, Black);
             size
         }
     };

@@ -52,6 +52,8 @@ Sin panel independiente, el campo «Delegación» se alinea a la esquina que eli
 
 Las señales usan de manera predeterminada los pesos en negrita (series 1 a 3). La nomenclatura y las señales con «Ruta ciclista» activado usan el peso regular (serie 4). El botón «Negrita» cambia el peso del tablero seleccionado.
 
+Las leyendas se componen con la serie más ancha, la 1 (4PA en regular), como prefiere el Manual. Solo cuando el texto no cabe, Señalero pasa a las series 1.5, 2, 2.5 y 3, y por último reduce la letra. Los renglones de un mismo tablero comparten serie. En los escudos federales, estatales y rurales el número va en serie 3.
+
 ## Escudos de ruta
 
 Con «Escudo de ruta» activado, elija «Federal», «Estatal» (con la abreviatura de la entidad), «Rural» o «Ciclista» (vía ciclista de trazo independiente, SII-16). El escudo ciclista activa «Ruta ciclista». Para el escudo federal de cuota (SII-8), elija «Federal» y escriba D en «Sufijo».

@@ -129,3 +129,24 @@ fn gantry_names_in_one_or_two_lines() {
     g.name_lines = NameLines::One;
     assert!(!layout(&doc).warnings.iter().any(|w| matches!(w, layout::Warning::BoardTooLow(_))));
 }
+
+#[test]
+fn legends_take_the_widest_series_that_fits() {
+    use senalero_core::font::{fit, text, BOLD, SERIES, WIDTH_MAX, WIDTH_MIN};
+    let width = |series| text("Aguascalientes", 30.0, series, BOLD).1;
+    assert!(SERIES.windows(2).all(|w| width(w[0]) > width(w[1])));
+    for series in SERIES {
+        let (_, got, shrunk) = fit("Aguascalientes", 30.0, width(series) + 0.01, BOLD, WIDTH_MAX);
+        assert_eq!((got, shrunk), (width(series), false));
+    }
+    assert!(fit("Aguascalientes", 30.0, width(WIDTH_MIN) - 1.0, BOLD, WIDTH_MAX).2);
+}
+
+#[test]
+fn lines_of_a_board_share_one_series() {
+    use senalero_core::font::{common_series, text, BOLD, WIDTH_MAX, WIDTH_MIN};
+    let width = |s: &str, series| text(s, 20.0, series, BOLD).1;
+    let room = width("Aguascalientes", WIDTH_MIN) + 0.01;
+    assert_eq!(common_series(&[("Calvillo", room)], 20.0, BOLD), WIDTH_MAX);
+    assert_eq!(common_series(&[("Calvillo", room), ("Aguascalientes", room)], 20.0, BOLD), WIDTH_MIN);
+}
