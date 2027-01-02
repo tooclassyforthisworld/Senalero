@@ -478,6 +478,11 @@ impl Editor {
     }
 
     fn field(&self, label: &'static str, field: Field) -> AnyElement {
+        self.field_sized(label, field, None)
+    }
+
+    /// A labelled input that fills the row, or is `width` pixels wide.
+    fn field_sized(&self, label: &'static str, field: Field, width: Option<f32>) -> AnyElement {
         let Some((_, input, _)) = self.inputs.iter().find(|(f, ..)| *f == field) else {
             return div().into_any_element();
         };
@@ -487,7 +492,17 @@ impl Editor {
             .gap_2()
             .pb_1()
             .child(div().w(px(104.)).text_size(px(12.)).text_color(self.theme.dim).child(self.t(label)))
-            .child(div().flex_1().min_w_0().border_1().border_color(self.theme.border).rounded_md().child(input.clone()))
+            .child(
+                div()
+                    .map(|d| match width {
+                        Some(w) => d.w(px(w)).flex_none(),
+                        None => d.flex_1().min_w_0(),
+                    })
+                    .border_1()
+                    .border_color(self.theme.border)
+                    .rounded_md()
+                    .child(input.clone()),
+            )
             .into_any_element()
     }
 
@@ -864,17 +879,23 @@ impl Editor {
                 edit(b, i, |s| s.state = v.into())
             }));
         }
-        panel = panel.child(self.field(tk("Route number"), Field::ShieldNumber(i)));
+        // Road numbers have three digits at most.
+        let mut row = div().flex().items_center().gap_3().child(self.field_sized(
+            tk("Route number"),
+            Field::ShieldNumber(i),
+            Some(52.),
+        ));
         // "D" is the only suffix in the Manual, for federal and state toll roads.
         if matches!(s.kind, ShieldKind::Federal | ShieldKind::State) {
             let toll = !s.suffix.is_empty();
-            panel = panel.child(self.checkbox(format!("toll{i}"), self.t("Toll Road (D)"), toll).on_click(cx.listener(
+            row = row.child(self.checkbox(format!("toll{i}"), self.t("Toll Road (D)"), toll).pt_0().on_click(cx.listener(
                 move |this, _, _, cx| {
                     this.change(cx, |b| edit(b, i, |s| s.suffix = if toll { String::new() } else { "D".into() }))
                 },
             )));
         }
         panel
+            .child(row)
             .child(self.choices(format!("sside{i}"), &SIDES, s.side, cx, move |b, v| edit(b, i, |s| s.side = v)))
     }
 
