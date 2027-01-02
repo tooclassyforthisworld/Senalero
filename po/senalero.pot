@@ -182,7 +182,7 @@ msgstr ""
 msgid "Route number"
 msgstr ""
 
-msgid "Suffix"
+msgid "Toll Road (D)"
 msgstr ""
 
 msgid "Add Line"

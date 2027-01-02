@@ -183,8 +183,8 @@ msgstr "Escudo de ruta"
 msgid "Route number"
 msgstr "Número de ruta"
 
-msgid "Suffix"
-msgstr "Sufijo"
+msgid "Toll Road (D)"
+msgstr "De cuota (D)"
 
 msgid "Add Line"
 msgstr "Añadir renglón"

@@ -21,7 +21,7 @@ Archivo de ejemplo: examples/sid-street.senalero
 1. Primer tablero: Aguascalientes, flecha ↑ a la derecha, escudo 70 a la derecha.
 2. Mida 300 cm de anchura por 40 cm de altura, con letra de 20 cm.
 3. Duplique el tablero (Ctrl+D; en macOS, ⌘D).
-4. En la copia escriba Durango, flecha ↶ a la izquierda, escudo 45 con sufijo D a la izquierda.
+4. En la copia escriba Durango, flecha ↶ a la izquierda, escudo 45 de cuota a la izquierda.
 5. Duplique la copia y cambie el texto a Zacatecas.
 6. Use «Subir» y «Bajar» para ordenar los tableros. El círculo oculta o muestra cada capa.
 
@@ -56,7 +56,7 @@ Las leyendas se componen con la serie más ancha, la 1 (4PA en regular), como pr
 
 ## Escudos de ruta
 
-Con «Escudo de ruta» activado, elija «Federal», «Estatal» (con la abreviatura de la entidad), «Rural» o «Ciclista» (vía ciclista de trazo independiente, SII-16). El escudo ciclista activa «Ruta ciclista». Para el escudo federal de cuota (SII-8), elija «Federal» y escriba D en «Sufijo».
+Con «Escudo de ruta» activado, elija «Federal», «Estatal» (con la abreviatura de la entidad), «Rural» o «Ciclista» (vía ciclista de trazo independiente, SII-16). El escudo ciclista activa «Ruta ciclista». Para el escudo federal de cuota (SII-8), elija «Federal» y marque «De cuota (D)».
 
 ## Nombres de vía en uno y dos renglones
 

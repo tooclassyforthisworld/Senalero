@@ -23,7 +23,6 @@ enum Field {
     LineText(usize),
     Legend,
     ShieldNumber(usize),
-    ShieldSuffix(usize),
     StreetType,
     Name,
     Neighborhood,
@@ -213,7 +212,6 @@ impl Editor {
             Field::Letter => b.letter.to_string(),
             Field::LineText(i) => line(i).map(|l| l.text.clone()).unwrap_or_default(),
             Field::ShieldNumber(i) => shield(i).map(|s| s.number.clone()).unwrap_or_default(),
-            Field::ShieldSuffix(i) => shield(i).map(|s| s.suffix.clone()).unwrap_or_default(),
             Field::Legend => match &b.content {
                 Content::Gantry(g) => g.text.clone(),
                 _ => String::new(),
@@ -248,11 +246,6 @@ impl Editor {
             Field::ShieldNumber(i) => {
                 if let Some(Some(s)) = shield_slot(b, i) {
                     s.number = v
-                }
-            }
-            Field::ShieldSuffix(i) => {
-                if let Some(Some(s)) = shield_slot(b, i) {
-                    s.suffix = v
                 }
             }
             _ => match &mut b.content {
@@ -292,15 +285,15 @@ impl Editor {
             Content::Destination { lines } => {
                 for (i, l) in lines.iter().enumerate() {
                     fields.push(Field::LineText(i));
-                    if let Some(s) = &l.shield {
-                        fields.extend(shield_fields(s, i));
+                    if l.shield.is_some() {
+                        fields.push(Field::ShieldNumber(i));
                     }
                 }
             }
             Content::Gantry(g) => {
                 fields.push(Field::Legend);
-                if let Some(s) = &g.shield {
-                    fields.extend(shield_fields(s, 0));
+                if g.shield.is_some() {
+                    fields.push(Field::ShieldNumber(0));
                 }
             }
             Content::Nomenclature(n) => {
@@ -446,6 +439,32 @@ impl Editor {
             .bg(if active { th.accent } else { th.button })
             .text_color(if active { th.on_accent } else { th.text })
             .hover(move |s| if active { s } else { s.bg(th.hover) })
+            .child(label.into())
+    }
+
+    fn checkbox(&self, id: impl Into<SharedString>, label: impl Into<SharedString>, checked: bool) -> Stateful<Div> {
+        let th = self.theme;
+        let mark = div()
+            .flex()
+            .flex_none()
+            .items_center()
+            .justify_center()
+            .size(px(16.))
+            .rounded_sm()
+            .bg(if checked { th.accent } else { th.button })
+            .border_1()
+            .border_color(if checked { th.accent } else { th.text })
+            .text_color(th.on_accent)
+            .child(if checked { "✓" } else { "" });
+        div()
+            .id(id.into())
+            .flex()
+            .items_center()
+            .gap_2()
+            .py_1()
+            .cursor_pointer()
+            .text_size(px(13.))
+            .child(mark)
             .child(label.into())
     }
 
@@ -845,9 +864,17 @@ impl Editor {
                 edit(b, i, |s| s.state = v.into())
             }));
         }
+        panel = panel.child(self.field(tk("Route number"), Field::ShieldNumber(i)));
+        // "D" is the only suffix in the Manual, for federal and state toll roads.
+        if matches!(s.kind, ShieldKind::Federal | ShieldKind::State) {
+            let toll = !s.suffix.is_empty();
+            panel = panel.child(self.checkbox(format!("toll{i}"), self.t("Toll Road (D)"), toll).on_click(cx.listener(
+                move |this, _, _, cx| {
+                    this.change(cx, |b| edit(b, i, |s| s.suffix = if toll { String::new() } else { "D".into() }))
+                },
+            )));
+        }
         panel
-            .child(self.field(tk("Route number"), Field::ShieldNumber(i)))
-            .child(self.field(tk("Suffix"), Field::ShieldSuffix(i)))
             .child(self.choices(format!("sside{i}"), &SIDES, s.side, cx, move |b, v| edit(b, i, |s| s.side = v)))
     }
 
@@ -985,11 +1012,6 @@ impl Editor {
             .child(img(image).flex_none().w(px(scene.width * k)).h(px(scene.height * k)));
         (area, scene.warnings)
     }
-}
-
-fn shield_fields(s: &Shield, i: usize) -> Vec<Field> {
-    let suffix = matches!(s.kind, ShieldKind::Federal | ShieldKind::State);
-    [Some(Field::ShieldNumber(i)), suffix.then_some(Field::ShieldSuffix(i))].into_iter().flatten().collect()
 }
 
 /// Where the shield of destination line `i`, or of a gantry board, is kept.
